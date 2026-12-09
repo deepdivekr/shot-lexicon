@@ -1,6 +1,6 @@
 import { VOCAB, BY_ID, CATS, LANES } from './vocab.js';
 import { LIMITS, sample, detect, contactSheet } from './detect.js';
-import { PROVIDERS, analyzeShots, manualPrompt, parseManual } from './providers.js';
+import { PROVIDERS, analyzeShots, manualPrompt, parseManual, analyzeBridge, bridgeHealth } from './providers.js';
 
 const $ = id => document.getElementById(id);
 const player = $('player');
@@ -14,14 +14,23 @@ const colors = c => ({ cam: 'cam', tr: 'tr', size: 'size', angle: 'angle', comp:
 // ---------- 설정 ----------
 for (const [k, v] of Object.entries(PROVIDERS)) $('provider').add(new Option(v.label, k));
 const saved = JSON.parse(localStorage.getItem('sl-cfg') || '{}');
-$('provider').value = saved.provider || 'manual';
+$('provider').value = saved.provider || 'bridge';
+$('engine').value = saved.engine || 'claude';
 $('model').value = saved.model || PROVIDERS[$('provider').value].model;
 $('key').value = sessionStorage.getItem('sl-key') || localStorage.getItem('sl-key') || '';
 $('remember').checked = !!localStorage.getItem('sl-key');
 const syncCfg = () => {
-  const manual = $('provider').value === 'manual';
+  const pv = $('provider').value, manual = pv === 'manual', bridge = pv === 'bridge';
   $('model').hidden = $('key').hidden = $('remember').parentElement.hidden = manual;
-  localStorage.setItem('sl-cfg', JSON.stringify({ provider: $('provider').value, model: $('model').value }));
+  $('engine').hidden = $('ping').hidden = !bridge;
+  $('key').placeholder = bridge ? '페어링 코드' : 'API 키';
+  $('model').placeholder = bridge ? '모델 (비우면 기본)' : '모델';
+  localStorage.setItem('sl-cfg', JSON.stringify({ provider: pv, model: $('model').value, engine: $('engine').value }));
+};
+$('engine').onchange = syncCfg;
+$('ping').onclick = async () => {
+  try { const h = await bridgeHealth($('key').value.trim()); status(`브리지 연결됨 · 쓸 수 있는 CLI: ${Object.keys(h.engines).filter(k => h.engines[k]).join(', ') || '없음'}`); }
+  catch (e) { status(`브리지에 연결하지 못했어요: ${e.message}. 터미널에서 브리지를 켰는지, 페어링 코드가 맞는지 확인하세요.`); }
 };
 $('provider').onchange = () => { $('model').value = PROVIDERS[$('provider').value].model; syncCfg(); };
 $('model').onchange = syncCfg;
@@ -101,6 +110,21 @@ $('analyze').onclick = async () => {
   const provider = $('provider').value;
   if (provider === 'manual') return openManual();
   const key = $('key').value.trim();
+  if (provider === 'bridge') {
+    if (!key) return status('브리지 터미널에 뜬 6자리 페어링 코드를 넣어 주세요.');
+    S.labels = S.labels.filter(l => l.src === 'local');
+    const results = []; let done = 0, fails = 0;
+    status(`내 ${$('engine').value === 'claude' ? 'Claude Code' : 'Codex'}로 분석 중… 0/${S.shots.length}샷 (샷 6개씩, 묶음 하나에 1~3분)`, 0);
+    await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim() }, S.shots, (batch, shotRes, err) => {
+      done += batch.length;
+      if (err) fails += batch.length;
+      else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
+      status(`분석 중… ${done}/${S.shots.length}샷${fails ? ` (실패 ${fails})` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
+      render();
+    });
+    localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results));
+    return;
+  }
   if (!key) return status('API 키를 넣어 주세요. 키는 이 브라우저에만 저장돼요.');
   if (!confirm(`${PROVIDERS[provider].label}로 요청 ${S.shots.length}회(이미지 ${S.shots.length}장)를 보내요. 요금은 키 주인에게 청구돼요. 진행할까요?`)) return;
   S.labels = S.labels.filter(l => l.src === 'local');

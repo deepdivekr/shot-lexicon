@@ -2,6 +2,7 @@
 import { VOCAB } from './vocab.js';
 
 export const PROVIDERS = {
+  bridge:    { label: '내 구독 (로컬 브리지)', model: '' },
   anthropic: { label: 'Claude (Anthropic API 키)', model: 'claude-opus-5-5' },
   openai:    { label: 'OpenAI API 키', model: 'gpt-5.1' },
   gemini:    { label: 'Gemini API 키', model: 'gemini-2.5-flash' },
@@ -136,4 +137,29 @@ export function parseManual(text) {
   const j = JSON.parse(m[0]);
   if (!Array.isArray(j.shots)) throw new Error('"shots" 목록이 없어요');
   return j.shots;
+}
+
+// 로컬 브리지: 내 PC의 claude / codex CLI가 분석한다(내 구독 한도 사용). 샷 6개씩 한 번에 보낸다.
+export const BRIDGE_URL = 'http://127.0.0.1:8787';
+export async function bridgeHealth(code) {
+  const r = await fetch(`${BRIDGE_URL}/health`, { headers: { 'X-Pair-Code': code } });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+}
+export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
+  const batches = []; for (let i = 0; i < shots.length; i += size) batches.push(shots.slice(i, i + size));
+  const worker = async () => {
+    while (batches.length) {
+      const b = batches.shift();
+      try {
+        const r = await fetch(`${BRIDGE_URL}/analyze`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Pair-Code': cfg.key },
+          body: JSON.stringify({ engine: cfg.engine, model: cfg.model || undefined, prompt: manualPrompt(b),
+            images: b.map(s => ({ name: `shot${String(s.index).padStart(2, '0')}.jpg`, data: s.sheet })) }),
+        });
+        const j = await r.json(); if (!r.ok) throw new Error(j.error);
+        onBatch(b, parseManual(j.text));
+      } catch (e) { onBatch(b, null, e); }
+    }
+  };
+  await Promise.all([worker(), worker()]);
 }

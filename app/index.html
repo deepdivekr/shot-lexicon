@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>샷 사전 — 영상 속 카메라 기법 이름 찾기</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' http://127.0.0.1:8787 https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'">
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--sub:#6b6a66;--line:#e3e1db;--acc:#2f6fd6;
   --cam:#7F77DD;--cam-bg:#EEEDFE;--cam-ink:#3C3489;--tr:#D85A30;--tr-bg:#FAECE7;--tr-ink:#712B13;
@@ -53,9 +53,11 @@ textarea{width:100%;min-height:140px;font:12px/1.5 ui-monospace,monospace;backgr
   <button id="demo">데모 보기</button>
   <span style="flex:1"></span>
   <select id="provider"></select>
+  <select id="engine"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
   <input id="model" placeholder="모델" style="width:150px">
   <input id="key" type="password" autocomplete="off" placeholder="API 키" style="width:180px">
-  <label class="meta row"><input type="checkbox" id="remember">키 기억</label>
+  <label class="meta row"><input type="checkbox" id="remember">기억</label>
+  <button id="ping" hidden>연결 확인</button>
   <button id="analyze">AI 분석</button>
 </header>
 <main>
