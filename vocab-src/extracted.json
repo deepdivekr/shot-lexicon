@@ -1,0 +1,3593 @@
+[
+ {
+  "id": "three-point-lighting",
+  "en": "Three-point lighting",
+  "ko": "쓰리 포인트 조명",
+  "cat": "light",
+  "m": "얼굴에 부드러운 주광, 옅은 그림자, 뒤쪽 가는 테두리 빛이 함께 보인다",
+  "p": "soft key, gentle fill and thin back light on subject",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "chiaroscuro-lighting",
+  "en": "Chiaroscuro lighting",
+  "ko": "키아로스쿠로 조명",
+  "cat": "light",
+  "m": "강한 단일 광원으로 밝은 면과 짙은 어둠이 극명하게 갈린다",
+  "p": "hard single key, deep shadows, strong light-dark contrast",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "loop-lighting",
+  "en": "Loop lighting",
+  "ko": "루프 라이팅",
+  "cat": "light",
+  "m": "코 옆에 작은 고리 모양 그림자가 뺨 쪽으로 비스듬히 떨어진다",
+  "p": "key light high to one side, small looped nose shadow",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "broad-lighting",
+  "en": "Broad lighting",
+  "ko": "브로드 라이팅",
+  "cat": "light",
+  "m": "카메라 쪽을 향한 넓은 얼굴면이 밝게 비춰져 얼굴이 넓어 보인다",
+  "p": "key light on the side of the face nearest camera",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "short-lighting",
+  "en": "Short lighting",
+  "ko": "쇼트 라이팅",
+  "cat": "light",
+  "m": "카메라에서 먼 쪽 얼굴만 밝고 가까운 쪽은 그늘져 입체감이 산다",
+  "p": "key light on far side of face, near side shadowed",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "practical-lighting",
+  "en": "Practical lighting",
+  "ko": "프랙티컬 라이팅",
+  "cat": "light",
+  "m": "화면 안의 램프·스탠드가 실제 광원처럼 인물을 비추고 있다",
+  "p": "lit by visible table lamps and practical fixtures in frame",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "overcast-soft-light",
+  "en": "Overcast soft light",
+  "ko": "오버캐스트 소프트 라이트",
+  "cat": "light",
+  "m": "방향성 없는 흐린 하늘빛이 고르게 감싸 그림자가 거의 없다",
+  "p": "flat even overcast daylight, almost shadowless",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "harsh-midday-sun",
+  "en": "Harsh midday sun",
+  "ko": "정오 하드 라이트",
+  "cat": "light",
+  "m": "머리 바로 위 태양 때문에 눈두덩과 발밑에 짧고 진한 그림자가 생긴다",
+  "p": "harsh overhead noon sun, short hard shadows, hot ground",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "neon-lighting",
+  "en": "Neon lighting",
+  "ko": "네온 조명",
+  "cat": "light",
+  "m": "여러 색 네온 간판 빛이 얼굴과 몸에 섞여 번진다",
+  "p": "multicolor neon signage spilling colored light on subject",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "candlelight",
+  "en": "Candlelight",
+  "ko": "캔들라이트",
+  "cat": "light",
+  "m": "얼굴 아래 촛불 높이에서 오는 따뜻한 빛, 주변은 어둠에 잠긴다",
+  "p": "warm low candle flame light, surrounding darkness",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "firelight-flicker",
+  "en": "Firelight flicker",
+  "ko": "파이어라이트",
+  "cat": "light",
+  "m": "낮은 위치의 주황빛이 일렁이며 얼굴 밝기가 계속 흔들린다",
+  "p": "flickering orange campfire light from below",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "fluorescent-overhead-lighting",
+  "en": "Fluorescent overhead lighting",
+  "ko": "형광등 조명",
+  "cat": "light",
+  "m": "천장 형광등의 평평하고 녹색 기운 도는 빛이 공간 전체를 덮는다",
+  "p": "flat greenish overhead fluorescent tubes, institutional",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "mixed-color-temperature",
+  "en": "Mixed color temperature",
+  "ko": "혼합 색온도",
+  "cat": "light",
+  "m": "창가의 차가운 빛과 실내 램프의 따뜻한 빛이 한 화면에 공존한다",
+  "p": "cool window daylight mixed with warm tungsten practicals",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "venetian-blind-shadows",
+  "en": "Venetian blind shadows",
+  "ko": "블라인드 그림자 조명",
+  "cat": "light",
+  "m": "블라인드 틈을 지난 빛이 얼굴과 벽에 가로 줄무늬를 그린다",
+  "p": "hard light through venetian blinds, striped shadows",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "under-lighting",
+  "en": "Under-lighting",
+  "ko": "언더 라이팅",
+  "cat": "light",
+  "m": "빛이 얼굴 아래에서 올라와 그림자가 위로 뒤집혀 섬뜩하다",
+  "p": "light from below the face, inverted upward shadows",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "screen-glow",
+  "en": "Screen glow",
+  "ko": "스크린 글로우",
+  "cat": "light",
+  "m": "모니터나 휴대폰의 푸른 빛만이 어둠 속 얼굴을 비춘다",
+  "p": "face lit only by cool blue glow of a screen",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "product-lighting",
+  "en": "Tabletop product lighting",
+  "ko": "프로덕트 라이팅",
+  "cat": "light",
+  "m": "흰 배경에 큰 부드러운 빛과 가장자리 띠 반사로 제품 윤곽이 깔끔하다",
+  "p": "large soft top light, white bounce, strip-light edge highlights",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "available-light",
+  "en": "Available light",
+  "ko": "가용광 촬영",
+  "cat": "light",
+  "m": "보조 조명 없이 현장 빛 그대로라 밝기와 방향이 고르지 않다",
+  "p": "natural available light only, uneven, documentary feel",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "bicolor-gel-lighting",
+  "en": "Bicolor gel lighting",
+  "ko": "바이컬러 조명",
+  "cat": "light",
+  "m": "양옆에서 서로 다른 보색 조명이 맞부딪쳐 얼굴이 두 색으로 갈린다",
+  "p": "two complementary colored hard lights from opposite sides",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "flat-lighting",
+  "en": "Flat lighting",
+  "ko": "플랫 라이팅",
+  "cat": "light",
+  "m": "정면에서 고르게 퍼진 빛으로 그림자가 거의 사라진 평면적 화면이다",
+  "p": "frontal even soft light, nearly no shadows",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "volumetric-lighting",
+  "en": "Volumetric lighting",
+  "ko": "볼류메트릭 라이트",
+  "cat": "light",
+  "m": "연기나 안개 속을 뚫는 역광이 눈에 보이는 빛줄기로 퍼진다",
+  "p": "strong backlight through haze, visible light rays",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "foggy-practical-halos",
+  "en": "Foggy practical halos",
+  "ko": "안개 속 광원 헤일로",
+  "cat": "light",
+  "m": "안개 속 가로등·헤드라이트 주위로 둥근 빛무리가 번진다",
+  "p": "streetlamps glowing with soft halos in thick fog",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "light-shaft",
+  "en": "Single light shaft",
+  "ko": "라이트 샤프트",
+  "cat": "light",
+  "m": "어두운 실내에 창이나 틈으로 들어온 좁은 빛줄기 하나만 떠 있다",
+  "p": "one narrow dusty beam from a window into darkness",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "window-light",
+  "en": "Window light",
+  "ko": "윈도우 라이트",
+  "cat": "light",
+  "m": "옆쪽 큰 창에서 들어온 부드러운 자연광이 얼굴 한쪽을 감싼다",
+  "p": "soft natural light from a large side window",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "pool-of-light",
+  "en": "Pool of light",
+  "ko": "풀 오브 라이트",
+  "cat": "light",
+  "m": "정해진 구역만 둥글게 밝고 그 밖은 어둠으로 깎여 있다",
+  "p": "tightly flagged light pooling on one area, rest dark",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "catchlight",
+  "en": "Catchlight",
+  "ko": "캐치라이트",
+  "cat": "light",
+  "m": "눈동자에 광원이 작은 흰 점으로 반사되어 눈이 살아 보인다",
+  "p": "visible catchlights reflected in the eyes",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "passing-light",
+  "en": "Passing light",
+  "ko": "패싱 라이트",
+  "cat": "light",
+  "m": "지나가는 가로등·차량 불빛이 얼굴 위를 주기적으로 훑고 지나간다",
+  "p": "streetlight beams sweeping across face inside moving car",
+  "src": "omniailab-ai-director/examples/camera-light/调度反查表.md"
+ },
+ {
+  "id": "wet-street-reflections",
+  "en": "Wet street reflections",
+  "ko": "젖은 노면 반사",
+  "cat": "light",
+  "m": "비에 젖은 바닥에 네온과 불빛이 길게 비쳐 번진다",
+  "p": "rain-soaked asphalt reflecting neon and lamps",
+  "src": "omniailab-ai-director/examples/camera-light/调度反查表.md"
+ },
+ {
+  "id": "direct-flash",
+  "en": "Direct flash",
+  "ko": "다이렉트 플래시",
+  "cat": "light",
+  "m": "카메라 정면 플래시로 피사체가 하얗게 튀고 뒤에 진한 그림자가 붙는다",
+  "p": "on-camera hard flash, bright subject, hard shadow behind",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "anamorphic-look",
+  "en": "Anamorphic look",
+  "ko": "아나모픽 룩",
+  "cat": "lens",
+  "m": "타원형 보케와 넓은 시네마스코프 화면, 가장자리 휘어짐이 보인다",
+  "p": "anamorphic widescreen, oval bokeh, slight edge distortion",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "anamorphic-streak-flare",
+  "en": "Anamorphic streak flare",
+  "ko": "아나모픽 플레어",
+  "cat": "lens",
+  "m": "광원에서 화면을 가로지르는 푸른 수평 줄 플레어가 길게 뻗는다",
+  "p": "horizontal blue streak flare across frame",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "swirly-bokeh",
+  "en": "Swirly bokeh",
+  "ko": "스월리 보케",
+  "cat": "lens",
+  "m": "배경 흐림이 피사체를 중심으로 소용돌이치듯 둥글게 돈다",
+  "p": "swirling vortex bokeh around subject",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "halation",
+  "en": "Halation",
+  "ko": "할레이션",
+  "cat": "color",
+  "m": "밝은 부분 가장자리에 따뜻한 붉은 빛 번짐이 생긴다",
+  "p": "warm glowing halation around highlights",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "diffusion-filter",
+  "en": "Diffusion filter",
+  "ko": "디퓨전 필터",
+  "cat": "lens",
+  "m": "하이라이트 주변이 뿌옇게 피어나고 대비가 부드럽게 낮아진다",
+  "p": "soft mist diffusion, blooming highlights, lowered contrast",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "vintage-lens-softness",
+  "en": "Vintage lens softness",
+  "ko": "빈티지 렌즈",
+  "cat": "lens",
+  "m": "가장자리가 살짝 무르고 따뜻하며 오래된 렌즈 특유의 부드러움이 있다",
+  "p": "vintage glass softness, warm cast, gentle falloff",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "probe-lens",
+  "en": "Probe lens",
+  "ko": "프로브 렌즈",
+  "cat": "lens",
+  "m": "작은 물체에 바짝 붙은 벌레 시점 같은 접사 원근이 보인다",
+  "p": "bug-eye probe lens skimming close past tiny objects",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "telephoto-compression",
+  "en": "Telephoto compression",
+  "ko": "망원 압축",
+  "cat": "lens",
+  "m": "먼 배경이 인물 바로 뒤에 붙은 듯 겹겹이 납작하게 눌려 보인다",
+  "p": "long lens, background stacked tight behind subject",
+  "src": "omniailab-ai-director/references/OPTICS SKILL.md"
+ },
+ {
+  "id": "wide-angle-close-up",
+  "en": "Wide-angle close-up",
+  "ko": "광각 클로즈업",
+  "cat": "lens",
+  "m": "카메라가 얼굴에 바짝 붙었는데도 주변 환경이 넓게 함께 보인다",
+  "p": "wide lens very close to face, environment visible",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "long-lens-surveillance",
+  "en": "Long-lens surveillance shot",
+  "ko": "망원 관찰샷",
+  "cat": "lens",
+  "m": "아주 먼 곳에서 망원으로 엿보듯 전경이 흐린 덩어리로 화면을 가린다",
+  "p": "extreme telephoto from afar, blurred foreground occlusion",
+  "src": "omniailab-ai-director/references/OPTICS SKILL.md"
+ },
+ {
+  "id": "ultra-wide-rectilinear",
+  "en": "Ultra-wide rectilinear",
+  "ko": "초광각 렉티리니어",
+  "cat": "lens",
+  "m": "전경 물체가 거대해지고 직선은 곧게 유지된 채 공간이 사방으로 퍼진다",
+  "p": "ultra-wide lens, huge foreground, straight lines kept",
+  "src": "omniailab-ai-director/references/OPTICS SKILL.md"
+ },
+ {
+  "id": "barrel-distortion",
+  "en": "Barrel distortion",
+  "ko": "배럴 디스토션",
+  "cat": "lens",
+  "m": "화면 가장자리 직선이 바깥으로 살짝 불룩하게 휘어 있다",
+  "p": "slight barrel distortion bowing edges outward",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "sixteen-mm-film-look",
+  "en": "16mm film look",
+  "ko": "16mm 필름 룩",
+  "cat": "color",
+  "m": "거친 굵은 입자와 살짝 흔들리는 기록영화 같은 질감이 보인다",
+  "p": "16mm film grain, gritty documentary texture",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "seventies-film-look",
+  "en": "1970s film look",
+  "ko": "70년대 필름 룩",
+  "cat": "color",
+  "m": "따뜻하고 바랜 색감과 부드러운 대비가 70년대 영화처럼 보인다",
+  "p": "warm faded 1970s cinema color and softness",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "kodak-vision3-500t",
+  "en": "Kodak Vision3 500T",
+  "ko": "코닥 비전3 500T",
+  "cat": "color",
+  "m": "밤 장면에 텅스텐 톤 푸른 기와 굵은 입자, 빛 번짐이 함께 보인다",
+  "p": "Kodak Vision3 500T night look, tungsten balance, grain",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "kodak-vision3-250d",
+  "en": "Kodak Vision3 250D",
+  "ko": "코닥 비전3 250D",
+  "cat": "color",
+  "m": "주광 장면에 자연스러운 피부색과 고운 필름 입자가 깔려 있다",
+  "p": "Kodak Vision3 250D daylight film, fine organic grain",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "kodak-2383-print",
+  "en": "Kodak 2383 print look",
+  "ko": "코닥 2383 프린트 룩",
+  "cat": "color",
+  "m": "깊고 진한 블랙과 높은 대비, 영화관 프린트 같은 색 밀도가 보인다",
+  "p": "Kodak 2383 print emulation, dense blacks, rich contrast",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "fujicolor-3513-print",
+  "en": "Fujicolor 3513DI print look",
+  "ko": "후지 3513 프린트 룩",
+  "cat": "color",
+  "m": "약간 차분한 청록 기운과 부드러운 블랙의 후지 프린트 색감이다",
+  "p": "Fujicolor 3513 print look, cooler mids, soft blacks",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "kodak-portra-400",
+  "en": "Kodak Portra 400",
+  "ko": "코닥 포트라 400",
+  "cat": "color",
+  "m": "피부가 따뜻하고 부드러우며 채도가 은은한 사진 필름 색감이다",
+  "p": "Kodak Portra 400 look, soft warm skin tones",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "kodak-ektar-100",
+  "en": "Kodak Ektar 100",
+  "ko": "코닥 엑타 100",
+  "cat": "color",
+  "m": "채도가 높고 입자가 매우 고운 선명한 필름 색감이다",
+  "p": "Kodak Ektar 100 look, saturated colors, fine grain",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "cinestill-800t",
+  "en": "CineStill 800T",
+  "ko": "시네스틸 800T",
+  "cat": "color",
+  "m": "야간 광원 주위에 붉은 할레이션이 번지고 푸른 텅스텐 톤이 감돈다",
+  "p": "CineStill 800T night, red halation around lights",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "triangle-composition",
+  "en": "Triangle composition",
+  "ko": "삼각 구도",
+  "cat": "comp",
+  "m": "인물이나 사물이 삼각형을 이루고 꼭짓점 인물이 우위에 서 보인다",
+  "p": "three figures arranged in a triangle, apex dominant",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "diagonal-composition",
+  "en": "Diagonal composition",
+  "ko": "대각선 구도",
+  "cat": "comp",
+  "m": "주요 선이나 인물 배치가 화면을 대각선으로 가로질러 역동적이다",
+  "p": "strong diagonal lines across frame",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "one-point-perspective",
+  "en": "One-point perspective",
+  "ko": "원포인트 퍼스펙티브",
+  "cat": "comp",
+  "m": "모든 선이 화면 중앙의 소실점 하나로 모인다",
+  "p": "centered single vanishing point, lines converging",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "atmospheric-perspective",
+  "en": "Atmospheric perspective",
+  "ko": "공기원근법",
+  "cat": "comp",
+  "m": "멀어질수록 흐리고 밝게 바래 안개 낀 듯 깊이가 생긴다",
+  "p": "distant layers fading pale and hazy",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "layered-depth",
+  "en": "Layered depth composition",
+  "ko": "레이어드 구도",
+  "cat": "comp",
+  "m": "전경·중경·배경에 각각 요소가 겹쳐 놓여 깊이가 읽힌다",
+  "p": "distinct foreground, midground and background layers",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "dirty-frame",
+  "en": "Dirty frame",
+  "ko": "더티 프레임",
+  "cat": "comp",
+  "m": "흐린 전경 물체가 화면 일부를 가려 엿보는 느낌을 준다",
+  "p": "out-of-focus foreground object partly blocking frame",
+  "src": "omniailab-ai-director/references/OPTICS SKILL.md"
+ },
+ {
+  "id": "divided-frame",
+  "en": "Divided frame composition",
+  "ko": "분할 프레임 구도",
+  "cat": "comp",
+  "m": "창틀이나 기둥이 두 인물 사이를 갈라 두 세계처럼 보이게 한다",
+  "p": "two characters separated by a window frame line",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "lead-room",
+  "en": "Lead room",
+  "ko": "리드 룸",
+  "cat": "comp",
+  "m": "움직이거나 바라보는 방향 앞쪽에 빈 공간을 넉넉히 남긴다",
+  "p": "extra space ahead of subject's movement direction",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "two-shot",
+  "en": "Two-shot",
+  "ko": "투샷",
+  "cat": "size",
+  "m": "두 인물이 한 화면에 함께 담겨 관계와 거리가 보인다",
+  "p": "two characters framed together in one shot",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "clean-single",
+  "en": "Clean single",
+  "ko": "클린 싱글",
+  "cat": "size",
+  "m": "상대 인물의 어깨나 뒤통수 없이 한 사람만 깔끔하게 잡힌다",
+  "p": "single on one actor, no foreground shoulder",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "shot-reverse-shot",
+  "en": "Shot/reverse shot",
+  "ko": "숏 리버스 숏",
+  "cat": "tr",
+  "m": "대화하는 두 사람을 마주 보는 각도로 번갈아 보여 준다",
+  "p": "alternate opposing angles between two speakers",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "crossing-the-line",
+  "en": "Crossing the line",
+  "ko": "이매지너리 라인 넘기",
+  "cat": "tr",
+  "m": "컷이 바뀌며 두 인물의 좌우 위치가 뒤바뀐다",
+  "p": "cut across the 180-degree axis, sides flip",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "cut-on-action",
+  "en": "Cut on action",
+  "ko": "컷 온 액션",
+  "cat": "tr",
+  "m": "동작이 이어지는 도중에 컷이 바뀌어 움직임이 끊김 없이 넘어간다",
+  "p": "cut mid-movement, action continues across the cut",
+  "src": "omniailab-ai-director/references/storyboard.md"
+ },
+ {
+  "id": "back-shot",
+  "en": "Back shot",
+  "ko": "백샷",
+  "cat": "angle",
+  "m": "인물의 등 뒤에서 찍어 뒷모습과 그가 보는 쪽이 함께 보인다",
+  "p": "camera behind character, back to lens",
+  "src": "omniailab-ai-director/references/storyboard.md"
+ },
+ {
+  "id": "profile-shot",
+  "en": "Profile shot",
+  "ko": "프로필 샷",
+  "cat": "angle",
+  "m": "인물이 정확히 옆을 향해 옆얼굴 실루엣이 보인다",
+  "p": "pure side profile of the face",
+  "src": "omniailab-ai-director/references/storyboard.md"
+ },
+ {
+  "id": "three-quarter-angle",
+  "en": "Three-quarter angle",
+  "ko": "3/4 앵글",
+  "cat": "angle",
+  "m": "정면과 옆 사이 비스듬한 각도에서 얼굴 입체가 드러난다",
+  "p": "camera at three-quarter angle to the face",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "hip-level-shot",
+  "en": "Hip-level shot",
+  "ko": "힙 레벨 샷",
+  "cat": "angle",
+  "m": "카메라가 허리·골반 높이에 놓여 손과 총집 등이 화면 중심에 온다",
+  "p": "camera at hip height",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "ground-level-shot",
+  "en": "Ground-level shot",
+  "ko": "그라운드 레벨 샷",
+  "cat": "angle",
+  "m": "렌즈가 지면이나 눈 높이에 바짝 붙어 바닥이 크게 보인다",
+  "p": "lens right at ground level skimming the surface",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "ozu-tatami-shot",
+  "en": "Tatami shot",
+  "ko": "다다미 숏",
+  "cat": "angle",
+  "m": "앉은 눈높이 정도의 낮은 고정 카메라가 정면으로 담담히 바라본다",
+  "p": "low static camera at seated height, frontal, still",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "direct-address",
+  "en": "Direct address to camera",
+  "ko": "제4의 벽 깨기",
+  "cat": "stage",
+  "m": "인물이 렌즈를 정면으로 바라보며 관객과 눈을 맞춘다",
+  "p": "character looks straight into the lens",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "pull-back-reveal",
+  "en": "Pull-back reveal",
+  "ko": "풀백 리빌",
+  "cat": "cam",
+  "m": "카메라가 천천히 물러나며 숨겨졌던 주변 상황이 드러난다",
+  "p": "slow pull back revealing surroundings",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "breathing-camera",
+  "en": "Breathing camera",
+  "ko": "브리딩 카메라",
+  "cat": "cam",
+  "m": "카메라가 아주 작게 앞뒤로 오가며 숨 쉬듯 흔들린다",
+  "p": "subtle slow in-and-out drift like breathing",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "counter-move",
+  "en": "Counter move",
+  "ko": "카운터 무브",
+  "cat": "cam",
+  "m": "인물이 움직이면 카메라가 반대 방향으로 호를 그리며 돈다",
+  "p": "camera arcs opposite to subject's movement",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "leading-shot",
+  "en": "Leading shot",
+  "ko": "리딩 샷",
+  "cat": "cam",
+  "m": "카메라가 인물 앞에서 뒷걸음질치며 다가오는 얼굴을 담는다",
+  "p": "camera retreats backward ahead of walking subject",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "shaky-cam",
+  "en": "Shaky cam",
+  "ko": "셰이키 캠",
+  "cat": "cam",
+  "m": "거칠고 빠른 흔들림으로 화면이 혼란스럽게 요동친다",
+  "p": "violent jittery handheld chaos",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "smear-frame",
+  "en": "Smear frame",
+  "ko": "스미어 프레임",
+  "cat": "fx",
+  "m": "휘두르는 궤적이 한 프레임 안에 길게 문질러진 형태로 그려진다",
+  "p": "animated smear frames on fast swings",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "impact-frame",
+  "en": "Impact frame",
+  "ko": "임팩트 프레임",
+  "cat": "fx",
+  "m": "타격 순간 고대비 흑백 반전 같은 정지 컷이 번쩍 끼어든다",
+  "p": "high-contrast flash impact frame on hit",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "speed-lines",
+  "en": "Speed lines",
+  "ko": "스피드 라인",
+  "cat": "fx",
+  "m": "배경에 직선 속도선이 흘러 초고속 움직임을 나타낸다",
+  "p": "anime speed lines streaking behind subject",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "animating-on-twos",
+  "en": "Animating on twos",
+  "ko": "투즈 작화",
+  "cat": "style",
+  "m": "동작이 두 프레임마다 바뀌어 약간 끊기듯 리듬감 있게 움직인다",
+  "p": "hand-drawn animation on twos, stepped motion",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "blade-clash-sparks",
+  "en": "Blade clash sparks",
+  "ko": "칼날 스파크",
+  "cat": "fx",
+  "m": "두 칼날이 맞부딪히는 지점에서 불꽃이 튄다",
+  "p": "sparks burst where blades collide",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "shockwave-ring",
+  "en": "Shockwave ring",
+  "ko": "충격파 링",
+  "cat": "fx",
+  "m": "충돌 지점에서 물·먼지가 고리 모양으로 바깥으로 밀려난다",
+  "p": "ring-shaped shockwave pushing water and dust outward",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "heat-haze",
+  "en": "Heat haze",
+  "ko": "아지랑이 효과",
+  "cat": "fx",
+  "m": "불이나 뜨거운 지면 위 공기가 일렁여 배경이 물결처럼 흔들린다",
+  "p": "shimmering heat distortion above flames",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "lateral-staging",
+  "en": "Lateral staging",
+  "ko": "횡방향 동선",
+  "cat": "stage",
+  "m": "인물이 화면 왼쪽에서 오른쪽으로 가로질러 이동한다",
+  "p": "actors cross the frame side to side",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "depth-staging",
+  "en": "Depth staging",
+  "ko": "종심 동선",
+  "cat": "stage",
+  "m": "인물이 카메라 쪽으로 오거나 화면 깊숙이 멀어지며 움직인다",
+  "p": "actors move toward or away from camera in depth",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "circular-staging",
+  "en": "Circular staging",
+  "ko": "원형 동선",
+  "cat": "stage",
+  "m": "인물이 카메라나 다른 인물 주위를 원을 그리며 돈다",
+  "p": "actors circle around each other or the camera",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "zone-staging",
+  "en": "Zone staging",
+  "ko": "존 스테이징",
+  "cat": "stage",
+  "m": "여러 무리가 공간의 구역별로 나뉘어 각자 자리에서 연기한다",
+  "p": "crowd split into distinct groups in separate areas",
+  "src": "omniailab-ai-director/references/film-art/05-staging-and-camera.md"
+ },
+ {
+  "id": "surround-formation",
+  "en": "Surround formation",
+  "ko": "포위 대형",
+  "cat": "stage",
+  "m": "적들이 주인공을 둥글게 에워싸고 한쪽에만 빈틈이 있다",
+  "p": "attackers encircle hero leaving one gap",
+  "src": "omniailab-ai-director/references/BLOCKING SKILL.md"
+ },
+ {
+  "id": "back-to-back-stance",
+  "en": "Back-to-back stance",
+  "ko": "등 맞대기",
+  "cat": "stage",
+  "m": "두 인물이 등을 맞대고 서서 각자 바깥 적을 겨눈다",
+  "p": "two fighters back to back facing outward",
+  "src": "omniailab-ai-director/references/BLOCKING SKILL.md"
+ },
+ {
+  "id": "one-vs-many-fight",
+  "en": "One-versus-many fight",
+  "ko": "일대다 격투",
+  "cat": "stage",
+  "m": "한 사람 주위로 쓰러진 적들이 부채꼴로 흩어져 있다",
+  "p": "lone fighter amid downed opponents fanned around",
+  "src": "omniailab-ai-director/references/BLOCKING SKILL.md"
+ },
+ {
+  "id": "pass-through-strike",
+  "en": "Pass-through strike",
+  "ko": "교차 일격",
+  "cat": "stage",
+  "m": "두 검객이 엇갈려 지나친 뒤 잠시 후 한쪽이 무너진다",
+  "p": "duelists dash past each other, one falls after",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "wall-kick-off",
+  "en": "Wall kick-off",
+  "ko": "벽 차기 반동",
+  "cat": "stage",
+  "m": "벽이나 기둥을 발로 차고 튕겨 나와 다시 공격에 들어간다",
+  "p": "fighter kicks off wall to rebound into attack",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "parry-and-counter",
+  "en": "Parry and counter",
+  "ko": "패리 앤 카운터",
+  "cat": "stage",
+  "m": "상대 공격을 막아 흘린 직후 생긴 틈으로 반격한다",
+  "p": "block deflects strike, instant counterattack",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "sweep-takedown",
+  "en": "Sweep takedown",
+  "ko": "스윕 테이크다운",
+  "cat": "stage",
+  "m": "발로 상대 다리를 걸어 바닥으로 넘어뜨린다",
+  "p": "leg sweep dropping opponent to the ground",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "skid-stop",
+  "en": "Skid stop",
+  "ko": "스키드 스톱",
+  "cat": "stage",
+  "m": "돌진하던 인물이 땅을 미끄러지며 흙먼지를 일으키고 멈춘다",
+  "p": "sliding to a halt, feet kicking up dust",
+  "src": "omniailab-ai-director/references/COMBAT SKILL.md"
+ },
+ {
+  "id": "crowd-scatter",
+  "en": "Crowd scatter",
+  "ko": "군중 흩어짐",
+  "cat": "stage",
+  "m": "위협 중심에서 사람들이 사방으로 겹겹이 흩어져 달아난다",
+  "p": "crowd fleeing outward away from threat",
+  "src": "omniailab-ai-director/references/BLOCKING SKILL.md"
+ },
+ {
+  "id": "film-noir-look",
+  "en": "Film noir look",
+  "ko": "필름 누아르",
+  "cat": "style",
+  "m": "짙은 그림자, 블라인드 빛, 모자 쓴 인물의 흑백 고대비 범죄극 화면이다",
+  "p": "1940s film noir, hard shadows, high-contrast monochrome",
+  "src": "omniailab-ai-director/examples/camera-light/布光方案_索引.md"
+ },
+ {
+  "id": "old-hollywood-glamour",
+  "en": "Old Hollywood glamour",
+  "ko": "올드 할리우드 글래머",
+  "cat": "style",
+  "m": "위에서 내리는 부드러운 빛과 살짝 흐린 초점의 우아한 고전 인물 사진 느낌이다",
+  "p": "1940s Hollywood glamour portrait, soft focus, top light",
+  "src": "omniailab-ai-director/examples/camera-light/摄影机预设_索引.md"
+ },
+ {
+  "id": "lubezki-natural-light",
+  "en": "Lubezki natural-light look",
+  "ko": "루베즈키 자연광 룩",
+  "cat": "style",
+  "m": "자연광만 쓴 광각 핸드헬드가 인물 곁을 길게 따라간다",
+  "p": "natural light wide-angle handheld long take",
+  "src": "omniailab-ai-director/references/CINEDANCE SKILL.md"
+ },
+ {
+  "id": "pawlikowski-academy-bw",
+  "en": "Pawlikowski academy-ratio B&W",
+  "ko": "파블리코프스키 흑백",
+  "cat": "style",
+  "m": "4:3 흑백 화면에 인물이 화면 아래쪽에 작게 놓이고 위가 크게 비어 있다",
+  "p": "4:3 black and white, subject low with large headroom",
+  "src": "omniailab-ai-director/references/LIRA SKILL.md"
+ },
+ {
+  "id": "hou-hsiao-hsien-long-take",
+  "en": "Distant static long take",
+  "ko": "원거리 고정 롱테이크",
+  "cat": "style",
+  "m": "멀리 떨어진 고정 카메라가 인물들을 담담히 오래 지켜본다",
+  "p": "distant locked camera observing actors in one long take",
+  "src": "omniailab-ai-director/references/film-art/04-visual-language.md"
+ },
+ {
+  "id": "wong-kar-wai-look",
+  "en": "Wong Kar-wai look",
+  "ko": "왕가위 룩",
+  "cat": "style",
+  "m": "빨강·초록 네온 속 인물이 화면 끝에 몰리고 앞쪽 유리나 문틀이 얼굴을 가린다",
+  "p": "Wong Kar-wai style neon-soaked off-center framing, foreground obstruction",
+  "src": "omniailab-ai-director/examples/director-presets/09_王家卫.md"
+ },
+ {
+  "id": "step-printing",
+  "en": "Step-printed motion smear",
+  "ko": "스텝 프린팅",
+  "cat": "fx",
+  "m": "움직이는 인물만 끊기는 잔상과 번진 꼬리를 남기며 프레임이 뚝뚝 넘어간다",
+  "p": "step-printed slow shutter smear, stuttering motion trails",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "wes-anderson-look",
+  "en": "Wes Anderson look",
+  "ko": "웨스 앤더슨 룩",
+  "cat": "style",
+  "m": "정면 중앙 대칭 구도에 파스텔 색 세트가 인형의 집처럼 반듯하게 놓여 있다",
+  "p": "Wes Anderson style centered symmetry, pastel dollhouse set",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "zhang-yimou-look",
+  "en": "Zhang Yimou look",
+  "ko": "장예모 룩",
+  "cat": "style",
+  "m": "빨강·금색 같은 한 가지 강한 색이 화면 대부분을 덮고 군중이 줄지어 배열된다",
+  "p": "Zhang Yimou style single saturated color field, ritual crowd arrays",
+  "src": "omniailab-ai-director/examples/director-presets/15_张艺谋.md"
+ },
+ {
+  "id": "nolan-look",
+  "en": "Christopher Nolan look",
+  "ko": "크리스토퍼 놀란 룩",
+  "cat": "style",
+  "m": "채도 낮은 회청색 실사 공간에 기계·건축이 크고 선명하게 잡히고 인물은 작다",
+  "p": "Nolan style practical large-format realism, muted steel tones",
+  "src": "omniailab-ai-director/examples/director-presets/10_诺兰.md"
+ },
+ {
+  "id": "villeneuve-look",
+  "en": "Denis Villeneuve look",
+  "ko": "드니 빌뇌브 룩",
+  "cat": "style",
+  "m": "안개 낀 단색 공간에 거대한 기하 구조물과 아주 작은 인물이 낮은 지평선 위에 선다",
+  "p": "Villeneuve style monolithic architecture, tiny figure, monochrome haze",
+  "src": "omniailab-ai-director/examples/director-presets/11_维伦纽瓦.md"
+ },
+ {
+  "id": "deakins-look",
+  "en": "Roger Deakins look",
+  "ko": "로저 디킨스 룩",
+  "cat": "style",
+  "m": "광원 하나에서 오는 부드러운 명암과 깔끔한 기하 구도, 옅은 안개가 정갈하다",
+  "p": "Roger Deakins style single motivated source, clean geometric frames",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "fincher-look",
+  "en": "David Fincher look",
+  "ko": "데이비드 핀처 룩",
+  "cat": "style",
+  "m": "청록 그늘과 호박색 실내등이 공존하고 어두운 부분도 질감이 보이게 들려 있다",
+  "p": "Fincher style teal-green shadows, amber practicals, precise locked frames",
+  "src": "omniailab-ai-director/examples/director-presets/12_芬奇.md"
+ },
+ {
+  "id": "ridley-scott-look",
+  "en": "Ridley Scott look",
+  "ko": "리들리 스콧 룩",
+  "cat": "style",
+  "m": "연기 낀 산업 공간을 강한 역광 빔이 가르고 파이프·기계가 겹겹이 인물을 감싼다",
+  "p": "Ridley Scott style smoky industrial backlight, layered machinery",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "kubrick-look",
+  "en": "Stanley Kubrick look",
+  "ko": "스탠리 큐브릭 룩",
+  "cat": "style",
+  "m": "광각 일점투시 복도 한가운데 인물이 서고 고르게 밝은 차가운 조명이 깔린다",
+  "p": "Kubrick style one-point perspective, wide lens, even cold lighting",
+  "src": "omniailab-ai-director/examples/director-presets/03_库布里克.md"
+ },
+ {
+  "id": "malick-look",
+  "en": "Terrence Malick look",
+  "ko": "테런스 맬릭 룩",
+  "cat": "style",
+  "m": "해를 등진 인물 곁을 광각 카메라가 떠다니고 플레어와 풀잎, 손이 화면을 채운다",
+  "p": "Malick style golden backlit drifting wide-angle, hands in grass",
+  "src": "omniailab-ai-director/examples/director-presets/18_马力克.md"
+ },
+ {
+  "id": "sofia-coppola-look",
+  "en": "Sofia Coppola look",
+  "ko": "소피아 코폴라 룩",
+  "cat": "style",
+  "m": "연분홍·크림색 저대비 화면에 혼자 있는 인물이 안개처럼 부드럽게 잡힌다",
+  "p": "Sofia Coppola style soft pastel haze, quiet lonely interiors",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "kurosawa-look",
+  "en": "Akira Kurosawa look",
+  "ko": "구로사와 아키라 룩",
+  "cat": "style",
+  "m": "비바람과 진흙 속 무리가 망원으로 압축돼 가로 띠처럼 화면을 지나간다",
+  "p": "Kurosawa style rain-lashed telephoto crowds, high-contrast weather",
+  "src": "omniailab-ai-director/examples/director-presets/04_黑泽明.md"
+ },
+ {
+  "id": "hou-hsiao-hsien-look",
+  "en": "Hou Hsiao-hsien look",
+  "ko": "허우샤오시엔 룩",
+  "cat": "style",
+  "m": "멀찍이 고정된 카메라가 문틀 너머 방 안 사람들을 자연광 그대로 오래 지켜본다",
+  "p": "Hou Hsiao-hsien style distant static long take through doorway",
+  "src": "omniailab-ai-director/examples/director-presets/16_侯孝贤.md"
+ },
+ {
+  "id": "edward-yang-look",
+  "en": "Edward Yang look",
+  "ko": "에드워드 양 룩",
+  "cat": "style",
+  "m": "유리와 현대 건물 속 여러 인물이 깊은 초점의 층마다 나뉘어 동시에 보인다",
+  "p": "Edward Yang style deep-focus urban ensemble, glass reflections",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "tsui-hark-wuxia-look",
+  "en": "Tsui Hark wuxia look",
+  "ko": "서극 무협 룩",
+  "cat": "style",
+  "m": "초광각 왜곡과 탈색된 역광, 거친 입자 속에 모래먼지가 휘몰아치는 무협 장면",
+  "p": "Tsui Hark 90s wuxia, ultra-wide distortion, bleached backlight, sandstorm",
+  "src": "omniailab-ai-director/examples/aesthetics/A02_徐克_江湖狂沙.md"
+ },
+ {
+  "id": "shaw-brothers-look",
+  "en": "Shaw Brothers look",
+  "ko": "쇼 브라더스 룩",
+  "cat": "style",
+  "m": "누런 텅스텐 경조명 아래 원색 의상이 번들거리는 티 나게 인공적인 세트 무협",
+  "p": "1970s Shaw Brothers studio wuxia, saturated Eastmancolor, hard stage light",
+  "src": "omniailab-ai-director/examples/aesthetics/A03_邵氏兄弟_复古棚拍.md"
+ },
+ {
+  "id": "king-hu-look",
+  "en": "King Hu look",
+  "ko": "호금전 룩",
+  "cat": "style",
+  "m": "안개 속 협객 실루엣이 여백 가득한 프레임에 서고 옷자락만 바람에 펄럭인다",
+  "p": "King Hu style misty wuxia silhouette, negative space, wind-blown robes",
+  "src": "omniailab-ai-director/examples/aesthetics/A04_胡金铨_东方空灵肃杀.md"
+ },
+ {
+  "id": "michael-bay-hero-shot",
+  "en": "Michael Bay hero shot",
+  "ko": "마이클 베이 히어로 샷",
+  "cat": "cam",
+  "m": "바닥에서 올려다보며 일어서는 주인공 둘레를 카메라가 일정 속도로 회전한다",
+  "p": "low-angle 360 orbit around rising hero, telephoto, golden backlight",
+  "src": "omniailab-ai-director/examples/aesthetics/A05_迈克尔贝式英雄镜头.md"
+ },
+ {
+  "id": "frutiger-aero",
+  "en": "Frutiger Aero",
+  "ko": "프루티거 에어로",
+  "cat": "style",
+  "m": "쨍한 하늘색과 연두색, 반투명 젤리·유리·크롬이 햇빛에 번쩍이는 2000년대 미학",
+  "p": "Frutiger Aero glossy blue-green, bubbles, chrome, jelly plastic",
+  "src": "omniailab-ai-director/examples/aesthetics/A07_Frutiger_Aero_千禧科技乐观.md"
+ },
+ {
+  "id": "spielberg-look",
+  "en": "Steven Spielberg look",
+  "ko": "스필버그 룩",
+  "cat": "style",
+  "m": "따뜻한 호박색 화면에 안개를 뚫는 빛줄기가 보이고 놀란 얼굴이 먼저 잡힌다",
+  "p": "Spielberg style warm amber, hazy light beams, awestruck faces",
+  "src": "omniailab-ai-director/examples/director-presets/01_斯皮尔伯格.md"
+ },
+ {
+  "id": "spielberg-face",
+  "en": "Spielberg face",
+  "ko": "스필버그 페이스",
+  "cat": "size",
+  "m": "경이로운 무언가를 올려다보는 인물의 얼굴로 천천히 다가가는 반응 클로즈업",
+  "p": "slow push-in on awestruck face looking off-screen",
+  "src": "omniailab-ai-director/examples/director-presets/01_斯皮尔伯格.md"
+ },
+ {
+  "id": "hitchcock-look",
+  "en": "Alfred Hitchcock look",
+  "ko": "히치콕 룩",
+  "cat": "style",
+  "m": "문틈·커튼 너머로 엿보는 구도에 블라인드 줄무늬 그림자가 깔린 긴장된 화면",
+  "p": "Hitchcock style voyeuristic framing, striped blind shadows, suspense",
+  "src": "omniailab-ai-director/examples/director-presets/02_希区柯克.md"
+ },
+ {
+  "id": "scorsese-look",
+  "en": "Martin Scorsese look",
+  "ko": "마틴 스코세이지 룩",
+  "cat": "style",
+  "m": "스테디캠이 인물을 따라 붐비는 공간을 뚫고 들어가고 빨강·나트륨 조명이 섞인다",
+  "p": "Scorsese style gliding Steadicam entrance, saturated club reds",
+  "src": "omniailab-ai-director/examples/director-presets/05_斯科塞斯.md"
+ },
+ {
+  "id": "crash-zoom",
+  "en": "Crash zoom",
+  "ko": "크래시 줌",
+  "cat": "cam",
+  "m": "카메라는 그대로인데 렌즈가 1초 안에 인물 얼굴로 확 당겨진다",
+  "p": "sudden fast zoom into face",
+  "src": "omniailab-ai-director/examples/director-presets/05_斯科塞斯.md"
+ },
+ {
+  "id": "fellini-look",
+  "en": "Federico Fellini look",
+  "ko": "펠리니 룩",
+  "cat": "style",
+  "m": "과장된 얼굴의 군중이 행렬처럼 지나가고 카메라가 그 사이를 떠다니는 꿈 같은 화면",
+  "p": "Fellini style carnival procession, grotesque faces, floating camera",
+  "src": "omniailab-ai-director/examples/director-presets/06_费里尼.md"
+ },
+ {
+  "id": "procession-staging",
+  "en": "Procession staging",
+  "ko": "행렬 연출",
+  "cat": "stage",
+  "m": "여러 인물이 줄지어 화면을 가로지르고 카메라가 옆으로 따라가며 훑는다",
+  "p": "crowd parade crossing frame, camera tracking alongside",
+  "src": "omniailab-ai-director/examples/director-presets/06_费里尼.md"
+ },
+ {
+  "id": "bergman-look",
+  "en": "Ingmar Bergman look",
+  "ko": "잉마르 베리만 룩",
+  "cat": "style",
+  "m": "방 안 두 얼굴을 정면 망원으로 길게 잡고 한쪽 빛만 받아 반쪽이 어둡다",
+  "p": "Bergman style intimate frontal faces, hard side light, long takes",
+  "src": "omniailab-ai-director/examples/director-presets/07_伯格曼.md"
+ },
+ {
+  "id": "face-profile-two-shot",
+  "en": "Face-and-profile two-shot",
+  "ko": "정면·측면 투 샷",
+  "cat": "comp",
+  "m": "한 사람은 정면, 다른 사람은 옆얼굴로 앞뒤 겹쳐 한 프레임에 들어온다",
+  "p": "two faces overlapping, one frontal one in profile",
+  "src": "omniailab-ai-director/examples/director-presets/07_伯格曼.md"
+ },
+ {
+  "id": "tarkovsky-look",
+  "en": "Andrei Tarkovsky look",
+  "ko": "타르콥스키 룩",
+  "cat": "style",
+  "m": "고정된 긴 장면 속 물방울·불·바람만 움직이고 흙빛 젖은 질감이 가득하다",
+  "p": "Tarkovsky style static long take, dripping water, fire, muddy textures",
+  "src": "omniailab-ai-director/examples/director-presets/08_塔可夫斯基.md"
+ },
+ {
+  "id": "refn-look",
+  "en": "Nicolas Winding Refn look",
+  "ko": "니콜라스 빈딩 레픈 룩",
+  "cat": "style",
+  "m": "정면 중앙에 선 인물을 마젠타·전기청색 단색 조명이 경계선 지어 덮는다",
+  "p": "Refn style centered frontal, hard-edged magenta and blue neon",
+  "src": "omniailab-ai-director/examples/director-presets/13_雷弗恩.md"
+ },
+ {
+  "id": "bi-gan-look",
+  "en": "Bi Gan look",
+  "ko": "비간 룩",
+  "cat": "style",
+  "m": "젖은 소도시 길을 카메라가 인물 뒤에서 꿈결처럼 떠다니며 한 번에 따라간다",
+  "p": "Bi Gan style dreamy drifting long take, wet neon small town",
+  "src": "omniailab-ai-director/examples/director-presets/14_毕赣.md"
+ },
+ {
+  "id": "park-chan-wook-look",
+  "en": "Park Chan-wook look",
+  "ko": "박찬욱 룩",
+  "cat": "style",
+  "m": "무늬 가득한 벽지·소품이 화면을 채우고 대칭 구도 속 색이 화려하게 겹친다",
+  "p": "Park Chan-wook style ornate patterned sets, baroque symmetry",
+  "src": "omniailab-ai-director/examples/director-presets/17_朴赞郁.md"
+ },
+ {
+  "id": "impossible-camera-move",
+  "en": "Impossible camera move",
+  "ko": "불가능한 카메라 무빙",
+  "cat": "cam",
+  "m": "카메라가 벽·바닥을 통과하거나 물리적으로 갈 수 없는 경로로 이어서 움직인다",
+  "p": "camera glides through wall in impossible continuous move",
+  "src": "omniailab-ai-director/examples/director-presets/17_朴赞郁.md"
+ },
+ {
+  "id": "michael-mann-look",
+  "en": "Michael Mann look",
+  "ko": "마이클 만 룩",
+  "cat": "style",
+  "m": "나트륨 주황과 청록이 부딪히는 밤 도시를 배경으로 작은 인물이 유리 너머 서 있다",
+  "p": "Michael Mann style digital night city, mixed sodium and cyan",
+  "src": "omniailab-ai-director/examples/director-presets/19_迈克尔曼.md"
+ },
+ {
+  "id": "coen-brothers-look",
+  "en": "Coen brothers look",
+  "ko": "코엔 형제 룩",
+  "cat": "style",
+  "m": "광각 로앵글 정면 구도에 천장 조명이 눈두덩에 그늘을 만드는 건조한 화면",
+  "p": "Coen brothers style wide low-angle deadpan symmetry, harsh top light",
+  "src": "omniailab-ai-director/examples/director-presets/20_科恩兄弟.md"
+ },
+ {
+  "id": "godard-new-wave-look",
+  "en": "French New Wave look",
+  "ko": "누벨바그 룩",
+  "cat": "style",
+  "m": "거리 실제 장소에서 핸드헬드로 찍고 같은 구도 안에서 툭툭 끊기는 점프 컷",
+  "p": "French New Wave handheld street, natural light, jump cuts",
+  "src": "omniailab-ai-director/references/film-art/15-national-style.md"
+ },
+ {
+  "id": "parallel-posing",
+  "en": "Parallel figure posing",
+  "ko": "평행 포즈 구도",
+  "cat": "comp",
+  "m": "화면 속 인물들이 같은 자세·같은 방향으로 나란히 앉거나 서 있다",
+  "p": "figures mirroring same posture side by side",
+  "src": "omniailab-ai-director/references/film-art/15-national-style.md"
+ },
+ {
+  "id": "fassbinder-look",
+  "en": "Fassbinder look",
+  "ko": "파스빈더 룩",
+  "cat": "style",
+  "m": "거울과 문틀이 인물을 겹겹이 가두는 단출한 세트의 멜로드라마 화면",
+  "p": "Fassbinder style mirrors and doorframes trapping figures",
+  "src": "omniailab-ai-director/references/film-art/15-national-style.md"
+ },
+ {
+  "id": "mizoguchi-long-take",
+  "en": "One scene, one shot (Mizoguchi)",
+  "ko": "미조구치 원신 원숏",
+  "cat": "style",
+  "m": "컷 없이 한 장면 전체를 멀리서 한 번에 찍어 인물이 프레임 안에서 오간다",
+  "p": "single distant uncut take covering whole scene",
+  "src": "omniailab-ai-director/references/film-art/15-national-style.md"
+ },
+ {
+  "id": "john-woo-look",
+  "en": "John Woo look",
+  "ko": "오우삼 룩",
+  "cat": "style",
+  "m": "총격·액션의 결정적 순간이 슬로모션으로 늘어나며 비장하게 아름답게 보인다",
+  "p": "John Woo style balletic slow-motion gunplay",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "wire-work",
+  "en": "Wire work (wire-fu)",
+  "ko": "와이어 액션",
+  "cat": "fx",
+  "m": "인물이 비현실적으로 높이 떠오르거나 맞고 공중으로 확 날아간다",
+  "p": "wire-assisted flying leap, body yanked through air",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "impact-powder",
+  "en": "Impact powder puff",
+  "ko": "타격 파우더",
+  "cat": "fx",
+  "m": "주먹·발이 닿는 순간 옷이나 몸에서 하얀 가루가 확 터져 나온다",
+  "p": "white powder burst on punch impact",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "three-shot-action-cut",
+  "en": "Three-shot action cut",
+  "ko": "삼단 액션 컷",
+  "cat": "tr",
+  "m": "한 동작을 시작·충격·결과 세 컷으로 나눠 빠르게 이어 붙인다",
+  "p": "action split into windup, impact, result cuts",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "wide-close-wide-cut",
+  "en": "Wide–close–wide cutting",
+  "ko": "와이드-클로즈-와이드 편집",
+  "cat": "tr",
+  "m": "전체 샷에서 타격 클로즈업으로 튀었다가 다시 전체 샷으로 돌아온다",
+  "p": "cut wide, punch-in close on impact, back to wide",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "overlapping-action-edit",
+  "en": "Overlapping action edit",
+  "ko": "반복 타격 컷",
+  "cat": "tr",
+  "m": "같은 타격이나 폭발이 여러 각도로 연달아 반복돼 실제보다 길게 보인다",
+  "p": "same impact repeated from multiple angles",
+  "src": "omniailab-ai-director/references/film-art/14-genre-craft.md"
+ },
+ {
+  "id": "minimal-product-still-life",
+  "en": "Minimalist product still life",
+  "ko": "미니멀 제품 정물",
+  "cat": "style",
+  "m": "깨끗한 기하 받침 위 제품 하나에 넓은 여백과 정밀한 윤곽광이 떨어진다",
+  "p": "minimal product on geometric plinth, clean gradient light",
+  "src": "omniailab-ai-director/references/photo-styles.md"
+ },
+ {
+  "id": "beauty-lighting",
+  "en": "Beauty lighting",
+  "ko": "뷰티 라이팅",
+  "cat": "light",
+  "m": "정면의 고르고 부드러운 빛이 얼굴 그림자를 지우고 눈·입술에 작은 하이라이트만 남긴다",
+  "p": "soft even frontal beauty light, crisp catchlights",
+  "src": "omniailab-ai-director/references/photo-styles.md"
+ },
+ {
+  "id": "palace-glamour",
+  "en": "Chinese palace glamour",
+  "ko": "궁중 고풍 화보",
+  "cat": "style",
+  "m": "궁등 불빛 아래 비단·자수·금장식이 호박색으로 빛나는 따뜻한 고풍 인물 화보",
+  "p": "warm gold palace lantern light, silk and jewelry glamour",
+  "src": "omniailab-ai-director/references/photo-styles.md"
+ },
+ {
+  "id": "kodak-vision3-50d",
+  "en": "Kodak Vision3 50D",
+  "ko": "코닥 비전3 50D",
+  "cat": "color",
+  "m": "맑은 낮 외경이 입자 거의 없이 선명하고 피부색이 자연스럽게 밝다",
+  "p": "Kodak Vision3 50D daylight, ultra-fine grain",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-vision3-200t",
+  "en": "Kodak Vision3 200T",
+  "ko": "코닥 비전3 200T",
+  "cat": "color",
+  "m": "텅스텐 실내광 아래 피부는 자연스럽고 창밖·바깥 공간은 맑은 푸른빛을 띤다",
+  "p": "Kodak Vision3 200T tungsten, clean blue exteriors",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-portra-160",
+  "en": "Kodak Portra 160",
+  "ko": "코닥 포트라 160",
+  "cat": "color",
+  "m": "낮은 대비의 깨끗한 색과 크림 같은 하이라이트, 고운 입자의 인물 사진 톤",
+  "p": "Kodak Portra 160 creamy highlights, fine grain",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-portra-800",
+  "en": "Kodak Portra 800",
+  "ko": "코닥 포트라 800",
+  "cat": "color",
+  "m": "저조도 실내·해질녘 인물에 눈에 띄는 입자와 따뜻한 피부가 남는다",
+  "p": "Kodak Portra 800 low light, visible grain, warm skin",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-gold-200",
+  "en": "Kodak Gold 200",
+  "ko": "코닥 골드 200",
+  "cat": "color",
+  "m": "노란 햇살 기운과 진한 빨강·주황이 도는 가족 앨범 같은 필름 사진 톤",
+  "p": "Kodak Gold 200 sunny warm nostalgic snapshot",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "fuji-pro-400h",
+  "en": "Fujifilm Pro 400H",
+  "ko": "후지 프로 400H",
+  "cat": "color",
+  "m": "파스텔 톤 피부와 맑은 연두, 살짝 차가운 그늘의 낮은 대비 화면",
+  "p": "Fuji Pro 400H pastel greens, cool airy shadows",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "fuji-velvia-50",
+  "en": "Fujifilm Velvia 50",
+  "ko": "후지 벨비아 50",
+  "cat": "color",
+  "m": "풍경의 초록·파랑이 폭발하듯 진하고 대비가 강한 슬라이드 필름 색",
+  "p": "Fuji Velvia 50 hyper-saturated landscape, high contrast",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-double-x-5222",
+  "en": "Kodak Double-X 5222",
+  "ko": "코닥 더블엑스 5222",
+  "cat": "color",
+  "m": "깊은 검정과 밝은 하이라이트 사이 회색 단계가 풍부한 고전 영화 흑백",
+  "p": "Kodak Double-X 5222 classic cinema black and white",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "kodak-tri-x-400",
+  "en": "Kodak Tri-X 400",
+  "ko": "코닥 트라이엑스 400",
+  "cat": "color",
+  "m": "굵은 입자와 강한 흑백 대비가 거친 보도사진·스트리트 느낌을 낸다",
+  "p": "Kodak Tri-X 400 gritty high-contrast B&W grain",
+  "src": "omniailab-ai-director/references/capture-films.md"
+ },
+ {
+  "id": "eastmancolor-look",
+  "en": "Eastmancolor look",
+  "ko": "이스트만컬러 룩",
+  "cat": "color",
+  "m": "누렇게 바랜 듯 진한 빨강·금색이 도드라지는 70년대 극장 필름 색감",
+  "p": "1970s Eastmancolor, saturated yellowish retro film",
+  "src": "omniailab-ai-director/examples/aesthetics/A03_邵氏兄弟_复古棚拍.md"
+ },
+ {
+  "id": "large-format-70mm",
+  "en": "70mm / IMAX large-format look",
+  "ko": "70mm·아이맥스 대형 포맷 룩",
+  "cat": "lens",
+  "m": "광각인데도 왜곡이 적고 전체가 놀랍도록 선명하며 공간 깊이가 크다",
+  "p": "65mm large-format clarity, wide yet undistorted, vast depth",
+  "src": "omniailab-ai-director/examples/aesthetics/A06_诺兰_敦刻尔克.md"
+ },
+ {
+  "id": "bleach-bypass",
+  "en": "Bleach bypass",
+  "ko": "블리치 바이패스",
+  "cat": "color",
+  "m": "채도가 빠지고 대비가 세져 은빛으로 탈색된 거친 화면이 된다",
+  "p": "bleach bypass, desaturated silvery high contrast",
+  "src": "omniailab-ai-director/references/aesthetic-recipes.md"
+ },
+ {
+  "id": "push-processing",
+  "en": "Push-processed film look",
+  "ko": "증감 현상 룩",
+  "cat": "color",
+  "m": "입자가 굵어지고 대비가 올라가며 어두운 부분이 탁하게 뭉친다",
+  "p": "push-processed film, heavy grain, murky contrast",
+  "src": "omniailab-ai-director/examples/aesthetics/A02_徐克_江湖狂沙.md"
+ },
+ {
+  "id": "desaturated-grade",
+  "en": "Desaturated grade",
+  "ko": "탈색 그레이딩",
+  "cat": "color",
+  "m": "색이 거의 빠져 회색빛 하늘과 바다처럼 차갑고 창백한 톤으로 가라앉는다",
+  "p": "desaturated pale cold grade",
+  "src": "omniailab-ai-director/examples/aesthetics/A06_诺兰_敦刻尔克.md"
+ },
+ {
+  "id": "pastel-palette",
+  "en": "Pastel palette",
+  "ko": "파스텔 팔레트",
+  "cat": "color",
+  "m": "분홍·민트·겨자색 같은 연한 색만 제한적으로 써서 화면이 사탕처럼 정돈된다",
+  "p": "limited pastel color palette",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "single-accent-color",
+  "en": "Single accent color",
+  "ko": "단일 포인트 컬러",
+  "cat": "color",
+  "m": "무채색에 가까운 화면에 빨간 옷처럼 한 곳만 강한 색이 시선을 잡는다",
+  "p": "muted frame with one saturated accent color",
+  "src": "omniailab-ai-director/examples/director-presets/01_斯皮尔伯格.md"
+ },
+ {
+  "id": "monochromatic-palette",
+  "en": "Monochromatic palette",
+  "ko": "단색 팔레트",
+  "cat": "color",
+  "m": "한 장면 전체가 빨강이나 노랑 같은 한 가지 색조로 뒤덮여 있다",
+  "p": "whole scene dominated by one hue",
+  "src": "omniailab-ai-director/examples/director-presets/15_张艺谋.md"
+ },
+ {
+  "id": "lifted-blacks",
+  "en": "Lifted blacks",
+  "ko": "리프티드 블랙",
+  "cat": "color",
+  "m": "검정이 완전히 꺼지지 않고 회색빛으로 들려 그늘 속 질감이 보인다",
+  "p": "lifted matte blacks, visible shadow detail",
+  "src": "omniailab-ai-director/examples/director-presets/12_芬奇.md"
+ },
+ {
+  "id": "blown-highlights",
+  "en": "Blown-out highlights",
+  "ko": "하이라이트 날림",
+  "cat": "color",
+  "m": "역광이나 햇빛이 하얗게 타버려 밝은 부분이 디테일 없이 번진다",
+  "p": "overexposed blown highlights, blooming backlight",
+  "src": "omniailab-ai-director/examples/aesthetics/A02_徐克_江湖狂沙.md"
+ },
+ {
+  "id": "sodium-vapor-light",
+  "en": "Sodium-vapor streetlight",
+  "ko": "나트륨 가로등 조명",
+  "cat": "light",
+  "m": "주황빛 가로등이 밤거리를 단색 주황으로 물들이고 그늘은 검게 남는다",
+  "p": "orange sodium-vapor streetlights at night",
+  "src": "omniailab-ai-director/examples/director-presets/19_迈克尔曼.md"
+ },
+ {
+  "id": "top-lighting",
+  "en": "Top lighting",
+  "ko": "톱 라이트",
+  "cat": "light",
+  "m": "머리 바로 위에서 떨어진 빛 때문에 눈두덩이 어둡게 패이고 코 밑에 그늘이 진다",
+  "p": "harsh overhead top light, shadowed eye sockets",
+  "src": "omniailab-ai-director/examples/director-presets/20_科恩兄弟.md"
+ },
+ {
+  "id": "moonlight",
+  "en": "Moonlight",
+  "ko": "문라이트",
+  "cat": "light",
+  "m": "차가운 푸른 빛이 위에서 약하게 떨어져 밤 풍경의 윤곽만 은은히 드러난다",
+  "p": "cool blue moonlight night exterior",
+  "src": "omniailab-ai-director/examples/director-presets/README.md"
+ },
+ {
+  "id": "raking-light",
+  "en": "Raking light",
+  "ko": "레이킹 라이트",
+  "cat": "light",
+  "m": "비스듬히 스치는 빛이 벽지·직물 무늬를 부조처럼 도드라지게 한다",
+  "p": "low grazing light revealing surface texture",
+  "src": "omniailab-ai-director/examples/director-presets/17_朴赞郁.md"
+ },
+ {
+  "id": "short-sided-framing",
+  "en": "Off-center edge framing",
+  "ko": "가장자리 구도",
+  "cat": "comp",
+  "m": "인물이 화면 끝에 바짝 몰려 있고 나머지는 비어 있거나 다른 것으로 찬다",
+  "p": "subject squeezed to frame edge",
+  "src": "omniailab-ai-director/examples/director-presets/09_王家卫.md"
+ },
+ {
+  "id": "tiny-figure-scale",
+  "en": "Tiny figure in vast frame",
+  "ko": "광활한 프레임 속 작은 인물",
+  "cat": "comp",
+  "m": "거대한 풍경·건축 속 인물이 화면 높이의 몇 퍼센트로 점처럼 작다",
+  "p": "tiny human dwarfed by vast landscape",
+  "src": "omniailab-ai-director/examples/director-presets/11_维伦纽瓦.md"
+ },
+ {
+  "id": "low-horizon",
+  "en": "Low horizon line",
+  "ko": "낮은 지평선",
+  "cat": "comp",
+  "m": "지평선이 화면 아래쪽에 깔려 하늘이나 거대 구조물이 화면 대부분을 차지한다",
+  "p": "horizon at bottom, sky filling frame",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "mass-ornament",
+  "en": "Mass ornament (repeated array)",
+  "ko": "군중 배열 패턴",
+  "cat": "comp",
+  "m": "똑같은 옷과 동작의 사람·사물이 격자처럼 반복돼 화면을 무늬로 채운다",
+  "p": "crowd in identical grid formation, patterned frame",
+  "src": "omniailab-ai-director/examples/director-presets/15_张艺谋.md"
+ },
+ {
+  "id": "maximalist-pattern-frame",
+  "en": "Maximalist patterned frame",
+  "ko": "무늬 가득한 프레임",
+  "cat": "comp",
+  "m": "벽지·카펫·의상의 여러 무늬가 빈틈없이 겹쳐 화면이 장식으로 가득하다",
+  "p": "densely patterned ornate frame",
+  "src": "omniailab-ai-director/examples/director-presets/17_朴赞郁.md"
+ },
+ {
+  "id": "planimetric-composition",
+  "en": "Planimetric composition",
+  "ko": "평면 정면 구도",
+  "cat": "comp",
+  "m": "카메라가 벽과 직각으로 서서 인물이 평평한 배경 앞에 그림처럼 놓인다",
+  "p": "flat frontal composition, camera perpendicular to wall",
+  "src": "omniailab-ai-director/examples/director-presets/13_雷弗恩.md"
+ },
+ {
+  "id": "halo-framing",
+  "en": "Halo framing",
+  "ko": "후광 구도",
+  "cat": "comp",
+  "m": "인물 머리 바로 뒤에 둥근 창·간판·문이 놓여 후광처럼 감싼다",
+  "p": "object behind head framing it like a halo",
+  "src": "omniailab-ai-director/examples/director-presets/20_科恩兄弟.md"
+ },
+ {
+  "id": "voyeuristic-framing",
+  "en": "Voyeuristic framing",
+  "ko": "엿보기 구도",
+  "cat": "comp",
+  "m": "문틈·커튼·유리 너머 숨은 시점에서 인물을 몰래 지켜보듯 잡는다",
+  "p": "framed through gap as if spying",
+  "src": "omniailab-ai-director/examples/director-presets/02_希区柯克.md"
+ },
+ {
+  "id": "reflection-framing",
+  "en": "Reflection framing",
+  "ko": "반사 구도",
+  "cat": "comp",
+  "m": "거울·유리·물웅덩이에 비친 모습으로 인물이나 공간을 보여준다",
+  "p": "subject seen in mirror or puddle reflection",
+  "src": "omniailab-ai-director/references/film-art/15-national-style.md"
+ },
+ {
+  "id": "academy-ratio",
+  "en": "Academy ratio (boxy frame)",
+  "ko": "아카데미 비율",
+  "cat": "comp",
+  "m": "좌우가 좁은 거의 정사각에 가까운 화면에 얼굴이 세로로 꽉 찬다",
+  "p": "boxy 4:3 frame filled by face",
+  "src": "omniailab-ai-director/examples/director-presets/07_伯格曼.md"
+ },
+ {
+  "id": "tableau-staging",
+  "en": "Tableau staging",
+  "ko": "타블로 연출",
+  "cat": "stage",
+  "m": "인물들이 정면을 보고 그림처럼 나란히 서서 거의 움직이지 않는다",
+  "p": "figures arranged frontally like a still painting",
+  "src": "omniailab-ai-director/references/director-styles.md"
+ },
+ {
+  "id": "empty-frame-hold",
+  "en": "Empty-frame hold",
+  "ko": "빈 화면 유지",
+  "cat": "tr",
+  "m": "인물이 화면 밖으로 나간 뒤에도 카메라가 빈 공간을 한동안 계속 비춘다",
+  "p": "camera lingers on empty space after exit",
+  "src": "omniailab-ai-director/examples/director-presets/14_毕赣.md"
+ },
+ {
+  "id": "pov-glance-object-reaction",
+  "en": "POV sequence (look–object–reaction)",
+  "ko": "시선-대상-반응 컷",
+  "cat": "tr",
+  "m": "바라보는 얼굴, 그가 본 것, 다시 반응하는 얼굴 순으로 세 컷이 이어진다",
+  "p": "cut from gaze to object to reaction",
+  "src": "omniailab-ai-director/examples/director-presets/01_斯皮尔伯格.md"
+ },
+ {
+  "id": "slit-scan",
+  "en": "Slit-scan",
+  "ko": "슬릿 스캔",
+  "cat": "fx",
+  "m": "화면 중심에서 사방으로 길게 늘어난 색 빛줄기가 터널처럼 빨려 든다",
+  "p": "slit-scan stargate streaking light tunnel",
+  "src": "omniailab-ai-director/examples/aesthetics/A01_库布里克_2001太空漫游.md"
+ },
+ {
+  "id": "retro-futurism",
+  "en": "Retro-futurism",
+  "ko": "레트로 퓨처리즘",
+  "cat": "style",
+  "m": "하얗고 둥근 60~70년대식 미래 우주선·복도가 매끈하게 정돈되어 있다",
+  "p": "1960s retro-futurist white space interiors",
+  "src": "omniailab-ai-director/examples/aesthetics/A01_库布里克_2001太空漫游.md"
+ },
+ {
+  "id": "atmospheric-haze",
+  "en": "Atmospheric haze / fog",
+  "ko": "대기 연무",
+  "cat": "fx",
+  "m": "공기 중 안개·연기가 깔려 멀수록 흐려지고 빛줄기가 잘 드러난다",
+  "p": "thick haze and fog for depth",
+  "src": "omniailab-ai-director/examples/director-presets/11_维伦纽瓦.md"
+ },
+ {
+  "id": "blowing-dust",
+  "en": "Blowing sand and dust",
+  "ko": "모래먼지",
+  "cat": "fx",
+  "m": "거센 바람에 모래와 먼지가 휘날려 화면을 가로지르고 시야를 흐린다",
+  "p": "wind-whipped sand and dust clouds",
+  "src": "omniailab-ai-director/examples/aesthetics/A02_徐克_江湖狂沙.md"
+ },
+ {
+  "id": "wind-blown-costume",
+  "en": "Wind-blown costume",
+  "ko": "바람에 휘날리는 의상",
+  "cat": "fx",
+  "m": "인물은 가만히 서 있는데 옷자락·소매·머리카락만 거세게 펄럭인다",
+  "p": "still figure, robes whipping in strong wind",
+  "src": "omniailab-ai-director/examples/aesthetics/A04_胡金铨_东方空灵肃杀.md"
+ },
+ {
+  "id": "heavy-rain",
+  "en": "Heavy rain effect",
+  "ko": "폭우 효과",
+  "cat": "fx",
+  "m": "굵은 빗줄기가 화면을 가르고 인물·땅이 흠뻑 젖어 튀긴다",
+  "p": "heavy driving rain soaking characters",
+  "src": "omniailab-ai-director/examples/director-presets/04_黑泽明.md"
+ },
+ {
+  "id": "motion-blur",
+  "en": "Motion blur",
+  "ko": "모션 블러",
+  "cat": "fx",
+  "m": "빠르게 움직이는 인물·사물이 방향대로 길게 번져 보인다",
+  "p": "strong directional motion blur",
+  "src": "omniailab-ai-director/examples/aesthetics/A02_徐克_江湖狂沙.md"
+ },
+ {
+  "id": "tracer-fire",
+  "en": "Tracer fire",
+  "ko": "예광탄",
+  "cat": "fx",
+  "m": "빛나는 탄환 궤적이 하늘이나 어둠을 가로질러 선처럼 그어진다",
+  "p": "glowing tracer rounds streaking across sky",
+  "src": "omniailab-ai-director/examples/aesthetics/A06_诺兰_敦刻尔克.md"
+ },
+ {
+  "id": "arcs-principle",
+  "en": "Arcs (animation principle)",
+  "ko": "아크 모션",
+  "cat": "mg",
+  "m": "팔·던진 물체가 직선이 아니라 둥근 호를 그리며 움직인다",
+  "p": "motion following curved arcs",
+  "src": "omniailab-ai-director/references/ANIMATION SKILL.md"
+ },
+ {
+  "id": "exaggeration-principle",
+  "en": "Exaggeration (animation principle)",
+  "ko": "과장 (애니메이션 원칙)",
+  "cat": "mg",
+  "m": "점프·변형·정지가 현실보다 훨씬 크고 길게 과장되어 움직인다",
+  "p": "exaggerated cartoon motion and poses",
+  "src": "omniailab-ai-director/references/ANIMATION SKILL.md"
+ },
+ {
+  "id": "hybrid-3d-painted",
+  "en": "3D characters on painted backgrounds",
+  "ko": "3D 캐릭터+수채 배경",
+  "cat": "style",
+  "m": "매끈한 입체 캐릭터가 붓자국 보이는 손그림 배경 속에서 움직인다",
+  "p": "clean 3D characters over hand-painted watercolor backgrounds",
+  "src": "omniailab-ai-director/references/ANIMATION SKILL.md"
+ },
+ {
+  "id": "toon-outline-3d",
+  "en": "Outlined 3D (ink lines)",
+  "ko": "아웃라인 3D",
+  "cat": "style",
+  "m": "3D 캐릭터 가장자리에 연필·잉크 같은 윤곽선이 덧그려져 있다",
+  "p": "3D render with hand-drawn pencil outlines",
+  "src": "omniailab-ai-director/references/ANIMATION SKILL.md"
+ },
+ {
+  "id": "character-turnaround",
+  "en": "Character turnaround",
+  "ko": "캐릭터 턴어라운드",
+  "cat": "stage",
+  "m": "캐릭터가 제자리에서 천천히 한 바퀴 돌며 모든 각도를 보여준다",
+  "p": "character slowly rotating 360 in place",
+  "src": "omniailab-ai-director/references/ANIMATION SKILL.md"
+ },
+ {
+  "id": "full-frame-type-takeover",
+  "en": "Full-frame type takeover",
+  "ko": "풀프레임 타이포 테이크오버",
+  "cat": "mg",
+  "m": "한 단어가 순식간에 화면 폭을 넘길 만큼 커져 화면 전체를 덮는다.",
+  "p": "giant headline word expands to fill entire frame",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "text-behind-subject",
+  "en": "Text behind subject",
+  "ko": "텍스트 비하인드 서브젝트",
+  "cat": "mg",
+  "m": "큰 글자가 인물이나 제품 뒤쪽 깊이에 깔려 피사체가 글자 앞을 가린다.",
+  "p": "huge title placed behind subject, subject occluding letters",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "type-scale-ladder",
+  "en": "Type scale ladder",
+  "ko": "타이포 스케일 래더",
+  "cat": "mg",
+  "m": "같은 단어가 작게, 크게, 화면 밖으로 잘릴 만큼 크게 하드컷으로 단계 점프한다.",
+  "p": "same word hard-cuts small, large, then cropped huge",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "split-line-type-assembly",
+  "en": "Split-line type assembly",
+  "ko": "스플릿 라인 타이포 조립",
+  "cat": "mg",
+  "m": "문구가 줄 단위로 나뉘어 좌우에서 밀려 들어와 한 그리드에 딱 맞물린다.",
+  "p": "phrase lines slide from opposite sides, snap to grid",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "letter-counter-portal",
+  "en": "Letter counter portal",
+  "ko": "레터 포털 트랜지션",
+  "cat": "tr",
+  "m": "카메라가 글자 속 구멍(O 등)으로 파고들어 그 안에서 다음 장면이 열린다.",
+  "p": "camera flies through letter counter into next scene",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "3d-type-corridor",
+  "en": "3D type corridor",
+  "ko": "3D 타이포 코리도어",
+  "cat": "mg",
+  "m": "거대한 글자가 바닥과 벽에 원근으로 깔리고 카메라가 그 획 사이를 전진한다.",
+  "p": "giant letters on floor and walls, camera travels between",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "modular-grid-poster",
+  "en": "Modular grid poster layout",
+  "ko": "모듈 그리드 포스터",
+  "cat": "mg",
+  "m": "인물·제목·색면 패널 2~4개가 한 격자로 착 붙어 움직이는 포스터를 만든다.",
+  "p": "panels snap into dynamic poster grid, one expands",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "letterform-to-graphic",
+  "en": "Letterform-to-graphic transition",
+  "ko": "레터폼 그래픽 전환",
+  "cat": "tr",
+  "m": "글자의 한 획이 커지며 프레임·선·마스크로 변해 다음 장면을 연다.",
+  "p": "title stroke enlarges into frame line revealing next shot",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "corner-bracket-frames",
+  "en": "Corner bracket frames",
+  "ko": "코너 브래킷 프레임",
+  "cat": "mg",
+  "m": "피사체 주변에 L자 모서리 표시와 얇은 테두리가 붙었다 닫히며 강조한다.",
+  "p": "thin L-shaped corner brackets framing subject",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "picture-in-picture",
+  "en": "Picture-in-picture (PiP)",
+  "ko": "픽처 인 픽처",
+  "cat": "comp",
+  "m": "본화면 구석에 말하는 사람이나 참고 화면이 작은 창으로 함께 떠 있다.",
+  "p": "speaker in small corner inset window over main footage",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/subject-packaging-system.md"
+ },
+ {
+  "id": "3d-extruded-type",
+  "en": "3D extruded type",
+  "ko": "3D 익스트루드 타이포",
+  "cat": "mg",
+  "m": "두께가 있는 입체 글자가 공간에 서서 그림자와 반사를 받는다.",
+  "p": "thick volumetric 3D title with shadows and reflections",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/live-action-graphics.md"
+ },
+ {
+  "id": "camera-tracked-text",
+  "en": "Camera-tracked text",
+  "ko": "카메라 트래킹 텍스트",
+  "cat": "mg",
+  "m": "글자가 벽·도로·하늘에 붙은 듯 카메라 이동에 맞춰 원근과 시차가 변한다.",
+  "p": "title locked to building surface, matching camera perspective",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/typography-and-credits.md"
+ },
+ {
+  "id": "reflection-title-reveal",
+  "en": "Reflection title reveal",
+  "ko": "리플렉션 타이틀 리빌",
+  "cat": "mg",
+  "m": "제목이 유리창이나 물웅덩이 반사 속에서 먼저 드러난다.",
+  "p": "title appears in glass or water reflection",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/typography-and-credits.md"
+ },
+ {
+  "id": "outline-to-solid-type",
+  "en": "Outline-to-solid type build",
+  "ko": "아웃라인 투 솔리드",
+  "cat": "mg",
+  "m": "속이 빈 외곽선 글자가 그려진 뒤 안쪽이 채워져 단단한 글자가 된다.",
+  "p": "hollow outline letters draw on, then fill solid",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/typography-and-credits.md"
+ },
+ {
+  "id": "outline-hollow-type",
+  "en": "Outline (hollow) type",
+  "ko": "아웃라인 타이포",
+  "cat": "mg",
+  "m": "속을 비운 선 테두리만 남은 글자가 겹치거나 반복되어 배치된다.",
+  "p": "hollow stroked outline lettering, no fill",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "paper-strip-title",
+  "en": "Paper strip title",
+  "ko": "페이퍼 스트립 타이틀",
+  "cat": "mg",
+  "m": "글자가 인쇄된 종이 띠나 라벨 조각이 미끄러져 들어와 붙는다.",
+  "p": "printed paper strip with title slides in and sticks",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-poster-collage.md"
+ },
+ {
+  "id": "particle-text-formation",
+  "en": "Particle text formation",
+  "ko": "파티클 텍스트",
+  "cat": "mg",
+  "m": "빛나는 점 입자들이 궤적을 따라 모여 글자 모양을 완성한다.",
+  "p": "glowing particles converge into readable word",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-tech-particle.md"
+ },
+ {
+  "id": "scan-line-reveal",
+  "en": "Scan line reveal",
+  "ko": "스캔라인 리빌",
+  "cat": "mg",
+  "m": "가는 빛나는 스캔선이 지나간 자리에서만 글자가 나타난다.",
+  "p": "thin cyan scan line sweeps, revealing text behind it",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-tech-particle.md"
+ },
+ {
+  "id": "tracking-box-overlay",
+  "en": "Computer-vision tracking overlay",
+  "ko": "트래킹 박스 오버레이",
+  "cat": "mg",
+  "m": "피사체 위로 빈 사각 박스, 연결선, 바뀌는 숫자 ID가 박자에 맞춰 튄다.",
+  "p": "hollow tracking boxes, connector lines, flickering ID numbers",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/td-cv-tracking.md"
+ },
+ {
+  "id": "local-inversion-windows",
+  "en": "Inverted-color window boxes",
+  "ko": "네거티브 윈도우",
+  "cat": "fx",
+  "m": "작은 사각 박스 안쪽만 색이 반전되어 같은 장면의 음화가 보인다.",
+  "p": "small boxes showing color-inverted negative of subject",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/td-cv-tracking.md"
+ },
+ {
+  "id": "hud-overlay",
+  "en": "HUD overlay",
+  "ko": "HUD 오버레이",
+  "cat": "mg",
+  "m": "가장자리에 얇은 선, 조준선, 좌표·수치 표기가 겹친 계기판 화면이 보인다.",
+  "p": "sci-fi HUD lines, crosshairs, coordinate readouts",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/C.md"
+ },
+ {
+  "id": "audio-waveform-visualizer",
+  "en": "Audio waveform visualizer",
+  "ko": "오디오 웨이브폼",
+  "cat": "mg",
+  "m": "음악에 맞춰 위아래로 출렁이는 막대 파형이 화면에 움직인다.",
+  "p": "bars of audio waveform pulsing to the beat",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/D.md"
+ },
+ {
+  "id": "perspective-ui-mockup",
+  "en": "3D perspective UI mockup",
+  "ko": "3D 원근 UI 목업",
+  "cat": "mg",
+  "m": "앱 화면이 비스듬히 기운 3D 판처럼 떠 있고 카메라가 그 위를 지나간다.",
+  "p": "app screens tilted in 3D perspective, camera glides over",
+  "src": "omniailab-ai-director/references/motion/审美准则.md"
+ },
+ {
+  "id": "cursor-driven-demo",
+  "en": "Cursor-driven product demo",
+  "ko": "커서 데모",
+  "cat": "mg",
+  "m": "화살표 커서가 직접 클릭하고 드래그하며 화면 변화를 이끈다.",
+  "p": "visible cursor clicking and dragging through interface",
+  "src": "omniailab-ai-director/references/promo/digital-drawing-timelapse/SKILL.md"
+ },
+ {
+  "id": "logo-resolve",
+  "en": "Logo resolve",
+  "ko": "로고 리졸브",
+  "cat": "mg",
+  "m": "흩어진 선·입자·도형이 한 점으로 모여 최종 로고 형태로 맞춰진다.",
+  "p": "elements converge and lock into final logo",
+  "src": "omniailab-ai-director/references/promo/brand-stream-mg/SKILL.md"
+ },
+ {
+  "id": "title-lockup",
+  "en": "Title lockup",
+  "ko": "타이틀 락업",
+  "cat": "mg",
+  "m": "끝에 제목과 부제가 정돈된 배치로 고정되어 1~2초 머문다.",
+  "p": "final title and subtitle settle into lockup, hold",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/typography-and-credits.md"
+ },
+ {
+  "id": "freeze-frame-character-intro",
+  "en": "Freeze-frame character intro",
+  "ko": "프리즈 프레임 캐릭터 소개",
+  "cat": "mg",
+  "m": "동작이 멈춘 순간 인물이 살짝 튀어나오고 이름 카드가 붙는다.",
+  "p": "action freezes, character cutout pops, name card appears",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-fresh-cute.md"
+ },
+ {
+  "id": "cutout-sticker-outline",
+  "en": "Cutout sticker outline",
+  "ko": "스티커 컷아웃",
+  "cat": "mg",
+  "m": "사람이나 물건이 흰 테두리 스티커처럼 오려져 배경 위에 붙어 있다.",
+  "p": "subject cut out with white sticker border",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-fresh-cute.md"
+ },
+ {
+  "id": "doodle-over-live-action",
+  "en": "Doodle animation over live action",
+  "ko": "실사 위 낙서 애니메이션",
+  "cat": "mg",
+  "m": "실사 영상 위에 크레용·분필 같은 손그림이 피사체를 따라 자라난다.",
+  "p": "crayon doodles drawn around real footage, wobbling",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/handdrawn-live-action.md"
+ },
+ {
+  "id": "polaroid-photo-stack",
+  "en": "Polaroid photo stack",
+  "ko": "폴라로이드 스택",
+  "cat": "mg",
+  "m": "흰 테두리 즉석사진 여러 장이 겹겹이 떨어져 쌓이고 한 장이 커진다.",
+  "p": "polaroid photos drop and stack, one enlarges",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "red-string-connection",
+  "en": "Red string connection lines",
+  "ko": "레드 스트링",
+  "cat": "mg",
+  "m": "사진과 인물 사이를 빨간 선이 자라나며 서로 연결한다.",
+  "p": "red lines grow connecting photos like evidence board",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "animated-map-route",
+  "en": "Animated map route",
+  "ko": "지도 경로 애니메이션",
+  "cat": "mg",
+  "m": "지도 위에 색 선이 길을 따라 그려지며 두 지점을 잇는다.",
+  "p": "colored route line draws across vintage map",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "vertical-type-layout",
+  "en": "Vertical type layout",
+  "ko": "세로 타이포",
+  "cat": "mg",
+  "m": "글자가 위에서 아래로 세로로 쌓여 화면 한쪽 기둥처럼 배치된다.",
+  "p": "vertical stacked lettering along frame edge",
+  "src": "omniailab-ai-director/references/promo/cool-music-video/references/typography.md"
+ },
+ {
+  "id": "oversized-bleed-type",
+  "en": "Oversized bleed type",
+  "ko": "블리드 타이포",
+  "cat": "mg",
+  "m": "거대한 글자가 화면 밖으로 잘려 나갈 만큼 크게 깔린다.",
+  "p": "oversized letters cropped off frame edges",
+  "src": "omniailab-ai-director/references/promo/cool-music-video/references/typography.md"
+ },
+ {
+  "id": "condensed-impact-type",
+  "en": "Extra-condensed impact type",
+  "ko": "컨덴스드 임팩트 타이포",
+  "cat": "mg",
+  "m": "폭이 좁고 아주 굵은 대문자 산세리프가 화면을 압도한다.",
+  "p": "ultra-bold condensed all-caps grotesk headline",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "editorial-serif-title",
+  "en": "High-contrast editorial serif title",
+  "ko": "에디토리얼 세리프 타이틀",
+  "cat": "mg",
+  "m": "가로획은 가늘고 세로획은 굵은 우아한 세리프 제목이 여백에 놓인다.",
+  "p": "high-contrast fashion serif title, wide spacing",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "stencil-type",
+  "en": "Stencil typography",
+  "ko": "스텐실 타이포",
+  "cat": "mg",
+  "m": "획 중간에 홈이 파인 모듈식 스텐실 글자가 쓰인다.",
+  "p": "modular stencil letters with cut gaps",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/typography-system-library.md"
+ },
+ {
+  "id": "diagonal-color-slash",
+  "en": "Diagonal color-block slash",
+  "ko": "사선 컬러 슬래시",
+  "cat": "mg",
+  "m": "사선으로 기운 색 띠가 화면을 가르며 캐릭터를 차례로 드러낸다.",
+  "p": "diagonal color bands slash across revealing characters",
+  "src": "omniailab-ai-director/references/promo/anime-game-pv/references/visual-inputs.md"
+ },
+ {
+  "id": "spatial-ui-panels",
+  "en": "Spatial UI panels",
+  "ko": "공간 UI 패널",
+  "cat": "mg",
+  "m": "사람 주변 공중에 반투명 유리 패널들이 떠서 손짓에 반응한다.",
+  "p": "floating translucent glass panels around person, hand gestures",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/G.md"
+ },
+ {
+  "id": "invisible-cut",
+  "en": "Invisible cut",
+  "ko": "인비저블 컷",
+  "cat": "tr",
+  "m": "사람 등이나 기둥이 화면을 가득 가린 순간 장면이 몰래 바뀐다.",
+  "p": "foreground object fills frame, hidden cut to new scene",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/cinematography-and-transitions.md"
+ },
+ {
+  "id": "eyeline-match",
+  "en": "Eyeline match",
+  "ko": "아이라인 매치",
+  "cat": "tr",
+  "m": "인물이 화면 밖을 본 직후 그 시선 방향의 대상이 이어서 나온다.",
+  "p": "character looks off-screen, cut to what they see",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/cinematography-and-transitions.md"
+ },
+ {
+  "id": "torn-paper-reveal",
+  "en": "Torn paper reveal",
+  "ko": "찢어진 종이 리빌",
+  "cat": "tr",
+  "m": "종이가 섬유질 가장자리를 남기며 찢어지고 그 틈으로 다음 장면이 보인다.",
+  "p": "paper tears open revealing next image underneath",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "paper-fold-transition",
+  "en": "Paper fold transition",
+  "ko": "페이퍼 폴드 전환",
+  "cat": "tr",
+  "m": "지도나 잡지 면이 접히거나 넘어가며 뒷면이 다음 화면이 된다.",
+  "p": "map folds over, back side becomes next scene",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "projector-light-transition",
+  "en": "Projector light transition",
+  "ko": "영사기 빛 전환",
+  "cat": "tr",
+  "m": "영사기 빛줄기와 먼지가 화면을 덮었다가 다음 장면을 비춘다.",
+  "p": "projector beam with dust washes into next shot",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "live-to-drawn-transition",
+  "en": "Live-action to illustration transition",
+  "ko": "실사→일러스트 전환",
+  "cat": "tr",
+  "m": "실사 피사체 윤곽이 그려진 뒤 색이 번져 그림 장면으로 바뀐다.",
+  "p": "real subject traced, fills into flat illustration",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-fresh-cute.md"
+ },
+ {
+  "id": "panel-expand-transition",
+  "en": "Panel expand transition",
+  "ko": "패널 확장 전환",
+  "cat": "tr",
+  "m": "분할 화면 중 한 칸이 커지며 전체 화면 다음 장면이 된다.",
+  "p": "one grid panel expands to full frame",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/live-action-graphics.md"
+ },
+ {
+  "id": "prism-refraction-transition",
+  "en": "Prism refraction transition",
+  "ko": "프리즘 굴절 전환",
+  "cat": "tr",
+  "m": "카메라가 유리·프리즘을 지나며 굴절된 면이 장면을 재구성한다.",
+  "p": "camera passes through prism glass, refracted shift",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/live-action-graphics.md"
+ },
+ {
+  "id": "mechanical-aperture-transition",
+  "en": "Mechanical aperture transition",
+  "ko": "조리개 링 전환",
+  "cat": "tr",
+  "m": "겹겹의 동심원 링이 돌며 열리고 닫히는 조리개처럼 장면을 넘긴다.",
+  "p": "concentric rotating rings open like aperture",
+  "src": "omniailab-ai-director/references/promo/brand-stream-mg/SKILL.md"
+ },
+ {
+  "id": "tilt-to-top-down",
+  "en": "Tilt to top-down",
+  "ko": "탑다운 틸트 전환",
+  "cat": "cam",
+  "m": "비스듬한 3D 공간이 끊김 없이 기울어 정면 위에서 내려다본 평면이 된다.",
+  "p": "3D scene tilts smoothly into flat top-down view",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/motion-prompt-writing.md"
+ },
+ {
+  "id": "negative-flash",
+  "en": "Negative flash",
+  "ko": "네거티브 플래시",
+  "cat": "fx",
+  "m": "한두 프레임 동안 흑백이 뒤집힌 음화가 번쩍이고 곧 원래로 돌아온다.",
+  "p": "single-frame black-white negative flash insert",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-dark-pop-glitch.md"
+ },
+ {
+  "id": "film-burn",
+  "en": "Film burn",
+  "ko": "필름 번",
+  "cat": "fx",
+  "m": "가장자리부터 붉고 하얀 과노출이 타오르듯 번졌다 사라진다.",
+  "p": "red-white film burn flares across edge",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-dark-pop-glitch.md"
+ },
+ {
+  "id": "x-ray-wireframe",
+  "en": "X-ray wireframe overlay",
+  "ko": "엑스레이 와이어프레임",
+  "cat": "fx",
+  "m": "제품 위로 푸른 선 골격이 겹쳐 내부 구조가 비쳐 보인다.",
+  "p": "blue X-ray wireframe traced over product",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/C.md"
+ },
+ {
+  "id": "cross-section-view",
+  "en": "Cross-section cutaway",
+  "ko": "단면 컷어웨이",
+  "cat": "fx",
+  "m": "제품이 반으로 잘린 듯 단면을 보여 내부 층과 부품이 드러난다.",
+  "p": "product sliced open showing internal layers",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "high-speed-liquid-splash",
+  "en": "High-speed liquid splash",
+  "ko": "리퀴드 스플래시",
+  "cat": "fx",
+  "m": "음료나 액체가 튀어 오른 순간이 매끈한 왕관 모양으로 정지해 보인다.",
+  "p": "frozen high-speed liquid splash around product",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "ingredient-orbit",
+  "en": "Ingredient orbit",
+  "ko": "재료 오빗",
+  "cat": "fx",
+  "m": "과일·원료 조각들이 제품 주위를 궤도처럼 돌다 모인다.",
+  "p": "ingredients floating and orbiting around product",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "levitating-product",
+  "en": "Levitating product",
+  "ko": "무중력 플로팅 제품",
+  "cat": "fx",
+  "m": "제품과 부품이 받침 없이 공중에 떠서 천천히 회전한다.",
+  "p": "product floating weightless, slow rotation",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "misregistration",
+  "en": "Misregistration (print offset)",
+  "ko": "미스레지스트레이션",
+  "cat": "color",
+  "m": "색판이 어긋난 인쇄처럼 빨강·검정 윤곽이 살짝 엇나가 겹친다.",
+  "p": "red and black print layers slightly offset",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-poster-collage.md"
+ },
+ {
+  "id": "photocopy-texture",
+  "en": "Photocopy (Xerox) texture",
+  "ko": "제록스 텍스처",
+  "cat": "color",
+  "m": "복사기로 뽑은 듯 거친 흑백 대비와 얼룩진 토너 노이즈가 보인다.",
+  "p": "grainy photocopied xerox texture, harsh toner contrast",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-dark-pop-glitch.md"
+ },
+ {
+  "id": "super-8-look",
+  "en": "Super 8 film look",
+  "ko": "슈퍼 8 룩",
+  "cat": "color",
+  "m": "색이 바랜 따뜻한 톤에 굵은 입자와 둥근 모서리 프레임이 흔들린다.",
+  "p": "faded warm Super 8 home movie footage",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "gate-weave",
+  "en": "Gate weave",
+  "ko": "게이트 위브",
+  "cat": "color",
+  "m": "영사된 필름처럼 화면 전체가 미세하게 위아래로 흔들린다.",
+  "p": "subtle film gate weave jitter",
+  "src": "omniailab-ai-director/references/promo/cool-music-video/references/style-guide.md"
+ },
+ {
+  "id": "film-scratches-dust",
+  "en": "Film scratches and dust",
+  "ko": "필름 스크래치",
+  "cat": "color",
+  "m": "오래된 필름처럼 세로 긁힘과 먼지 점이 화면에 스친다.",
+  "p": "vertical film scratches and dust specks",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "spot-color-monochrome",
+  "en": "Monochrome with spot color",
+  "ko": "스폿 컬러",
+  "cat": "color",
+  "m": "흑백 화면에 강렬한 한 가지 색만 남아 포인트가 된다.",
+  "p": "black and white frame with single vivid accent color",
+  "src": "omniailab-ai-director/references/promo/anime-game-pv/references/visual-inputs.md"
+ },
+ {
+  "id": "macro-shot",
+  "en": "Macro shot",
+  "ko": "매크로 숏",
+  "cat": "lens",
+  "m": "재질의 결이나 물방울이 맨눈보다 크게 확대되어 얕은 초점으로 보인다.",
+  "p": "extreme macro of material texture, shallow focus",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "drone-descent",
+  "en": "Drone descent",
+  "ko": "드론 디센트",
+  "cat": "cam",
+  "m": "공중 높은 시점에서 수직으로 내려와 특정 인물이나 입구에 닿는다.",
+  "p": "aerial camera descends from city view to subject",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/cinematography-and-transitions.md"
+ },
+ {
+  "id": "turntable-spin",
+  "en": "Turntable product spin",
+  "ko": "턴테이블 회전",
+  "cat": "cam",
+  "m": "제품이 회전판 위에 있는 듯 제자리에서 천천히 360도 돈다.",
+  "p": "product rotating slowly on turntable",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-h3-compile.md"
+ },
+ {
+  "id": "scale-reveal",
+  "en": "Scale reveal",
+  "ko": "스케일 리빌",
+  "cat": "comp",
+  "m": "작은 사람 옆에 거대한 물체가 드러나 크기 차이가 압도적으로 보인다.",
+  "p": "tiny figure beneath colossal object, vast scale",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/constructed-world-vfx.md"
+ },
+ {
+  "id": "hero-product-shot",
+  "en": "Hero product shot",
+  "ko": "히어로 숏",
+  "cat": "comp",
+  "m": "제품이 낮은 각도 중앙에 기념비처럼 서서 여백과 테두리광을 받는다.",
+  "p": "low-angle monumental product hero shot",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "packshot",
+  "en": "Packshot",
+  "ko": "팩샷",
+  "cat": "comp",
+  "m": "마지막에 제품과 패키지가 정돈된 배치로 깔끔하게 정지해 보인다.",
+  "p": "clean final packshot of product and packaging",
+  "src": "omniailab-ai-director/references/promo/brand-ad/references/product-visual-techniques.md"
+ },
+ {
+  "id": "flat-lay",
+  "en": "Flat lay",
+  "ko": "플랫레이",
+  "cat": "comp",
+  "m": "정수리 위에서 내려다본 판 위에 제품과 소품이 가지런히 놓여 있다.",
+  "p": "top-down flat lay arrangement of items",
+  "src": "omniailab-ai-director/references/promo/brand-ad/SKILL.md"
+ },
+ {
+  "id": "selfie-shot",
+  "en": "Selfie shot",
+  "ko": "셀피 숏",
+  "cat": "angle",
+  "m": "인물이 팔을 뻗어 든 폰 카메라로 자기 얼굴을 가까이 찍는다.",
+  "p": "handheld front-camera selfie, arm's-length framing",
+  "src": "omniailab-ai-director/references/promo/koc-video/references/creator-direction.md"
+ },
+ {
+  "id": "mirror-shot",
+  "en": "Mirror shot",
+  "ko": "미러 숏",
+  "cat": "angle",
+  "m": "거울에 비친 모습으로 인물과 휴대폰이 함께 화면에 보인다.",
+  "p": "subject filmed through mirror reflection",
+  "src": "omniailab-ai-director/references/promo/koc-video/references/creator-direction.md"
+ },
+ {
+  "id": "overhead-hands-shot",
+  "en": "Overhead hands shot",
+  "ko": "오버헤드 핸즈",
+  "cat": "angle",
+  "m": "책상 위를 내려다보며 얼굴 없이 손만 물건을 다루는 장면이다.",
+  "p": "top-down view of hands using product on desk",
+  "src": "omniailab-ai-director/references/promo/koc-video/references/creator-direction.md"
+ },
+ {
+  "id": "vox-pop",
+  "en": "Vox pop (street interview)",
+  "ko": "복스팝",
+  "cat": "stage",
+  "m": "거리에서 행인에게 마이크를 내밀고 짧게 답을 듣는 장면이 이어진다.",
+  "p": "street interview, mic held to passerby",
+  "src": "omniailab-ai-director/references/promo/koc-video/references/creator-direction.md"
+ },
+ {
+  "id": "power-walk",
+  "en": "Power walk",
+  "ko": "파워 워크",
+  "cat": "stage",
+  "m": "인물이 사선으로 성큼성큼 걸어 들어와 박자에 맞춰 멈춰 선다.",
+  "p": "model power walks diagonally, stops on beat",
+  "src": "omniailab-ai-director/references/promo/cool-music-video/references/performance-and-space.md"
+ },
+ {
+  "id": "foreground-background-swap",
+  "en": "Foreground-background swap",
+  "ko": "전후경 교대",
+  "cat": "stage",
+  "m": "앞 인물이 물러나고 뒤 인물이 사선으로 나서며 초점이 넘어간다.",
+  "p": "front performer retreats as back performer steps forward",
+  "src": "omniailab-ai-director/references/promo/cool-music-video/references/performance-and-space.md"
+ },
+ {
+  "id": "dark-pop-glitch",
+  "en": "Dark pop glitch",
+  "ko": "다크 팝 글리치",
+  "cat": "style",
+  "m": "검정·핏빛 빨강·더러운 흰색에 복사 질감과 짧은 글리치가 하드컷으로 터진다.",
+  "p": "black and blood-red zine look with glitch hits",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-dark-pop-glitch.md"
+ },
+ {
+  "id": "poster-type-collage",
+  "en": "Poster typography collage",
+  "ko": "포스터 타이포 콜라주",
+  "cat": "style",
+  "m": "굵은 대형 글자와 찢은 종이 조각이 겹친 인쇄 포스터 같은 화면이다.",
+  "p": "bold poster type with torn paper collage layers",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-poster-collage.md"
+ },
+ {
+  "id": "tech-particle",
+  "en": "Tech particle style",
+  "ko": "테크 파티클",
+  "cat": "style",
+  "m": "짙은 남색 배경에 차가운 흰 글자와 전기 청록 입자 궤적이 흐른다.",
+  "p": "dark navy, cold white type, cyan particle trails",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-tech-particle.md"
+ },
+ {
+  "id": "acid-graphic",
+  "en": "Acid graphic design",
+  "ko": "애시드 그래픽",
+  "cat": "style",
+  "m": "구겨진 투명 비닐·크롬 반사 위에 신호 주황 선과 모듈형 글자가 얽힌다.",
+  "p": "chrome and crumpled plastic, signal orange accents",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-cool-art.md"
+ },
+ {
+  "id": "hand-drawn-variety-title",
+  "en": "Hand-drawn variety-show title",
+  "ko": "예능 손그림 타이틀",
+  "cat": "style",
+  "m": "파스텔 손그림 낙서와 동글동글한 글자가 실사 위에서 통통 튄다.",
+  "p": "cute hand-drawn variety show title with doodles",
+  "src": "omniailab-ai-director/references/promo/h3-visual-design/references/style-fresh-cute.md"
+ },
+ {
+  "id": "editorial-collage",
+  "en": "Editorial collage",
+  "ko": "에디토리얼 콜라주",
+  "cat": "style",
+  "m": "사진·잡지 지면·종이 조각이 그리드 위에 층층이 붙어 움직인다.",
+  "p": "magazine editorial collage, photos and paper layers",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "punk-zine-collage",
+  "en": "Punk zine collage",
+  "ko": "펑크 진 콜라주",
+  "cat": "style",
+  "m": "복사 노이즈, 망점, 찢은 종이, 손글씨가 뒤섞인 거친 잡지 화면이다.",
+  "p": "punk zine: xerox, halftone, torn paper, scrawl",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "french-new-wave-titles",
+  "en": "French New Wave title design",
+  "ko": "누벨바그 타이틀",
+  "cat": "style",
+  "m": "크림색 바탕에 빨강·원색 글자가 단순하게 놓인 60년대 영화 오프닝 느낌이다.",
+  "p": "1960s French New Wave title cards, bold primaries",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "scrapbook-collage",
+  "en": "Scrapbook diary collage",
+  "ko": "스크랩북 콜라주",
+  "cat": "style",
+  "m": "낡은 일기장에 사진·잎사귀·연필 글씨가 붙은 앨범 같은 화면이다.",
+  "p": "diary scrapbook with photos, pressed leaves, pencil",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/editorial-collage.md"
+ },
+ {
+  "id": "miniature-model-world",
+  "en": "Miniature model world",
+  "ko": "미니어처 세트",
+  "cat": "style",
+  "m": "손으로 만든 작은 모형 세계를 접사로 찍은 듯 초점이 얕고 재질이 보인다.",
+  "p": "handcrafted miniature set, macro, shallow focus",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/constructed-world-vfx.md"
+ },
+ {
+  "id": "retro-space-archive",
+  "en": "Retro space-age archive",
+  "ko": "레트로 스페이스 아카이브",
+  "cat": "style",
+  "m": "검은 우주 여백에 70년대 항공우주 도면과 크라프트지, 얼음빛 궤도가 놓인다.",
+  "p": "1970s space agency archive graphics, black void",
+  "src": "omniailab-ai-director/references/promo/cinematic-title-sequence/references/constructed-world-vfx.md"
+ },
+ {
+  "id": "glassmorphism",
+  "en": "Glassmorphism",
+  "ko": "글래스모피즘",
+  "cat": "style",
+  "m": "반투명 젖빛 유리 카드가 흐린 배경 위에 얇은 빛나는 테두리로 떠 있다.",
+  "p": "frosted translucent glass cards with thin borders",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/B.md"
+ },
+ {
+  "id": "dossier-classified",
+  "en": "Dossier / classified file look",
+  "ko": "도시에 스타일",
+  "cat": "style",
+  "m": "흑백 인물 사진, 붉은 기밀 도장, 고정폭 글자가 놓인 기밀문서 화면이다.",
+  "p": "classified dossier: B&W portrait, red stamps, monospace",
+  "src": "omniailab-ai-director/references/promo/ui-motion/references/styles/H.md"
+ },
+ {
+  "id": "speedpaint-timelapse",
+  "en": "Digital painting timelapse",
+  "ko": "스피드페인트",
+  "cat": "style",
+  "m": "빈 캔버스에서 스케치·선화·채색이 빠르게 진행되는 그리기 과정이 보인다.",
+  "p": "fast digital painting timelapse, sketch to render",
+  "src": "omniailab-ai-director/references/promo/digital-drawing-timelapse/SKILL.md"
+ },
+ {
+  "id": "static-mad",
+  "en": "Static MAD",
+  "ko": "정지계 MAD",
+  "cat": "style",
+  "m": "정지된 애니 일러스트들이 음악에 맞춰 줌·슬라이드·자막으로 편집된다.",
+  "p": "still anime illustrations cut to music with type",
+  "src": "omniailab-ai-director/references/promo/anime-game-pv/SKILL.md"
+ },
+ {
+  "id": "cel-anime",
+  "en": "Cel anime",
+  "ko": "셀 애니메이션",
+  "cat": "style",
+  "m": "외곽선과 단색 면 그림자로 칠해진 TV 애니메이션 화풍이다.",
+  "p": "2D cel-shaded TV anime look",
+  "src": "omniailab-ai-director/references/promo/anime-game-pv/references/visual-inputs.md"
+ },
+ {
+  "id": "tegaki-animation",
+  "en": "Tegaki animation",
+  "ko": "테가키 애니메이션",
+  "cat": "style",
+  "m": "거친 손그림 선이 떨리는 독립 애니메이션 PV 같은 화면이다.",
+  "p": "rough hand-drawn indie anime PV linework",
+  "src": "omniailab-ai-director/references/promo/anime-game-pv/references/visual-inputs.md"
+ },
+ {
+  "id": "whiteboard-animation",
+  "en": "Whiteboard animation",
+  "ko": "화이트보드 애니메이션",
+  "cat": "style",
+  "m": "흰 바탕에 선 그림과 글씨가 차례로 그려지며 설명이 진행된다.",
+  "p": "whiteboard line drawings appear step by step",
+  "src": "omniailab-ai-director/references/promo/education-studio/references/visual-production.md"
+ },
+ {
+  "id": "accelerating-cuts",
+  "en": "Accelerating cuts",
+  "ko": "가속 편집",
+  "cat": "tr",
+  "m": "컷 길이가 점점 짧아지며 화면이 빠르게 연달아 바뀐다",
+  "p": "rapid cuts that get shorter and shorter",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/硬切节拍.md"
+ },
+ {
+  "id": "paparazzi-flash-cuts",
+  "en": "Paparazzi flash cuts",
+  "ko": "파파라치 플래시 컷",
+  "cat": "tr",
+  "m": "흰 섬광이 터질 때마다 같은 장면이 다른 크롭으로 바뀐다",
+  "p": "camera-flash bursts, each cutting to a tighter crop",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/硬切节拍.md"
+ },
+ {
+  "id": "bubble-wipe",
+  "en": "Bubble wipe",
+  "ko": "버블 와이프",
+  "cat": "tr",
+  "m": "커지는 거품 무리가 화면을 덮었다가 흩어지며 장면이 바뀐다",
+  "p": "swarm of growing bubbles covers screen, scene changes",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/气泡群遮屏.md"
+ },
+ {
+  "id": "card-flip-reveal",
+  "en": "Card flip reveal",
+  "ko": "카드 플립 리빌",
+  "cat": "mg",
+  "m": "카드가 세로축으로 뒤집히며 뒷면의 새 정보가 드러난다",
+  "p": "card flips 180 degrees revealing info on back",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/卡片翻面揭示.md"
+ },
+ {
+  "id": "card-fan-out",
+  "en": "Card fan-out",
+  "ko": "카드 팬 아웃",
+  "cat": "mg",
+  "m": "쌓인 카드 더미가 부채꼴로 펼쳐지며 겹쳐 보인다",
+  "p": "stacked cards spread into a 3D fan",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/卡片堆叠.md"
+ },
+ {
+  "id": "3d-ring-carousel",
+  "en": "3D ring carousel",
+  "ko": "3D 링 캐러셀",
+  "cat": "mg",
+  "m": "카드들이 원형 고리로 늘어서 함께 회전한다",
+  "p": "cards arranged in a rotating 3D ring",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/环形轮播.md"
+ },
+ {
+  "id": "iris-match-cut",
+  "en": "Iris match cut",
+  "ko": "아이리스 매치 컷",
+  "cat": "tr",
+  "m": "원형 요소 중심에서 원이 열리며 같은 원 모양의 다음 장면이 이어진다",
+  "p": "iris opens from a circle into a matching circle",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/圆心匹配光圈.md"
+ },
+ {
+  "id": "echo-clones",
+  "en": "Echo clones",
+  "ko": "에코 클론",
+  "cat": "mg",
+  "m": "주체의 반투명 복제본 여러 개가 깊이 방향으로 늘어섰다 합쳐진다",
+  "p": "translucent clones fan out in depth then merge back",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/克隆纵深分列.md"
+ },
+ {
+  "id": "stepped-block-wipe",
+  "en": "Stepped block wipe",
+  "ko": "스텝 블록 와이프",
+  "cat": "tr",
+  "m": "색 블록이 부드럽지 않게 몇 단계로 툭툭 커지며 화면을 덮는다",
+  "p": "color block expands in hard steps to fill screen",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/色块阶跃吞屏.md"
+ },
+ {
+  "id": "confetti-burst",
+  "en": "Confetti burst",
+  "ko": "컨페티 버스트",
+  "cat": "fx",
+  "m": "축하 순간 색종이 조각이 터져 나와 흩날린다",
+  "p": "confetti explodes and flutters down",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/数据/计数彩纸.md"
+ },
+ {
+  "id": "cursor-zoom-tour",
+  "en": "Screen zoom tour",
+  "ko": "스크린 줌 투어",
+  "cat": "cam",
+  "m": "화면 녹화가 커서를 따라 구석구석 확대되며 이동한다",
+  "p": "screen recording zooms and pans following the cursor",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/光标巡航指点.md"
+ },
+ {
+  "id": "card-deal",
+  "en": "Card deal",
+  "ko": "카드 딜",
+  "cat": "mg",
+  "m": "카드가 딜러가 패를 돌리듯 빠르게 날아가 격자에 꽂힌다",
+  "p": "cards dealt fast into a grid like playing cards",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/发牌飞入.md"
+ },
+ {
+  "id": "multiplane-parallax",
+  "en": "Multiplane camera",
+  "ko": "멀티플레인",
+  "cat": "cam",
+  "m": "앞 레이어는 빠르게 뒤 레이어는 느리게 움직여 평면에 깊이가 생긴다",
+  "p": "multiplane layers sliding at different speeds",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/分层视差运镜.md"
+ },
+ {
+  "id": "draw-on-circle",
+  "en": "Hand-drawn circle annotation",
+  "ko": "핸드드로잉 동그라미",
+  "cat": "mg",
+  "m": "펜 선이 대상 둘레를 따라 그려지며 동그라미를 친다",
+  "p": "pen stroke draws a circle around the subject",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/描边生长圈注.md"
+ },
+ {
+  "id": "3d-word-flythrough",
+  "en": "3D word fly-through",
+  "ko": "3D 워드 플라이스루",
+  "cat": "mg",
+  "m": "단어들이 깊은 공간에서 카메라를 향해 날아와 스쳐 지나간다",
+  "p": "words fly from deep space past the camera",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/词海穿越.md"
+ },
+ {
+  "id": "reticle-lock-on",
+  "en": "Reticle lock-on",
+  "ko": "레티클 락온",
+  "cat": "mg",
+  "m": "네 귀퉁이 조준 괄호가 날아와 대상에 맞춰 조여든다",
+  "p": "corner brackets snap in and lock onto target",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/科幻界面.md"
+ },
+ {
+  "id": "glow-orbs",
+  "en": "Glow orbs background",
+  "ko": "글로우 오브 배경",
+  "cat": "mg",
+  "m": "흐릿하게 번진 큰 빛 덩어리들이 배경에서 천천히 떠다닌다",
+  "p": "soft blurred glowing orbs drifting behind",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/光斑飞线.md"
+ },
+ {
+  "id": "flyline-arc",
+  "en": "Flyline arcs",
+  "ko": "플라이라인 아크",
+  "cat": "mg",
+  "m": "빛나는 머리를 단 곡선이 두 지점 사이를 그리며 날아간다",
+  "p": "glowing arc lines shoot between points",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/光斑飞线.md"
+ },
+ {
+  "id": "particle-disintegration",
+  "en": "Particle disintegration",
+  "ko": "파티클 분해",
+  "cat": "fx",
+  "m": "글자나 물체가 모래 같은 입자로 부서져 흩어지거나 다시 모인다",
+  "p": "object dissolves into drifting particles",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/收尾/颗粒聚散.md"
+ },
+ {
+  "id": "surface-skim",
+  "en": "Surface skim shot",
+  "ko": "서피스 스킴",
+  "cat": "cam",
+  "m": "카메라가 낮은 각도로 표면에 바짝 붙어 미끄러지듯 지나간다",
+  "p": "camera glides low and close over the surface",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/贴面低飞.md"
+ },
+ {
+  "id": "hit-stop",
+  "en": "Hit stop",
+  "ko": "히트스톱",
+  "cat": "fx",
+  "m": "타격 순간 움직임이 몇 프레임 멈칫해 충격이 강조된다",
+  "p": "brief freeze on impact frame",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/命中反馈.md"
+ },
+ {
+  "id": "write-on-text",
+  "en": "Write-on text",
+  "ko": "라이트온 텍스트",
+  "cat": "mg",
+  "m": "글자가 손으로 쓰듯 획을 따라 그려지며 나타난다",
+  "p": "text handwritten stroke by stroke",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/开场/大字距结晶.md"
+ },
+ {
+  "id": "spotlight-sweep-reveal",
+  "en": "Spotlight sweep reveal",
+  "ko": "스포트라이트 스윕",
+  "cat": "light",
+  "m": "어두운 화면에 빛 원이 지나가는 곳만 밝게 드러난다",
+  "p": "spotlight beam sweeps across dark frame revealing it",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/光效三式.md"
+ },
+ {
+  "id": "line-carry-transition",
+  "en": "Line carry transition",
+  "ko": "라인 캐리 전환",
+  "cat": "tr",
+  "m": "한 선이 화면 밖으로 뻗고 카메라가 따라가면 그 선이 다음 장면을 그린다",
+  "p": "camera follows a line that draws the next scene",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/线条接力转场.md"
+ },
+ {
+  "id": "star-glint",
+  "en": "Star glint",
+  "ko": "스타 글린트",
+  "cat": "fx",
+  "m": "반짝이는 십자형 별빛이 번쩍이며 회전한다",
+  "p": "four-point star glint flashes",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/开场/星芒弹卡.md"
+ },
+ {
+  "id": "blackout-beat",
+  "en": "Blackout before the drop",
+  "ko": "블랙아웃 비트",
+  "cat": "tr",
+  "m": "갑자기 완전히 검은 화면이 잠깐 이어진 뒤 강한 장면이 터져 나온다",
+  "p": "sudden black silence, then a hard slam in",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/蒙太奇节奏.md"
+ },
+ {
+  "id": "wright-quick-cut-montage",
+  "en": "Hip-hop montage (Edgar Wright quick cuts)",
+  "ko": "에드거 라이트식 퀵컷",
+  "cat": "tr",
+  "m": "아주 짧은 익스트림 클로즈업 세 컷이 리듬에 맞춰 연달아 찍힌다",
+  "p": "three rapid extreme close-up cuts on beats",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/蒙太奇节奏.md"
+ },
+ {
+  "id": "domino-cascade",
+  "en": "Domino cascade",
+  "ko": "도미노 캐스케이드",
+  "cat": "mg",
+  "m": "하나가 떨어진 충격이 옆 요소들을 차례로 밀어내며 등장시킨다",
+  "p": "elements knock each other in like dominoes",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/蒙太奇节奏.md"
+ },
+ {
+  "id": "odometer-roll",
+  "en": "Odometer roll",
+  "ko": "오도미터 롤",
+  "cat": "mg",
+  "m": "숫자 자릿수마다 세로 휠처럼 굴러가다 차례로 멈춘다",
+  "p": "digits roll like odometer wheels and lock",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/数据/里程表滚动.md"
+ },
+ {
+  "id": "rotating-word",
+  "en": "Rotating word (word slot)",
+  "ko": "로테이팅 워드",
+  "cat": "mg",
+  "m": "문장은 고정되고 한 단어 자리만 슬롯처럼 위아래로 바뀐다",
+  "p": "fixed sentence with one word rolling like a slot",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/句尾词槽轮换.md"
+ },
+ {
+  "id": "tilt-up-reveal",
+  "en": "Tilt-up reveal (lay-flat to upright)",
+  "ko": "틸트업 리빌",
+  "cat": "cam",
+  "m": "바닥에 누운 듯한 화면이 일어서며 정면으로 세워진다",
+  "p": "flat-lying page tilts up to face camera",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/俯拍揭示.md"
+ },
+ {
+  "id": "screenshot-wall",
+  "en": "Scrolling screenshot wall",
+  "ko": "스크린샷 월",
+  "cat": "mg",
+  "m": "기울어진 벽에 화면 캡처 여러 열이 서로 반대로 계속 흐른다",
+  "p": "tilted wall of screenshots scrolling in columns",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/页面瀑布墙.md"
+ },
+ {
+  "id": "grid-flash-mosaic",
+  "en": "Grid flash mosaic",
+  "ko": "그리드 플래시 모자이크",
+  "cat": "tr",
+  "m": "격자 칸들이 무작위로 번쩍 채워지며 화면 벽을 만든다",
+  "p": "grid cells flash in randomly to fill a wall",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/分格节奏.md"
+ },
+ {
+  "id": "comic-panel-split",
+  "en": "Comic panel split",
+  "ko": "코믹 패널 분할",
+  "cat": "comp",
+  "m": "화면이 비스듬한 만화 칸들로 나뉘어 각 칸에 다른 프레이밍이 담긴다",
+  "p": "slanted comic panels with different crops",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/分格节奏.md"
+ },
+ {
+  "id": "scrapbook-tape-on",
+  "en": "Tape-on (scrapbook)",
+  "ko": "테이프 온",
+  "cat": "mg",
+  "m": "종이 조각이 흔들리다 마스킹 테이프로 탁 붙는다",
+  "p": "paper element slapped down with masking tape",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/纸艺质感.md"
+ },
+ {
+  "id": "pop-up-book",
+  "en": "Pop-up book",
+  "ko": "팝업북",
+  "cat": "mg",
+  "m": "납작한 종이 요소들이 팝업북처럼 바닥에서 일어선다",
+  "p": "elements rise up like a pop-up book",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/纸艺质感.md"
+ },
+ {
+  "id": "ink-bleed-transition",
+  "en": "Ink bleed transition",
+  "ko": "잉크 번짐 전환",
+  "cat": "tr",
+  "m": "잉크가 종이에 스며들듯 번지며 새 장면이 드러난다",
+  "p": "ink bleeds across screen revealing next scene",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/印刷质感转场.md"
+ },
+ {
+  "id": "quad-split",
+  "en": "Quad split",
+  "ko": "4분할 화면",
+  "cat": "comp",
+  "m": "화면이 2x2 네 칸으로 나뉘어 각각 다른 장면이 동시에 돈다",
+  "p": "2x2 quad split, four scenes at once",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/四宫格并行.md"
+ },
+ {
+  "id": "black-frame-strobe",
+  "en": "Black frame strobe",
+  "ko": "블랙 프레임 스트로브",
+  "cat": "tr",
+  "m": "검은 프레임이 점점 빠른 간격으로 깜빡이다 다음 컷으로 넘어간다",
+  "p": "black frames flicker faster and faster",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/打断节奏.md"
+ },
+ {
+  "id": "frame-rate-shift",
+  "en": "Frame-rate shift (on threes to ones)",
+  "ko": "프레임레이트 전환",
+  "cat": "fx",
+  "m": "뚝뚝 끊기던 움직임이 절정에서 갑자기 매끄러워진다",
+  "p": "choppy on-threes motion switching to smooth",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/帧率突变.md"
+ },
+ {
+  "id": "defocus-transition",
+  "en": "Defocus transition",
+  "ko": "디포커스 전환",
+  "cat": "tr",
+  "m": "앞 장면이 흐려지는 동안 다음 장면이 초점을 찾으며 바뀐다",
+  "p": "blur out one shot, focus into the next",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/镜头交棒.md"
+ },
+ {
+  "id": "title-card",
+  "en": "Title card (intertitle)",
+  "ko": "타이틀 카드",
+  "cat": "tr",
+  "m": "장면 사이에 검은 바탕에 글자만 있는 카드가 끼어든다",
+  "p": "black intertitle card between shots",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/镜头交棒.md"
+ },
+ {
+  "id": "kanada-perspective",
+  "en": "Kanada perspective",
+  "ko": "카나다 퍼스",
+  "cat": "style",
+  "m": "대상이 극단적 원근으로 휘어 튀어나왔다가 제자리에 탁 선다",
+  "p": "exaggerated Kanada-style perspective snap",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/高能砸入.md"
+ },
+ {
+  "id": "slam-in",
+  "en": "Slam-in",
+  "ko": "슬램 인",
+  "cat": "mg",
+  "m": "큰 요소가 위에서 쾅 떨어져 박히며 화면이 흔들린다",
+  "p": "element slams down with dust and shake",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/特效/高能砸入.md"
+ },
+ {
+  "id": "smear-multiples",
+  "en": "Smear multiples",
+  "ko": "스미어 멀티플",
+  "cat": "fx",
+  "m": "빠르게 움직이는 대상 뒤로 같은 모양이 여러 개 겹쳐 남는다",
+  "p": "fast motion leaving multiple ghost copies",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/残像分身.md"
+ },
+ {
+  "id": "drone-dive",
+  "en": "Drone dive",
+  "ko": "드론 다이브",
+  "cat": "cam",
+  "m": "높은 부감에서 아래로 급강하해 대상 바로 앞에서 멈춘다",
+  "p": "drone plunges from overhead to the subject",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/空间分解运镜.md"
+ },
+ {
+  "id": "audio-spectrum-bars",
+  "en": "Audio spectrum bars",
+  "ko": "오디오 스펙트럼",
+  "cat": "mg",
+  "m": "세로 막대들이 소리에 맞춰 위아래로 튄다",
+  "p": "bars bouncing as an audio spectrum",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/频谱化界面.md"
+ },
+ {
+  "id": "perspective-screen-glide",
+  "en": "Perspective screen glide",
+  "ko": "원근 스크린 글라이드",
+  "cat": "cam",
+  "m": "비스듬히 세운 화면이 강한 원근감 속에서 옆으로 미끄러진다",
+  "p": "screen tilted in steep perspective glides sideways",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/大倾角滑移.md"
+ },
+ {
+  "id": "slice-glitch-transition",
+  "en": "Slice displacement glitch",
+  "ko": "슬라이스 글리치 전환",
+  "cat": "tr",
+  "m": "화면이 가로 띠로 잘려 좌우로 어긋나 떨리는 중에 장면이 바뀐다",
+  "p": "horizontal strips jitter apart, cut inside the glitch",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/撕裂转场.md"
+ },
+ {
+  "id": "roll-to-level",
+  "en": "Dutch roll to level",
+  "ko": "더치 롤 투 레벨",
+  "cat": "cam",
+  "m": "기울어 있던 화면이 한 번에 회전하며 수평으로 바로 선다",
+  "p": "tilted frame rolls back to level",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/情绪运镜.md"
+ },
+ {
+  "id": "pull-back-isolation",
+  "en": "Pull-back isolation",
+  "ko": "풀백 고립",
+  "cat": "cam",
+  "m": "대상에서 뒤로 빠지며 주변이 어두워져 대상만 외롭게 남는다",
+  "p": "pull back as surroundings go dark",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/运镜/情绪运镜.md"
+ },
+ {
+  "id": "trailer-cutting",
+  "en": "Trailer-style cutting",
+  "ko": "트레일러식 편집",
+  "cat": "tr",
+  "m": "같은 길이의 짧은 컷이 빠르게 이어진 뒤 검은 침묵이 오고 큰 장면이 터진다",
+  "p": "fast equal-length cuts, black pause, big reveal",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/节奏/预告片语法.md"
+ },
+ {
+  "id": "versus-screen",
+  "en": "Versus screen slam",
+  "ko": "VS 화면",
+  "cat": "comp",
+  "m": "좌우 두 화면이 사선으로 부딪혀 맞붙고 VS 표시가 찍힌다",
+  "p": "two halves slam together with VS stamp",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/藏切点转场.md"
+ },
+ {
+  "id": "letter-spacing-expand",
+  "en": "Tracking expand",
+  "ko": "트래킹 확장",
+  "cat": "mg",
+  "m": "겹쳐 있던 글자들의 자간이 넓어지며 단어가 펼쳐진다",
+  "p": "letter spacing expands as text blurs in",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/文字集结.md"
+ },
+ {
+  "id": "falling-letters",
+  "en": "Falling letters",
+  "ko": "폴링 레터",
+  "cat": "mg",
+  "m": "글자가 하나씩 떨어져 통통 튀고 기울어졌다 똑바로 선다",
+  "p": "letters drop with gravity and bounce",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/文字入场.md"
+ },
+ {
+  "id": "karaoke-text-fill",
+  "en": "Karaoke text fill",
+  "ko": "가라오케 자막",
+  "cat": "mg",
+  "m": "읽는 속도에 맞춰 단어 색이 왼쪽부터 채워진다",
+  "p": "words fill with color as they're spoken",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/文字随声同步.md"
+ },
+ {
+  "id": "blur-in-text",
+  "en": "Blur-in text",
+  "ko": "블러 인 텍스트",
+  "cat": "mg",
+  "m": "흐릿한 글자가 올라오면서 선명해지며 자리 잡는다",
+  "p": "words rise in from blur to sharp",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/文字/模糊滑入标题.md"
+ },
+ {
+  "id": "bento-grid-reveal",
+  "en": "Bento grid reveal",
+  "ko": "벤토 그리드",
+  "cat": "mg",
+  "m": "크기가 다른 칸들의 격자가 한 칸씩 밝아지며 채워진다",
+  "p": "bento grid tiles light up one by one",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/整墙批量入场.md"
+ },
+ {
+  "id": "tile-flip-wave",
+  "en": "Tile flip wave",
+  "ko": "타일 플립 웨이브",
+  "cat": "mg",
+  "m": "격자 타일들이 대각선 물결처럼 차례로 뒤집힌다",
+  "p": "grid tiles flip in a diagonal wave",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/界面入场/整墙批量入场.md"
+ },
+ {
+  "id": "clock-wipe",
+  "en": "Clock wipe",
+  "ko": "클락 와이프",
+  "cat": "tr",
+  "m": "시계 바늘처럼 회전하는 선이 지나간 자리로 다음 장면이 드러난다",
+  "p": "radial clock-hand wipe to next scene",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/几何擦除转场.md"
+ },
+ {
+  "id": "barn-door-wipe",
+  "en": "Barn door wipe",
+  "ko": "반도어 와이프",
+  "cat": "tr",
+  "m": "화면이 가운데서 갈라져 양쪽 문처럼 열리며 다음 장면이 보인다",
+  "p": "screen splits and slides open like barn doors",
+  "src": "omniailab-ai-director/examples/motion/镜头卡/转场/整页体块翻转.md"
+ },
+ {
+  "id": "sports-broadcast-coverage",
+  "en": "Live sports broadcast coverage",
+  "ko": "스포츠 중계 멀티캠",
+  "cat": "style",
+  "m": "와이드·망원·사이드 트래킹 화면이 경기 흐름에 맞춰 바뀐다",
+  "p": "multicamera live sports broadcast coverage",
+  "src": "seedance-2-5-video-director/references/realistic-direction-patterns.md"
+ },
+ {
+  "id": "broadcast-graphics",
+  "en": "Broadcast score bug",
+  "ko": "방송 중계 그래픽",
+  "cat": "mg",
+  "m": "화면 구석에 점수·시간 같은 중계용 그래픽이 붙어 있다",
+  "p": "minimal live broadcast score graphics overlay",
+  "src": "seedance-2-5-video-director/references/realistic-direction-patterns.md"
+ },
+ {
+  "id": "natural-wipe",
+  "en": "Natural wipe",
+  "ko": "내추럴 와이프",
+  "cat": "tr",
+  "m": "앞을 지나는 물체가 화면을 가린 뒤 다른 장면이 드러난다",
+  "p": "foreground object passes lens to wipe into next scene",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "motion-relay-transition",
+  "en": "Action-continuity outfit change",
+  "ko": "동작 연결 변신 전환",
+  "cat": "tr",
+  "m": "같은 동작이 끊김 없이 이어지며 의상·장소만 바뀐다",
+  "p": "continuous motion carries outfit and location change",
+  "src": "seedance-2-5-video-director/references/prompt-blueprints.md"
+ },
+ {
+  "id": "reflection-transition",
+  "en": "Reflection push-through transition",
+  "ko": "반사 전환",
+  "cat": "tr",
+  "m": "물웅덩이 반사로 밀고 들어가 다른 장면 반사로 이어진다",
+  "p": "push into puddle reflection that becomes next scene",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "clay-render",
+  "en": "Clay render (grey-box)",
+  "ko": "클레이 렌더",
+  "cat": "style",
+  "m": "재질 없는 회색·흰색 모형으로만 장면이 그려져 있다",
+  "p": "untextured white clay render previs look",
+  "src": "seedance-2-5-video-director/SKILL.md"
+ },
+ {
+  "id": "chroma-key-composite",
+  "en": "Green screen composite",
+  "ko": "크로마키 합성",
+  "cat": "fx",
+  "m": "따로 찍은 인물이 배경 위에 합성되어 얹혀 있다",
+  "p": "green screen subject composited into city street",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "object-replacement",
+  "en": "In-shot object replacement",
+  "ko": "오브젝트 치환",
+  "cat": "fx",
+  "m": "장면은 그대로인데 특정 물건만 다른 것으로 서서히 바뀐다",
+  "p": "coffee cup gradually turns into rose bouquet",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "warm-cool-contrast",
+  "en": "Warm/cool contrast",
+  "ko": "웜쿨 대비",
+  "cat": "color",
+  "m": "따뜻한 실내광과 차가운 바깥빛이 한 화면에서 맞선다",
+  "p": "warm interior light against cold blue exterior",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "3d-animated-feature-style",
+  "en": "3D animated feature style",
+  "ko": "3D 애니메이션 장편 스타일",
+  "cat": "style",
+  "m": "둥글고 매끈한 CG 캐릭터와 따뜻한 조명의 애니 장편 질감이다",
+  "p": "warm 3D animated feature film CG style",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "nature-documentary-look",
+  "en": "Natural history documentary look",
+  "ko": "자연 다큐멘터리 룩",
+  "cat": "style",
+  "m": "야생동물을 멀리서 낮게 지켜보는 사실적 자연 다큐 화면이다",
+  "p": "wildlife documentary, low telephoto, natural light",
+  "src": "seedance-2-5-video-director/references/official-examples.md"
+ },
+ {
+  "id": "observational-documentary",
+  "en": "Observational documentary (fly-on-the-wall)",
+  "ko": "관찰 다큐 (플라이 온 더 월)",
+  "cat": "style",
+  "m": "연출 없이 일상을 멀찍이서 엿보듯 오래 지켜본다",
+  "p": "fly-on-the-wall observational documentary, unobtrusive camera",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "cinema-verite",
+  "en": "Cinéma vérité",
+  "ko": "시네마 베리테",
+  "cat": "style",
+  "m": "살짝 놓친 초점과 노출 흔들림이 날것의 현장감을 준다",
+  "p": "vérité handheld, slight focus slips, exposure drift",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "talking-head-interview",
+  "en": "Talking head interview",
+  "ko": "토킹 헤드 인터뷰",
+  "cat": "comp",
+  "m": "한 사람이 카메라 옆을 보며 앉아 증언하듯 말한다",
+  "p": "seated interview subject looking just off camera",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "environmental-portrait",
+  "en": "Environmental portrait",
+  "ko": "환경 인물 사진",
+  "cat": "comp",
+  "m": "인물이 자신의 일터·생활공간과 함께 담겨 있다",
+  "p": "subject framed within their workplace environment",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "rueckenfigur",
+  "en": "Back-to-camera figure (Rückenfigur)",
+  "ko": "뒷모습 샷",
+  "cat": "comp",
+  "m": "인물이 등을 보인 채 화면 속 풍경이나 일을 바라본다",
+  "p": "figure seen from behind facing the scene",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "letterbox-widescreen",
+  "en": "Letterbox widescreen (2.39:1)",
+  "ko": "레터박스 시네마스코프",
+  "cat": "comp",
+  "m": "위아래 검은 띠가 있는 아주 넓은 가로 화면비다",
+  "p": "2.39:1 letterboxed widescreen frame",
+  "src": "omniailab-ai-director/references/DOCUMENTARY SKILL.md"
+ },
+ {
+  "id": "seamless-backdrop",
+  "en": "Seamless studio backdrop",
+  "ko": "심리스 배경지",
+  "cat": "comp",
+  "m": "이음매 없는 단색 회색 배경 앞에 인물이나 물건만 있다",
+  "p": "subject on seamless grey studio backdrop",
+  "src": "omniailab-ai-director/examples/documentary/纪实提示词模板.md"
+ },
+ {
+  "id": "moving-cloud-shadows",
+  "en": "Moving cloud shadows",
+  "ko": "구름 그림자 이동",
+  "cat": "light",
+  "m": "구름 그림자가 땅과 건물 위를 천천히 지나간다",
+  "p": "cloud shadows drifting slowly across landscape",
+  "src": "omniailab-ai-director/examples/documentary/纪实提示词模板.md"
+ },
+ {
+  "id": "film-noir-lighting",
+  "en": "Film noir lighting",
+  "ko": "필름 누아르 조명",
+  "cat": "light",
+  "m": "강한 단일광이 깊은 그림자와 줄무늬 음영을 만든다",
+  "p": "hard key, deep shadows, venetian blind stripes",
+  "src": "omniailab-ai-director/references/DIRECTOR-VISION SKILL.md"
+ },
+ {
+  "id": "cats-eye-bokeh",
+  "en": "Cat's-eye bokeh",
+  "ko": "캣츠아이 보케",
+  "cat": "lens",
+  "m": "화면 가장자리 보케가 둥글지 않고 눈 모양으로 찌그러진다",
+  "p": "cat's-eye bokeh toward frame edges",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-A_写实犯罪片_夜戏与光学.md"
+ },
+ {
+  "id": "crushed-blacks",
+  "en": "Crushed blacks",
+  "ko": "크러시드 블랙",
+  "cat": "color",
+  "m": "어두운 부분이 디테일 없이 완전히 검게 눌려 있다",
+  "p": "crushed blacks, deep shadows with no detail",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-A_写实犯罪片_夜戏与光学.md"
+ },
+ {
+  "id": "neo-noir",
+  "en": "Neo-noir",
+  "ko": "네오 누아르",
+  "cat": "style",
+  "m": "비 오는 도시의 밤, 어둡게 눌린 화면에 차가운 색이 지배한다",
+  "p": "90s rainy night neo-noir crime look",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-A_写实犯罪片_夜戏与光学.md"
+ },
+ {
+  "id": "bleached-desert-look",
+  "en": "Bleached desert war look",
+  "ko": "탈색 사막 전쟁 룩",
+  "cat": "style",
+  "m": "모래빛과 꿀색, 뿌옇게 날아간 하이라이트의 낮 장면이다",
+  "p": "sun-bleached desert war film, warm low contrast",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-A_写实犯罪片_夜戏与光学.md"
+ },
+ {
+  "id": "hong-kong-neon-noir",
+  "en": "1990s Hong Kong neon noir",
+  "ko": "90년대 홍콩 누아르",
+  "cat": "style",
+  "m": "어두운 아파트와 거리에 초록 네온, 굵은 입자의 90년대 질감이다",
+  "p": "90s Hong Kong neon noir, green shadows, grain",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "fuji-eterna-500t",
+  "en": "Fujifilm Eterna 500T",
+  "ko": "후지 이터나 500T",
+  "cat": "color",
+  "m": "녹색으로 기우는 어두운 부분과 굵은 입자의 텅스텐 필름 톤이다",
+  "p": "Fujifilm Eterna 500T, green-leaning shadows",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "cyan-green-grade",
+  "en": "Cyan-green grade",
+  "ko": "시안 그린 그레이드",
+  "cat": "color",
+  "m": "화면 전체가 차가운 청록빛으로 기울고 노랑은 전구에만 있다",
+  "p": "dominant cold cyan-green grade",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "rising-into-frame",
+  "en": "Rising into frame",
+  "ko": "프레임 아래서 등장",
+  "cat": "stage",
+  "m": "인물이 계단을 오르며 머리부터 어깨·몸 순으로 화면에 들어온다",
+  "p": "character rises into frame from stairwell",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "circular-grappling-choreography",
+  "en": "Circular grappling choreography (chin na)",
+  "ko": "금나 원형 격투 합",
+  "cat": "stage",
+  "m": "원을 그리며 흘려 잡고 꺾어 상대를 넘기는 격투 동작이다",
+  "p": "circular chin na joint locks and throws",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "oner-fight",
+  "en": "One-take fight (oner)",
+  "ko": "원테이크 격투",
+  "cat": "stage",
+  "m": "끊김 없는 한 컷 안에서 실시간 속도로 격투가 이어진다",
+  "p": "full fight in one continuous real-time take",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-B_港式新黑色_颜色与打斗.md"
+ },
+ {
+  "id": "ensemble-group-shot",
+  "en": "Ensemble group shot",
+  "ko": "그룹 샷",
+  "cat": "size",
+  "m": "여러 인물이 각자 자리에 앉은 방 전체를 한 번에 보여준다",
+  "p": "wide ensemble shot of whole group",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-C_室内群像长对话_一室多镜.md"
+ },
+ {
+  "id": "master-shot",
+  "en": "Master shot",
+  "ko": "마스터 샷",
+  "cat": "size",
+  "m": "장면 전체 동선과 인물 배치를 한 번에 담는 넓은 고정 컷이다",
+  "p": "static wide master shot covering whole scene",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-D_长片级工程_137场与600资产.md"
+ },
+ {
+  "id": "negative-fill",
+  "en": "Negative fill",
+  "ko": "네거티브 필",
+  "cat": "light",
+  "m": "한쪽 얼굴이 빛 반사 없이 깊게 어두워 입체감이 강하다",
+  "p": "negative fill, deep shadow side, no bounce",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-D_长片级工程_137场与600资产.md"
+ },
+ {
+  "id": "off-lens-eyeline",
+  "en": "Off-lens eyeline",
+  "ko": "카메라 옆 시선",
+  "cat": "stage",
+  "m": "인물이 렌즈 바로 옆을 보며 카메라와 눈을 맞추지 않는다",
+  "p": "eyeline just beside the lens, never into it",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-D_长片级工程_137场与600资产.md"
+ },
+ {
+  "id": "exit-past-camera",
+  "en": "Exit past camera",
+  "ko": "카메라 옆 퇴장",
+  "cat": "stage",
+  "m": "인물이 카메라 쪽으로 걸어와 옆을 스치며 화면 밖으로 나간다",
+  "p": "characters walk past static camera and exit",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-D_长片级工程_137场与600资产.md"
+ },
+ {
+  "id": "doorway-threshold",
+  "en": "Doorway threshold contrast",
+  "ko": "문턱 조명 대비",
+  "cat": "comp",
+  "m": "따뜻한 방 너머 문 사이로 차가운 복도가 보여 두 공간이 이어진다",
+  "p": "warm room opening onto cold blue corridor",
+  "src": "omniailab-ai-director/examples/case-studies/CASE-E_长片级工程_StylePrefix与表演.md"
+ },
+ {
+  "id": "kicker-light",
+  "en": "Kicker (side backlight)",
+  "ko": "키커 라이트",
+  "cat": "light",
+  "m": "뒤쪽 옆에서 온 빛이 얼굴과 어깨 한쪽 윤곽을 밝힌다",
+  "p": "three-quarter back kicker light on cheek",
+  "src": "omniailab-ai-director/README_EN.md"
+ },
+ {
+  "id": "2d-cartoon",
+  "en": "2D cartoon animation",
+  "ko": "2D 카툰 애니메이션",
+  "cat": "style",
+  "m": "평면 색면과 선으로 그린 2D 만화 캐릭터가 움직인다",
+  "p": "flat 2D cartoon animation style",
+  "src": "omniailab-ai-director/SKILL.md"
+ },
+ {
+  "id": "game-engine-render",
+  "en": "Game-engine render look",
+  "ko": "게임 엔진 렌더 룩",
+  "cat": "style",
+  "m": "실시간 3D 게임 시네마틱처럼 반짝이는 CG 질감이다",
+  "p": "real-time game engine cinematic render look",
+  "src": "omniailab-ai-director/SKILL.md"
+ },
+ {
+  "id": "closed-form-framing",
+  "en": "Closed form framing",
+  "ko": "닫힌 프레임",
+  "cat": "comp",
+  "m": "모든 요소가 프레임 안에 완결되어 정돈되고 통제돼 보인다",
+  "p": "self-contained controlled closed-form composition",
+  "src": "omniailab-ai-director/references/film-art/DIGEST.md"
+ },
+ {
+  "id": "open-form-framing",
+  "en": "Open form framing",
+  "ko": "열린 프레임",
+  "cat": "comp",
+  "m": "인물과 사물이 화면 가장자리에서 잘려 바깥 공간이 느껴진다",
+  "p": "open-form framing, subjects cut by frame edge",
+  "src": "omniailab-ai-director/references/film-art/DIGEST.md"
+ },
+ {
+  "id": "upside-down-shot",
+  "en": "Upside-down shot",
+  "ko": "거꾸로 뒤집힌 샷",
+  "cat": "angle",
+  "m": "카메라를 뒤집어 세상이 위아래가 바뀐 채 보인다",
+  "p": "inverted camera, world shown upside down",
+  "src": "omniailab-ai-director/references/film-art/DIGEST.md"
+ },
+ {
+  "id": "rapid-cutting",
+  "en": "Rapid cutting",
+  "ko": "래피드 컷",
+  "cat": "tr",
+  "m": "아주 짧은 컷들이 빠르게 이어져 속도감을 만든다",
+  "p": "rapid fast cutting action montage",
+  "src": "omniailab-ai-director/references/film-art/DIGEST.md"
+ },
+ {
+  "id": "side-lighting",
+  "en": "Side lighting",
+  "ko": "사이드 라이트",
+  "cat": "light",
+  "m": "옆에서 들어온 빛이 표면 질감과 입체를 길게 드러낸다",
+  "p": "hard side light revealing texture",
+  "src": "omniailab-ai-director/references/film-art/DIGEST.md"
+ },
+ {
+  "id": "flickering-light",
+  "en": "Flickering light",
+  "ko": "깜빡이는 조명",
+  "cat": "fx",
+  "m": "형광등 같은 조명이 불규칙하게 꺼졌다 켜진다",
+  "p": "fluorescent light flickering irregularly",
+  "src": "omniailab-ai-director/references/scene_assets.md"
+ },
+ {
+  "id": "reaction-shot",
+  "en": "Reaction shot",
+  "ko": "리액션 샷",
+  "cat": "size",
+  "m": "말하는 사람 대신 듣는 사람의 표정을 가까이 잡는다",
+  "p": "close-up of listener reacting to line",
+  "src": "omniailab-ai-director/references/seedance-production.md"
+ },
+ {
+  "id": "lip-sync-performance",
+  "en": "Lip-sync performance shot",
+  "ko": "립싱크 퍼포먼스",
+  "cat": "stage",
+  "m": "인물이 노래 가사에 맞춰 입을 움직이며 부른다",
+  "p": "singer lip-syncing to track on camera",
+  "src": "omniailab-ai-director/references/MUSIC-SCENE SKILL.md"
+ }
+]

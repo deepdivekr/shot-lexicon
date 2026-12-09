@@ -1,4 +1,4 @@
-import { VOCAB, BY_ID, CATS, LANES } from './vocab.js';
+import { VOCAB, BY_ID, CATS, LANES, SRC } from './vocab.js';
 import { LIMITS, sample, detect, contactSheet } from './detect.js';
 import { PROVIDERS, analyzeShots, manualPrompt, parseManual, analyzeBridge, bridgeHealth } from './providers.js';
 
@@ -9,7 +9,8 @@ const S = { src: null, name: '', duration: 0, shots: [], labels: [], sel: -1, lo
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 const status = (t, p) => { $('status').textContent = t; if (p != null) $('prog').style.width = `${Math.round(p * 100)}%`; };
 const catOf = id => BY_ID[id]?.cat;
-const colors = c => ({ cam: 'cam', tr: 'tr', size: 'size', angle: 'angle', comp: 'angle', mg: 'mg' })[c];
+const colors = c => ['cam', 'tr', 'size', 'angle', 'mg'][CATS[c].lane];
+const laneOf = id => CATS[catOf(id)].lane;
 
 // ---------- 설정 ----------
 for (const [k, v] of Object.entries(PROVIDERS)) $('provider').add(new Option(v.label, k));
@@ -155,7 +156,7 @@ $('answer').oninput = () => { $('manualErr').textContent = ''; };
 // ---------- 화면 ----------
 function visible() {
   let L = S.labels.map((l, i) => ({ ...l, i })).filter(l => !l.tick);
-  if (S.filter !== 'all') L = L.filter(l => (S.filter === 'angle' ? ['angle', 'comp'] : [S.filter]).includes(catOf(l.id)));
+  if (S.filter !== 'all') L = L.filter(l => laneOf(l.id) === S.filter);
   L.sort(S.sortByName ? (a, b) => BY_ID[a.id].ko.localeCompare(BY_ID[b.id].ko) || a.start - b.start : (a, b) => a.start - b.start || CATS[catOf(a.id)].lane - CATS[catOf(b.id)].lane);
   return L;
 }
@@ -163,8 +164,8 @@ function visible() {
 function render() {
   // 필터
   const f = $('filters'); f.innerHTML = '';
-  [['all', '전체'], ['cam', '카메라 무브'], ['tr', '전환'], ['size', '샷 크기'], ['angle', '앵글·구도'], ['mg', '모션그래픽']].forEach(([k, t]) => {
-    const n = S.labels.filter(l => !l.tick && (k === 'all' || (k === 'angle' ? ['angle', 'comp'] : [k]).includes(catOf(l.id)))).length;
+  [['all', '전체'], ...LANES.map((t, i) => [i, t])].forEach(([k, t]) => {
+    const n = S.labels.filter(l => !l.tick && (k === 'all' || laneOf(l.id) === k)).length;
     const b = document.createElement('button'); b.textContent = `${t} ${n}`; b.className = S.filter === k ? 'on' : '';
     b.onclick = () => { S.filter = k; render(); }; f.appendChild(b);
   });
@@ -224,6 +225,11 @@ function render() {
       d.querySelector('.why').textContent = l.why ? `근거: ${l.why}` : '';
       d.querySelector('code').textContent = v.p;
       d.querySelector('.cp').onclick = e => { e.stopPropagation(); navigator.clipboard.writeText(v.p); e.target.textContent = '복사됨'; };
+      if (SRC[v.src]) {
+        const a = Object.assign(document.createElement('a'), { href: SRC[v.src].url(v.mp), target: '_blank', rel: 'noopener',
+          textContent: v.src === 'mp' ? '움직이는 예시 보기 (motion-prompt)' : `출처: ${SRC[v.src].name}` });
+        a.onclick = e => e.stopPropagation(); a.style.display = 'block'; a.style.marginTop = '4px'; d.appendChild(a);
+      }
       body.appendChild(d);
     }
     card.append(clip, body);
@@ -246,7 +252,7 @@ player.ontimeupdate = () => {
   if (S.loop && (t >= S.loop[1] || t < S.loop[0] - 0.3)) player.currentTime = S.loop[0];
   const h = $('head'); if (h && S.duration) h.style.left = `${100 * t / S.duration}%`;
   if (!S.loop && !player.paused) {       // 그냥 재생 중이면 지금 시각의 카드를 따라감
-    const L = visible(); const cur = L.find(l => t >= l.start && t < l.end && l.i !== S.sel && catOf(l.id) !== 'size' && catOf(l.id) !== 'angle');
+    const L = visible(); const cur = L.find(l => t >= l.start && t < l.end && l.i !== S.sel && laneOf(l.id) !== 2);
     if (cur) { S.sel = cur.i; render(); document.querySelector(`.card[data-i="${cur.i}"]`)?.scrollIntoView({ block: 'nearest' }); }
   }
 };

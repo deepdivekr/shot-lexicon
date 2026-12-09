@@ -1,0 +1,2378 @@
+[
+ {
+  "mp": "001",
+  "slug": "pop-in",
+  "en": "Pop-in",
+  "ko": "팝인",
+  "m": "작게 튕기며 톡 튀어나오듯 나타난다",
+  "p": "Bring the logo in with a pop-in, about 0.4 s, with a slight overshoot.",
+  "cat": "mg"
+ },
+ {
+  "mp": "002",
+  "slug": "stagger",
+  "en": "Stagger",
+  "ko": "스태거",
+  "m": "여러 요소가 시간차를 두고 하나씩 차례로 나타난다",
+  "p": "Bring in the five cards with a stagger, 0.08 s apart, left to right.",
+  "cat": "mg"
+ },
+ {
+  "mp": "003",
+  "slug": "burst",
+  "en": "Burst",
+  "ko": "버스트",
+  "m": "무언가 나타날 때 선과 점이 바깥으로 터지듯 퍼진다",
+  "p": "Add a burst around the heart the moment it appears: 8 short lines that fade in 0.3 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "004",
+  "slug": "line-draw",
+  "en": "Line draw",
+  "ko": "라인 드로우",
+  "m": "선이 손으로 그려지듯 한쪽에서부터 뻗어 나간다",
+  "p": "Reveal the chart line with a line draw from the left, over 1.2 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "005",
+  "slug": "mask-reveal",
+  "en": "Mask reveal",
+  "ko": "마스크 리빌",
+  "m": "글자가 보이지 않는 경계 뒤에서 솟아오르며 드러난다",
+  "p": "Bring the title in with a mask reveal from below, 0.6 s, each line slightly after the one before.",
+  "cat": "mg"
+ },
+ {
+  "mp": "006",
+  "slug": "typewriter",
+  "en": "Typewriter",
+  "ko": "타자기 효과",
+  "m": "글자가 타자를 치듯 한 글자씩 나타난다",
+  "p": "Show this sentence with a typewriter effect, 0.05 s per character, with a cursor at the end.",
+  "cat": "mg"
+ },
+ {
+  "mp": "007",
+  "slug": "count-up",
+  "en": "Count-up",
+  "ko": "카운트업",
+  "m": "숫자가 빠르게 올라가다 최종 값에서 멈춘다",
+  "p": "Count the figure up from 0 to 1,280 in 1.5 s, slowing down at the end.",
+  "cat": "mg"
+ },
+ {
+  "mp": "008",
+  "slug": "kinetic-typography",
+  "en": "Kinetic typography",
+  "ko": "키네틱 타이포그래피",
+  "m": "말에 맞춰 글자가 움직이고 커지고 회전한다",
+  "p": "Turn this narration into kinetic typography: make the stressed words larger and land them on the beat.",
+  "cat": "mg"
+ },
+ {
+  "mp": "009",
+  "slug": "easing",
+  "en": "Easing",
+  "ko": "이징",
+  "m": "일정한 속도가 아니라 빨라졌다 느려지며 움직인다",
+  "p": "Add easing to this move: ease-out, slowing down as it stops.",
+  "cat": "mg"
+ },
+ {
+  "mp": "010",
+  "slug": "overshoot",
+  "en": "Overshoot",
+  "ko": "오버슈트",
+  "m": "목표 지점을 살짝 지나쳤다가 되돌아와 자리 잡는다",
+  "p": "Give the gauge needle an overshoot: about 10% past the target, then back.",
+  "cat": "mg"
+ },
+ {
+  "mp": "011",
+  "slug": "squash-and-stretch",
+  "en": "Squash & stretch",
+  "ko": "스쿼시 앤 스트레치",
+  "m": "찌그러졌다 늘어나며 탄력 있게 움직인다",
+  "p": "Add squash and stretch when the ball lands; keep the squash subtle.",
+  "cat": "mg"
+ },
+ {
+  "mp": "012",
+  "slug": "shape-morph",
+  "en": "Shape morph",
+  "ko": "셰이프 모프",
+  "m": "한 도형이 다른 도형으로 매끄럽게 바뀐다",
+  "p": "Morph the circle into a star in 0.8 s, changing the color from blue to yellow on the way.",
+  "cat": "mg"
+ },
+ {
+  "mp": "013",
+  "slug": "liquid-motion",
+  "en": "Liquid motion",
+  "ko": "리퀴드 모션",
+  "m": "도형이 액체처럼 흐르고 서로 합쳐진다",
+  "p": "Make the logo entrance a liquid motion: drops gather and form the shape.",
+  "cat": "mg"
+ },
+ {
+  "mp": "014",
+  "slug": "motion-trail",
+  "en": "Motion trail",
+  "ko": "모션 트레일",
+  "m": "움직이는 물체 뒤로 옅어지는 잔상이 따라온다",
+  "p": "Add a motion trail to the flying circle: five copies that fade out behind it.",
+  "cat": "mg"
+ },
+ {
+  "mp": "015",
+  "slug": "particles",
+  "en": "Particles",
+  "ko": "파티클",
+  "m": "작은 조각 여러 개가 튀어나와 흩어진다",
+  "p": "At the moment of success, shoot particles up from the bottom: four colors, all fallen within 1.5 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "016",
+  "slug": "parallax",
+  "en": "Parallax",
+  "ko": "패럴랙스",
+  "m": "가까운 층과 먼 층이 다른 속도로 움직여 깊이감이 생긴다",
+  "p": "Split this landscape into three layers and scroll them with parallax, nearer layers faster.",
+  "cat": "mg"
+ },
+ {
+  "mp": "017",
+  "slug": "mask-transition",
+  "en": "Mask transition",
+  "ko": "마스크 트랜지션",
+  "m": "커지는 도형 안으로 다음 장면이 드러난다",
+  "p": "Go to the next scene with a mask transition: a circle grows from the center in 0.7 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "018",
+  "slug": "shape-transition",
+  "en": "Shape transition",
+  "ko": "셰이프 트랜지션",
+  "m": "도형들이 화면을 덮었다 걷히며 다음 장면이 나온다",
+  "p": "Change scenes with a shape transition: four diagonal color bands sweep in from the left.",
+  "cat": "tr"
+ },
+ {
+  "mp": "019",
+  "slug": "liquid-transition",
+  "en": "Liquid transition",
+  "ko": "리퀴드 트랜지션",
+  "m": "액체가 흘러들어 화면을 덮고 다음 장면으로 바뀐다",
+  "p": "Use a liquid transition here: blue ink drips down from the top and fills the frame.",
+  "cat": "tr"
+ },
+ {
+  "mp": "020",
+  "slug": "zoom-through",
+  "en": "Zoom through",
+  "ko": "줌 스루",
+  "m": "물체 안으로 확대해 들어가 다음 장면으로 빠져나온다",
+  "p": "Zoom through the hole of the \"O\" in the logo into the next scene, 0.6 s, accelerating.",
+  "cat": "tr"
+ },
+ {
+  "mp": "021",
+  "slug": "flip",
+  "en": "Flip",
+  "ko": "플립",
+  "m": "카드를 뒤집듯 돌아가며 반대쪽 면이 나온다",
+  "p": "Flip the pricing card to show the details on its back, in 0.5 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "022",
+  "slug": "light-sweep",
+  "en": "Light sweep",
+  "ko": "라이트 스윕",
+  "m": "띠 모양의 빛이 표면을 가로질러 지나간다",
+  "p": "After the logo settles, add one light sweep from top-left to bottom-right, subtle.",
+  "cat": "fx"
+ },
+ {
+  "mp": "023",
+  "slug": "glitch",
+  "en": "Glitch",
+  "ko": "글리치",
+  "m": "화면이 고장 난 것처럼 깨지고 어긋난다",
+  "p": "Add a brief glitch to the title: 0.3 s, a mild color split, no flashing.",
+  "cat": "fx"
+ },
+ {
+  "mp": "024",
+  "slug": "impact-shake",
+  "en": "Impact shake",
+  "ko": "임팩트 셰이크",
+  "m": "무언가 떨어지거나 부딪칠 때 화면 전체가 흔들린다",
+  "p": "Add an impact shake when the headline lands; it should settle within 0.4 s.",
+  "cat": "fx"
+ },
+ {
+  "mp": "025",
+  "slug": "pan",
+  "en": "Pan",
+  "ko": "팬",
+  "m": "카메라가 제자리에서 좌우로 고개를 돌린다",
+  "p": "Slow pan from left to right across the skyline, camera fixed in place, over 5 seconds.",
+  "cat": "cam"
+ },
+ {
+  "mp": "026",
+  "slug": "tilt",
+  "en": "Tilt",
+  "ko": "틸트",
+  "m": "카메라가 제자리에서 위아래로 고개를 돌린다",
+  "p": "Slow tilt up from the person's feet to the top of the tower.",
+  "cat": "cam"
+ },
+ {
+  "mp": "027",
+  "slug": "dolly-in",
+  "en": "Dolly in",
+  "ko": "돌리 인",
+  "m": "카메라 자체가 피사체 쪽으로 다가간다",
+  "p": "Slow dolly in toward her face; move the camera, do not zoom.",
+  "cat": "cam"
+ },
+ {
+  "mp": "028",
+  "slug": "zoom-in",
+  "en": "Zoom in",
+  "ko": "줌 인",
+  "m": "카메라는 그대로 두고 렌즈로 화면을 확대한다",
+  "p": "The camera stays still; zoom in on the person at the window over 3 seconds.",
+  "cat": "cam"
+ },
+ {
+  "mp": "029",
+  "slug": "tracking-shot",
+  "en": "Tracking shot",
+  "ko": "트래킹 샷",
+  "m": "카메라가 피사체와 나란히 함께 이동한다",
+  "p": "Tracking shot from the side, moving along with the walking person at the same speed.",
+  "cat": "cam"
+ },
+ {
+  "mp": "030",
+  "slug": "orbit-arc-shot",
+  "en": "Orbit (Arc shot)",
+  "ko": "오빗 (아크 샷)",
+  "m": "카메라가 피사체 주위를 원을 그리며 돈다",
+  "p": "Half orbit around the standing person, keeping them in the center of the frame.",
+  "cat": "cam"
+ },
+ {
+  "mp": "031",
+  "slug": "crane-up",
+  "en": "Crane up",
+  "ko": "크레인 업",
+  "m": "카메라가 위로 높이 들어 올려진다",
+  "p": "Crane up from eye level until the whole town comes into view.",
+  "cat": "cam"
+ },
+ {
+  "mp": "032",
+  "slug": "dolly-zoom-vertigo",
+  "en": "Dolly zoom (Vertigo)",
+  "ko": "돌리 줌 (버티고 효과)",
+  "m": "피사체 크기는 그대로인데 배경이 늘어나거나 좁혀진다",
+  "p": "Dolly zoom on his face at the moment he realizes: he stays the same size while the background stretches away.",
+  "cat": "cam"
+ },
+ {
+  "mp": "033",
+  "slug": "rack-focus",
+  "en": "Rack focus",
+  "ko": "랙 포커스",
+  "m": "초점이 가까운 것과 먼 것 사이로 옮겨 간다",
+  "p": "Rack focus from the cup in the foreground to the person behind it, in 1 second.",
+  "cat": "cam"
+ },
+ {
+  "mp": "034",
+  "slug": "handheld",
+  "en": "Handheld",
+  "ko": "핸드헬드",
+  "m": "손으로 든 것처럼 화면이 살짝 흔들린다",
+  "p": "Handheld shot following behind the walking person, with only a slight shake.",
+  "cat": "cam"
+ },
+ {
+  "mp": "035",
+  "slug": "fpv-drone-shot",
+  "en": "FPV drone shot",
+  "ko": "FPV 드론 샷",
+  "m": "드론이 빠르게 공간을 뚫고 날아가는 몰입감 있는 화면",
+  "p": "FPV drone shot weaving between the trees and out over the river.",
+  "cat": "cam"
+ },
+ {
+  "mp": "036",
+  "slug": "dutch-angle",
+  "en": "Dutch angle",
+  "ko": "더치 앵글",
+  "m": "화면이 대각선으로 기울어져 있다",
+  "p": "Use a Dutch angle of about 15 degrees for this uneasy scene.",
+  "cat": "angle"
+ },
+ {
+  "mp": "037",
+  "slug": "slow-motion",
+  "en": "Slow motion",
+  "ko": "슬로모션",
+  "m": "동작이 실제보다 느리게 재생된다",
+  "p": "Show the moment of the splash in slow motion.",
+  "cat": "cam"
+ },
+ {
+  "mp": "038",
+  "slug": "speed-ramp",
+  "en": "Speed ramp",
+  "ko": "스피드 램프",
+  "m": "한 샷 안에서 재생 속도가 빨라졌다 느려졌다 한다",
+  "p": "Speed ramp: normal speed, slowing at the top of the jump, then back to normal.",
+  "cat": "cam"
+ },
+ {
+  "mp": "039",
+  "slug": "time-lapse",
+  "en": "Time-lapse",
+  "ko": "타임랩스",
+  "m": "몇 시간이 몇 초로 압축되어 빠르게 흘러간다",
+  "p": "Time-lapse of the city from dusk to night as the lights come on.",
+  "cat": "cam"
+ },
+ {
+  "mp": "040",
+  "slug": "freeze-frame",
+  "en": "Freeze frame",
+  "ko": "프리즈 프레임",
+  "m": "움직이던 동작이 한순간 정지 화면으로 멈춘다",
+  "p": "Freeze frame at the moment she turns around; hold for 1 second and show her name.",
+  "cat": "tr"
+ },
+ {
+  "mp": "041",
+  "slug": "jump-cut",
+  "en": "Jump cut",
+  "ko": "점프 컷",
+  "m": "같은 구도에서 시간만 건너뛰어 화면이 툭 끊긴다",
+  "p": "Use jump cuts from the same framing to move quickly through the preparation.",
+  "cat": "tr"
+ },
+ {
+  "mp": "042",
+  "slug": "match-cut",
+  "en": "Match cut",
+  "ko": "매치 컷",
+  "m": "비슷한 모양이나 움직임으로 이어 다음 장면으로 넘어간다",
+  "p": "Match cut from the round coffee cup to a full moon in the same position.",
+  "cat": "tr"
+ },
+ {
+  "mp": "043",
+  "slug": "whip-pan",
+  "en": "Whip pan",
+  "ko": "휩 팬",
+  "m": "빠른 팬의 흐릿한 잔상으로 다음 샷에 넘어간다",
+  "p": "Whip pan to the right and land in the next location.",
+  "cat": "tr"
+ },
+ {
+  "mp": "044",
+  "slug": "cross-dissolve",
+  "en": "Cross dissolve",
+  "ko": "크로스 디졸브",
+  "m": "앞 장면이 다음 장면과 서서히 겹치며 바뀐다",
+  "p": "Cross dissolve from the room in the morning to the same room at night, 1 second.",
+  "cat": "tr"
+ },
+ {
+  "mp": "045",
+  "slug": "wipe",
+  "en": "Wipe",
+  "ko": "와이프",
+  "m": "움직이는 경계선이 화면을 쓸며 다음 장면으로 바꾼다",
+  "p": "Wipe from left to right into the next scene.",
+  "cat": "tr"
+ },
+ {
+  "mp": "046",
+  "slug": "smash-cut",
+  "en": "Smash cut",
+  "ko": "스매시 컷",
+  "m": "전혀 다른 분위기의 장면으로 갑자기 확 바뀐다",
+  "p": "Smash cut from the quiet bedroom to a noisy intersection.",
+  "cat": "tr"
+ },
+ {
+  "mp": "047",
+  "slug": "j-cut",
+  "en": "J-cut",
+  "ko": "J컷",
+  "m": "다음 장면의 소리가 화면보다 먼저 들린다",
+  "p": "J-cut: let the sound of waves from the next scene start before cutting to the sea.",
+  "cat": "tr"
+ },
+ {
+  "mp": "048",
+  "slug": "l-cut",
+  "en": "L-cut",
+  "ko": "L컷",
+  "m": "앞 장면의 소리가 다음 화면까지 이어진다",
+  "p": "L-cut: keep her voice going while cutting to the listener's face.",
+  "cat": "tr"
+ },
+ {
+  "mp": "049",
+  "slug": "modal-dialog",
+  "en": "Modal dialog",
+  "ko": "모달",
+  "m": "뒤 화면이 어두워지고 가운데에 창이 뜬다",
+  "p": "When the delete button is pressed, show a confirmation in a modal dialog. Dim the page about 40% and fade it in over 0.3 s with a slight scale-up.",
+  "cat": "web"
+ },
+ {
+  "mp": "050",
+  "slug": "drawer",
+  "en": "Drawer (Off-canvas)",
+  "ko": "드로어 (오프캔버스 메뉴)",
+  "m": "메뉴 패널이 화면 옆에서 미끄러져 들어온다",
+  "p": "Open a drawer from the left when the menu button is pressed: 40% of the screen wide, sliding in over 0.4 s, with the page slightly dimmed.",
+  "cat": "web"
+ },
+ {
+  "mp": "051",
+  "slug": "bottom-sheet",
+  "en": "Bottom sheet",
+  "ko": "바텀 시트",
+  "m": "패널이 화면 아래에서 위로 올라온다",
+  "p": "Show the details in a bottom sheet when \"View details\" is tapped: 40% of the screen tall, rising over 0.4 s, closing when dragged down.",
+  "cat": "web"
+ },
+ {
+  "mp": "052",
+  "slug": "accordion",
+  "en": "Accordion",
+  "ko": "아코디언",
+  "m": "제목을 누르면 내용이 펼쳐지거나 접힌다",
+  "p": "Make the FAQ an accordion: the clicked item opens over 0.35 s and its arrow turns 180°.",
+  "cat": "web"
+ },
+ {
+  "mp": "053",
+  "slug": "dropdown-menu",
+  "en": "Dropdown (select)",
+  "ko": "드롭다운",
+  "m": "칸을 누르면 아래로 선택지 목록이 펼쳐진다",
+  "p": "Make the prefecture field a dropdown: open the options below it in 0.25 s and close it with the value filled in once one is picked.",
+  "cat": "web"
+ },
+ {
+  "mp": "054",
+  "slug": "tooltip",
+  "en": "Tooltip",
+  "ko": "툴팁",
+  "m": "마우스를 올리면 짧은 설명이 뜬다",
+  "p": "Add a tooltip to the \"?\" icon: show the note above it 0.2 s after hover, and hide it when the cursor leaves.",
+  "cat": "web"
+ },
+ {
+  "mp": "055",
+  "slug": "popover",
+  "en": "Popover",
+  "ko": "팝오버",
+  "m": "버튼을 누르면 그 버튼을 가리키는 작은 창이 열린다",
+  "p": "Attach a popover to the \"Details\" button: clicking opens a small panel to its right over 0.3 s, and OK closes it.",
+  "cat": "web"
+ },
+ {
+  "mp": "056",
+  "slug": "toast",
+  "en": "Toast notification",
+  "ko": "토스트 알림",
+  "m": "구석에 짧은 메시지가 떴다가 저절로 사라진다",
+  "p": "After saving, show \"Saved\" as a toast at the bottom right: slide it in from the right in 0.35 s and dismiss it automatically after 2 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "057",
+  "slug": "tabs",
+  "en": "Tabs",
+  "ko": "탭",
+  "m": "탭 이름을 누르면 보이는 패널이 바뀐다",
+  "p": "Put three tabs at the top of the pricing page. On click, slide the underline over 0.25 s and cross-fade the content in 0.2 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "058",
+  "slug": "carousel",
+  "en": "Carousel",
+  "ko": "캐러셀",
+  "m": "슬라이드가 옆으로 넘어가며 하나씩 보여 준다",
+  "p": "Turn the top images into a carousel: the right arrow moves one slide in 0.4 s, with position dots below.",
+  "cat": "web"
+ },
+ {
+  "mp": "059",
+  "slug": "toggle-switch",
+  "en": "Toggle switch",
+  "ko": "토글 스위치",
+  "m": "설정을 켜고 끄는 스위치가 좌우로 바뀐다",
+  "p": "Put a toggle switch on each notification setting: the knob slides in 0.2 s and the track turns blue when on.",
+  "cat": "web"
+ },
+ {
+  "mp": "060",
+  "slug": "segmented-control",
+  "en": "Segmented control",
+  "ko": "세그먼트 컨트롤",
+  "m": "붙어 있는 버튼 줄에서 하나를 눌러 보기를 바꾼다",
+  "p": "Put a Day / Week / Month segmented control above the chart: the selected background slides over 0.25 s and the chart changes with it.",
+  "cat": "web"
+ },
+ {
+  "mp": "061",
+  "slug": "filter-chips",
+  "en": "Filter chips",
+  "ko": "필터 칩",
+  "m": "작은 알약 모양 버튼을 눌러 필터를 넣고 뺀다",
+  "p": "Add filter chips above the list: a clicked chip gets a check mark and turns blue, and the list filters within 0.15 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "062",
+  "slug": "range-slider",
+  "en": "Range slider",
+  "ko": "레인지 슬라이더",
+  "m": "막대 하나의 두 손잡이로 최솟값과 최댓값을 고른다",
+  "p": "Make the price filter a range slider with two handles, showing each value in a bubble while it is dragged.",
+  "cat": "web"
+ },
+ {
+  "mp": "063",
+  "slug": "stepper",
+  "en": "Stepper (+/−)",
+  "ko": "스테퍼 (+/−)",
+  "m": "더하기·빼기 버튼으로 숫자를 하나씩 바꾼다",
+  "p": "Make the quantity field a stepper: + and − change it by one, and the number pops slightly for 0.25 s on each press.",
+  "cat": "web"
+ },
+ {
+  "mp": "064",
+  "slug": "pagination",
+  "en": "Pagination",
+  "ko": "페이지네이션",
+  "m": "번호 버튼을 눌러 페이지를 넘긴다",
+  "p": "Add pagination under the search results: the current page is a blue circle that moves in 0.2 s on click, and the list is replaced.",
+  "cat": "web"
+ },
+ {
+  "mp": "065",
+  "slug": "hamburger-menu",
+  "en": "Hamburger menu",
+  "ko": "햄버거 메뉴",
+  "m": "세 줄 아이콘을 누르면 메뉴가 열린다",
+  "p": "Put a hamburger menu at the right of the mobile header: on tap, morph the three lines into × in 0.3 s and drop the menu down from the top.",
+  "cat": "web"
+ },
+ {
+  "mp": "066",
+  "slug": "breadcrumbs",
+  "en": "Breadcrumbs",
+  "ko": "브레드크럼",
+  "m": "지금 페이지가 사이트 어디에 있는지 경로 링크로 보여 준다",
+  "p": "Add breadcrumbs above the article: \"Home › Courses › Web design\", with the current page in bold and not linked.",
+  "cat": "web"
+ },
+ {
+  "mp": "067",
+  "slug": "mega-menu",
+  "en": "Mega menu",
+  "ko": "메가 메뉴",
+  "m": "주 메뉴에서 묶음별 링크가 담긴 넓은 패널이 열린다",
+  "p": "Give \"Products\" in the header a mega menu: on hover, drop a full-width panel in 0.25 s with three columns of links and an image.",
+  "cat": "web"
+ },
+ {
+  "mp": "068",
+  "slug": "step-indicator",
+  "en": "Step indicator",
+  "ko": "스텝 인디케이터",
+  "m": "진행 과정 중 지금 몇 단계인지 보여 준다",
+  "p": "Add a step indicator above the sign-up form with four steps: Details, Review, Payment, Done; completed steps show a check.",
+  "cat": "web"
+ },
+ {
+  "mp": "069",
+  "slug": "skeleton-screen",
+  "en": "Skeleton screen",
+  "ko": "스켈레톤 UI",
+  "m": "불러오는 동안 회색 도형이 내용 자리를 채운다",
+  "p": "While the list loads, show a skeleton screen: grey blocks in the shape of the content, with a shine sweeping left to right every 0.9 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "070",
+  "slug": "spinner",
+  "en": "Spinner",
+  "ko": "스피너",
+  "m": "빙글빙글 도는 원으로 잠시 기다리라고 알린다",
+  "p": "While sending, show a spinner over the form, turning a little over once per second, then replace it with a blue check when done.",
+  "cat": "web"
+ },
+ {
+  "mp": "071",
+  "slug": "badge",
+  "en": "Badge",
+  "ko": "배지",
+  "m": "작은 점 안의 숫자로 개수를 알려 준다",
+  "p": "Add a badge to the bell in the header to show the unread count: it pops for 0.3 s each time the count goes up and disappears when opened.",
+  "cat": "web"
+ },
+ {
+  "mp": "072",
+  "slug": "empty-state",
+  "en": "Empty state",
+  "ko": "엠티 스테이트 (빈 화면)",
+  "m": "아직 보여 줄 내용이 없을 때 나오는 안내 화면",
+  "p": "When the list is empty, show an empty state: a line icon, \"Nothing here yet\" and an add button, fading in over 0.35 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "073",
+  "slug": "parallax-scrolling",
+  "en": "Parallax scrolling",
+  "ko": "패럴랙스 스크롤",
+  "m": "스크롤하면 배경이 콘텐츠보다 느리게 움직인다",
+  "p": "Make the hero background a parallax scroll: move it at 0.3× the scroll distance.",
+  "cat": "web"
+ },
+ {
+  "mp": "074",
+  "slug": "fade-in-on-scroll",
+  "en": "Fade-in on scroll",
+  "ko": "스크롤 페이드인",
+  "m": "스크롤해 화면에 들어온 요소가 서서히 나타난다",
+  "p": "Fade in each section's heading and cards on scroll: up from 30 px below, over 0.6 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "075",
+  "slug": "sticky-header",
+  "en": "Sticky header",
+  "ko": "스티키 헤더",
+  "m": "스크롤해도 상단 메뉴가 위에 붙어 있다",
+  "p": "Make the header a sticky header, with a soft shadow once it sticks to the top.",
+  "cat": "web"
+ },
+ {
+  "mp": "076",
+  "slug": "pinning",
+  "en": "Pinning",
+  "ko": "스크롤 핀 고정",
+  "m": "한 구간이 멈춘 채 스크롤에 따라 안의 내용만 바뀐다",
+  "p": "Pin the three-step section and switch the photo and number one step at a time as the user scrolls.",
+  "cat": "web"
+ },
+ {
+  "mp": "077",
+  "slug": "horizontal-scroll",
+  "en": "Horizontal scroll",
+  "ko": "가로 스크롤",
+  "m": "아래로 스크롤하면 콘텐츠가 옆으로 움직인다",
+  "p": "Turn the work section into a horizontal scroll: move the cards left as far as the user scrolls down.",
+  "cat": "web"
+ },
+ {
+  "mp": "078",
+  "slug": "scroll-snap",
+  "en": "Scroll snap",
+  "ko": "스크롤 스냅",
+  "m": "스크롤이 다음 구간에 딱 맞춰 멈춘다",
+  "p": "Add scroll snap per section, so a small scroll lands on the top of the next section.",
+  "cat": "web"
+ },
+ {
+  "mp": "079",
+  "slug": "scroll-progress-bar",
+  "en": "Scroll progress bar",
+  "ko": "스크롤 진행 바",
+  "m": "상단 막대가 얼마나 읽었는지 보여 준다",
+  "p": "Add a scroll progress bar at the top of the article page, 4 px thick, in the brand orange.",
+  "cat": "web"
+ },
+ {
+  "mp": "080",
+  "slug": "highlighter-animation",
+  "en": "Highlighter animation",
+  "ko": "형광펜 애니메이션",
+  "m": "핵심 단어 아래로 형광펜 줄이 그어진다",
+  "p": "When the key phrase scrolls into view, draw a yellow highlighter animation under it, left to right in 0.8 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "081",
+  "slug": "hover-lift",
+  "en": "Hover lift",
+  "ko": "호버 리프트",
+  "m": "마우스를 올리면 요소가 떠오르며 그림자가 짙어진다",
+  "p": "Give the cards a hover lift: up 8 px with a deeper shadow, over 0.3 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "082",
+  "slug": "image-zoom-on-hover",
+  "en": "Image zoom on hover",
+  "ko": "호버 이미지 줌",
+  "m": "마우스를 올리면 틀은 그대로, 안의 사진만 커진다",
+  "p": "Add an image zoom on hover to the work photos: fixed frame, content to 1.1× over 0.5 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "083",
+  "slug": "cursor-follower",
+  "en": "Cursor follower",
+  "ko": "커서 팔로워",
+  "m": "도형이 살짝 늦게 마우스 커서를 따라다닌다",
+  "p": "Add a cursor follower across the site: a 30 px orange circle that trails the pointer slightly.",
+  "cat": "web"
+ },
+ {
+  "mp": "084",
+  "slug": "magnetic-button",
+  "en": "Magnetic button",
+  "ko": "마그네틱 버튼",
+  "m": "커서가 다가가면 버튼이 끌려오듯 움직인다",
+  "p": "Make the contact button a magnetic button: move 0.3× toward the cursor, and spring back when it leaves.",
+  "cat": "web"
+ },
+ {
+  "mp": "085",
+  "slug": "ripple-effect",
+  "en": "Ripple effect",
+  "ko": "리플 효과",
+  "m": "누른 자리에서 물결이 동그랗게 퍼져 나간다",
+  "p": "Add a ripple effect to the submit button: a white circle spreads from the click point and fades in 0.6 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "086",
+  "slug": "underline-animation",
+  "en": "Underline animation",
+  "ko": "밑줄 애니메이션",
+  "m": "마우스를 올리면 링크 밑줄이 왼쪽부터 그어진다",
+  "p": "Add an underline animation to the menu links: grow from the left in 0.3 s on hover, and exit to the right on leave.",
+  "cat": "web"
+ },
+ {
+  "mp": "087",
+  "slug": "before-after-slider",
+  "en": "Before/after slider",
+  "ko": "비포 애프터 슬라이더",
+  "m": "구분선을 끌어 바뀌기 전과 후를 비교한다",
+  "p": "Show the project photos as a before/after slider: drag the middle line to compare before on the left and after on the right.",
+  "cat": "web"
+ },
+ {
+  "mp": "088",
+  "slug": "exit-intent-popup",
+  "en": "Exit-intent popup",
+  "ko": "이탈 방지 팝업",
+  "m": "방문자가 페이지를 나가려 할 때 팝업이 뜬다",
+  "p": "Add an exit-intent popup to the landing page: when the cursor leaves through the top, show a coupon popup once.",
+  "cat": "web"
+ },
+ {
+  "mp": "089",
+  "slug": "preloader",
+  "en": "Preloader",
+  "ko": "프리로더",
+  "m": "페이지를 불러오는 동안 먼저 보이는 화면",
+  "p": "Make a preloader for the site: logo and a percentage, and the screen lifts away at 100%.",
+  "cat": "web"
+ },
+ {
+  "mp": "090",
+  "slug": "lazy-loading",
+  "en": "Lazy loading",
+  "ko": "레이지 로딩",
+  "m": "이미지가 화면에 들어올 때에야 불러와진다",
+  "p": "Lazy load the gallery images: grey placeholders until loaded, then fade in over 0.3 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "091",
+  "slug": "infinite-scroll",
+  "en": "Infinite scroll",
+  "ko": "무한 스크롤",
+  "m": "맨 아래에 닿으면 항목이 자동으로 더 불러와진다",
+  "p": "Make the news list an infinite scroll: show a spinner at the bottom and add ten items at a time.",
+  "cat": "web"
+ },
+ {
+  "mp": "092",
+  "slug": "page-transition",
+  "en": "Page transition",
+  "ko": "페이지 전환 효과",
+  "m": "두 페이지 사이를 애니메이션으로 이어 준다",
+  "p": "Add a page transition: on link click, an orange panel sweeps across left to right and the next page appears.",
+  "cat": "web"
+ },
+ {
+  "mp": "093",
+  "slug": "smooth-scroll",
+  "en": "Smooth scroll",
+  "ko": "스무스 스크롤",
+  "m": "페이지 안 링크를 누르면 목적지까지 부드럽게 미끄러진다",
+  "p": "Make the menu's in-page links smooth scroll, stopping below the fixed header.",
+  "cat": "web"
+ },
+ {
+  "mp": "094",
+  "slug": "marquee",
+  "en": "Marquee",
+  "ko": "마키",
+  "m": "글자나 로고가 띠 모양으로 끝없이 흘러간다",
+  "p": "Run the service names in a marquee from right to left, looping without a gap, at about 80 px per second.",
+  "cat": "web"
+ },
+ {
+  "mp": "095",
+  "slug": "animated-gradient",
+  "en": "Animated gradient",
+  "ko": "그라데이션 애니메이션",
+  "m": "배경색이 계속 흐르며 서로 섞인다",
+  "p": "Give the hero an animated gradient background: orange and blue slowly blending, one loop every 10 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "096",
+  "slug": "floating-animation",
+  "en": "Floating animation",
+  "ko": "플로팅 애니메이션",
+  "m": "요소가 위아래로 살랑살랑 떠다닌다",
+  "p": "Give the phone image in the hero a floating animation: 8 px up and down, one bob every 2.4 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "097",
+  "slug": "backlighting",
+  "en": "Backlighting",
+  "ko": "역광",
+  "m": "광원이 피사체 뒤쪽에 있어 뒤에서 빛이 비친다",
+  "p": "Backlit portrait of a person in a meadow, the low sun right behind their head, glowing hair outline and soft haze.",
+  "cat": "light"
+ },
+ {
+  "mp": "098",
+  "slug": "rim-light",
+  "en": "Rim light",
+  "ko": "림 라이트",
+  "m": "뒤에서 오는 빛이 피사체 윤곽을 밝게 그린다",
+  "p": "Portrait on a black background with rim lights from both rear sides; the face stays dark and only the outline of the head and shoulders glows.",
+  "cat": "light"
+ },
+ {
+  "mp": "099",
+  "slug": "silhouette",
+  "en": "Silhouette",
+  "ko": "실루엣",
+  "m": "밝은 하늘을 배경으로 피사체가 검은 형체로만 보인다",
+  "p": "Silhouette of a person jumping on a beach at sunset; expose for the sky so the person and the palm tree turn pure black.",
+  "cat": "light"
+ },
+ {
+  "mp": "100",
+  "slug": "split-lighting",
+  "en": "Split lighting",
+  "ko": "스플릿 라이팅",
+  "m": "옆에서 오는 빛이 얼굴을 밝은 쪽과 어두운 쪽으로 나눈다",
+  "p": "Portrait with split lighting: the light at 90° to the side, the face divided down the nose, the far half in shadow.",
+  "cat": "light"
+ },
+ {
+  "mp": "101",
+  "slug": "rembrandt-lighting",
+  "en": "Rembrandt lighting",
+  "ko": "렘브란트 라이팅",
+  "m": "그늘진 뺨에 밝은 삼각형이 남는 높은 측면광",
+  "p": "Portrait of an old man in Rembrandt lighting: light from 45° to the side and above, leaving a small triangle of light on the shadow-side cheek.",
+  "cat": "light"
+ },
+ {
+  "mp": "102",
+  "slug": "butterfly-lighting",
+  "en": "Butterfly lighting",
+  "ko": "버터플라이 라이팅",
+  "m": "정면 위에서 비춰 코 밑에 나비 모양 그림자가 진다",
+  "p": "Beauty portrait with butterfly lighting: light straight in front and 45° above, a small butterfly-shaped shadow under the nose.",
+  "cat": "light"
+ },
+ {
+  "mp": "103",
+  "slug": "golden-hour",
+  "en": "Golden hour",
+  "ko": "골든 아워",
+  "m": "해 뜬 직후나 지기 직전의 낮고 따뜻한 빛",
+  "p": "A person in a field at golden hour: the sun near the horizon, long shadows, everything warm orange.",
+  "cat": "light"
+ },
+ {
+  "mp": "104",
+  "slug": "blue-hour",
+  "en": "Blue hour",
+  "ko": "블루 아워",
+  "m": "해가 진 뒤나 뜨기 전, 하늘이 짙푸른 시간대",
+  "p": "Harbour city at blue hour: deep blue sky, warm windows and streetlights reflected in the water.",
+  "cat": "light"
+ },
+ {
+  "mp": "105",
+  "slug": "bokeh",
+  "en": "Bokeh",
+  "ko": "보케",
+  "m": "초점 밖의 빛 점이 부드러운 동그라미로 번진다",
+  "p": "Person in a city at night with big round bokeh from the street lights behind; f/1.4, focus on the person.",
+  "cat": "lens"
+ },
+ {
+  "mp": "106",
+  "slug": "tilt-shift",
+  "en": "Tilt-shift",
+  "ko": "틸트 시프트",
+  "m": "위아래를 흐려 실제 풍경이 미니어처처럼 보인다",
+  "p": "High-angle view of a town with a tilt-shift look: a narrow sharp band across the middle, strong blur above and below, boosted colour, like a miniature model.",
+  "cat": "lens"
+ },
+ {
+  "mp": "107",
+  "slug": "long-exposure",
+  "en": "Long exposure",
+  "ko": "장노출",
+  "m": "셔터를 오래 열어 움직이는 빛이 선으로 남는다",
+  "p": "Night road as a long exposure, 8-second shutter: the cars disappear and only their headlights and tail lights remain as white and red trails.",
+  "cat": "lens"
+ },
+ {
+  "mp": "108",
+  "slug": "panning-shot",
+  "en": "Panning shot",
+  "ko": "패닝 샷",
+  "m": "움직이는 피사체를 따라 찍어 배경만 흐르듯 번진다",
+  "p": "Panning shot of a red car driving past, 1/15 s shutter: the car sharp, the trees and buildings behind streaked sideways.",
+  "cat": "lens"
+ },
+ {
+  "mp": "109",
+  "slug": "lens-flare",
+  "en": "Lens flare",
+  "ko": "렌즈 플레어",
+  "m": "밝은 광원 때문에 렌즈 안에 빛 고리와 점이 생긴다",
+  "p": "Mountain landscape with the sun in frame and lens flare: coloured ghosts lined up from the sun through the centre to the opposite side.",
+  "cat": "lens"
+ },
+ {
+  "mp": "110",
+  "slug": "fisheye-lens",
+  "en": "Fisheye lens",
+  "ko": "어안 렌즈",
+  "m": "가운데가 볼록하고 직선이 휘어 보이는 초광각 화면",
+  "p": "City street through a fisheye lens, 180° view, the building edges bowing outward.",
+  "cat": "lens"
+ },
+ {
+  "mp": "111",
+  "slug": "chromatic-aberration",
+  "en": "Chromatic aberration",
+  "ko": "색수차",
+  "m": "대비가 큰 경계에 빨강·보라 색 테두리가 번진다",
+  "p": "Black branches against a white sky with slight chromatic aberration: red and blue-violet fringes on the edges, stronger toward the corners.",
+  "cat": "lens"
+ },
+ {
+  "mp": "112",
+  "slug": "vignette",
+  "en": "Vignette",
+  "ko": "비네팅",
+  "m": "가장자리가 어두워져 시선이 가운데로 모인다",
+  "p": "Beach photo with a strong vignette: the corners darken gradually so the eye goes to the person in the middle.",
+  "cat": "lens"
+ },
+ {
+  "mp": "113",
+  "slug": "high-key",
+  "en": "High-key",
+  "ko": "하이키",
+  "m": "그림자가 거의 없는 밝고 하얀 톤의 화면",
+  "p": "High-key still life of a cup and a bottle on a white table: pure white background, very faint shadows, only light tones.",
+  "cat": "color"
+ },
+ {
+  "mp": "114",
+  "slug": "low-key",
+  "en": "Low-key",
+  "ko": "로우키",
+  "m": "어두운 화면에서 빛 받은 부분만 도드라진다",
+  "p": "Low-key shot of a whisky bottle on black, a single side light, only the lit edges showing and most of the frame in deep black.",
+  "cat": "color"
+ },
+ {
+  "mp": "115",
+  "slug": "black-and-white",
+  "en": "Black and white",
+  "ko": "흑백",
+  "m": "색을 빼고 밝기만으로 보여 준다",
+  "p": "Beach snapshot in black and white, contrast slightly raised, keeping the difference in brightness between sky and sand.",
+  "cat": "color"
+ },
+ {
+  "mp": "116",
+  "slug": "duotone",
+  "en": "Duotone",
+  "ko": "듀오톤",
+  "m": "어두운 곳과 밝은 곳을 두 가지 색으로만 표현한다",
+  "p": "Portrait photo as a navy-and-pink duotone: darks in navy, lights in pink, nothing else.",
+  "cat": "color"
+ },
+ {
+  "mp": "117",
+  "slug": "teal-and-orange",
+  "en": "Teal and orange",
+  "ko": "틸 앤 오렌지",
+  "m": "그림자는 청록, 피부와 밝은 곳은 주황빛으로 민다",
+  "p": "Person walking in the city with a cinematic teal and orange grade: shadows and sky toward teal, skin and sunlight toward orange.",
+  "cat": "color"
+ },
+ {
+  "mp": "118",
+  "slug": "film-grain",
+  "en": "Film grain",
+  "ko": "필름 그레인",
+  "m": "필름 같은 고운 입자가 화면 전체에 깔린다",
+  "p": "Add film grain to the beach photo: fine grain all over, blacks slightly lifted and warm.",
+  "cat": "color"
+ },
+ {
+  "mp": "119",
+  "slug": "light-leak",
+  "en": "Light leak",
+  "ko": "라이트 릭",
+  "m": "필름에 빛이 샌 듯 붉은 주황빛이 번진다",
+  "p": "Summer memory photo with a light leak coming in from the right edge, red and orange light bleeding in.",
+  "cat": "color"
+ },
+ {
+  "mp": "120",
+  "slug": "double-exposure",
+  "en": "Double exposure",
+  "ko": "이중 노출",
+  "m": "두 장면이 한 화면에 반투명하게 겹쳐 보인다",
+  "p": "Double exposure of a profile silhouette and a forest-and-mountain landscape on a white background, the landscape visible only inside the head.",
+  "cat": "color"
+ },
+ {
+  "mp": "121",
+  "slug": "anticipation",
+  "en": "Anticipation",
+  "ko": "앤티시페이션 (예비 동작)",
+  "m": "앞으로 움직이기 전에 잠깐 반대로 움츠린다",
+  "p": "Add anticipation before the button shoots off to the right: pull back slightly for 0.3 s, squash, then go.",
+  "cat": "mg"
+ },
+ {
+  "mp": "122",
+  "slug": "follow-through",
+  "en": "Follow-through",
+  "ko": "팔로 스루",
+  "m": "몸이 멈춘 뒤에도 일부가 계속 흔들린다",
+  "p": "Give the hair and the flag follow-through after the character stops: they keep swinging for about 0.5 s, then settle.",
+  "cat": "mg"
+ },
+ {
+  "mp": "123",
+  "slug": "bounce",
+  "en": "Bounce",
+  "ko": "바운스",
+  "m": "떨어진 뒤 점점 낮게 튕기다 멈춘다",
+  "p": "Drop the ball from the top with a bounce: three bounces, each lower than the last.",
+  "cat": "mg"
+ },
+ {
+  "mp": "124",
+  "slug": "wiggle",
+  "en": "Wiggle",
+  "ko": "위글",
+  "m": "작고 불규칙하게 계속 떨린다",
+  "p": "Add a subtle wiggle to the notification bell, up to about 10°, for as long as it rings.",
+  "cat": "mg"
+ },
+ {
+  "mp": "125",
+  "slug": "pulse",
+  "en": "Pulse",
+  "ko": "펄스",
+  "m": "심장 박동처럼 크기가 커졌다 작아진다",
+  "p": "Make the heart icon pulse: about 10% larger and back, every 1.2 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "126",
+  "slug": "motion-path",
+  "en": "Motion path",
+  "ko": "모션 패스",
+  "m": "정해 둔 곡선 경로를 따라 움직인다",
+  "p": "Fly the paper plane along this curve as a motion path in 4 s, turning it to face the direction of travel.",
+  "cat": "mg"
+ },
+ {
+  "mp": "127",
+  "slug": "ping-pong-loop",
+  "en": "Ping-pong loop",
+  "ko": "핑퐁 루프",
+  "m": "앞으로 재생했다 거꾸로 재생하기를 반복한다",
+  "p": "Move the loading dot back and forth as a ping-pong loop, 1 s each way.",
+  "cat": "mg"
+ },
+ {
+  "mp": "128",
+  "slug": "stop-motion-style",
+  "en": "Stop-motion style",
+  "ko": "스톱모션 스타일",
+  "m": "프레임을 건너뛴 듯 뚝뚝 끊기며 움직인다",
+  "p": "Make this move stop-motion style: 8 frames per second, with a slight jitter on every frame.",
+  "cat": "mg"
+ },
+ {
+  "mp": "129",
+  "slug": "text-scramble",
+  "en": "Text scramble",
+  "ko": "텍스트 스크램블",
+  "m": "글자가 무작위로 뒤섞이다 제자리를 찾는다",
+  "p": "Bring the headline in with a text scramble: random characters for about 1 s, settling from left to right.",
+  "cat": "mg"
+ },
+ {
+  "mp": "130",
+  "slug": "wave-text",
+  "en": "Wave text",
+  "ko": "웨이브 텍스트",
+  "m": "글자가 차례로 오르내리며 물결친다",
+  "p": "Animate the logo letters as wave text, each letter slightly behind the last, about 20 px up and down.",
+  "cat": "mg"
+ },
+ {
+  "mp": "131",
+  "slug": "text-on-a-path",
+  "en": "Text on a path",
+  "ko": "패스 텍스트",
+  "m": "글자가 선이나 곡선을 따라 흘러간다",
+  "p": "Run the tagline as text on a path along a wavy line, scrolling left to right, one full pass every 5 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "132",
+  "slug": "variable-font-animation",
+  "en": "Variable font animation",
+  "ko": "가변 폰트 애니메이션",
+  "m": "글자 굵기가 매끄럽게 굵어졌다 가늘어진다",
+  "p": "Use a variable font animation on the title: from Thin to Black (weight 100 to 900) in 1 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "133",
+  "slug": "text-mask",
+  "en": "Text mask",
+  "ko": "텍스트 마스크",
+  "m": "글자 모양으로 뚫린 자리 안에 그림이 보인다",
+  "p": "Use the word OCEAN as a text mask with ocean footage inside, and reveal the whole footage in the last second.",
+  "cat": "mg"
+ },
+ {
+  "mp": "134",
+  "slug": "repeater",
+  "en": "Repeater",
+  "ko": "리피터",
+  "m": "도형을 복제하고 복사본을 돌려 배치한다",
+  "p": "Use a repeater to make 12 copies of this petal in a circle, turning once every 4 s.",
+  "cat": "mg"
+ },
+ {
+  "mp": "135",
+  "slug": "kaleidoscope",
+  "en": "Kaleidoscope",
+  "ko": "만화경 (칼레이도스코프)",
+  "m": "거울처럼 대칭된 무늬가 사방으로 퍼져 나간다",
+  "p": "Put a kaleidoscope behind the logo: 8-way mirror symmetry, turning slowly as it spreads out.",
+  "cat": "mg"
+ },
+ {
+  "mp": "136",
+  "slug": "line-boil",
+  "en": "Line boil",
+  "ko": "라인 보일",
+  "m": "손으로 그린 선이 프레임마다 꿈틀거린다",
+  "p": "Add line boil to the hand-drawn illustration: 10 frames per second, with the lines shifting only 2–3 px.",
+  "cat": "mg"
+ },
+ {
+  "mp": "137",
+  "slug": "push-transition",
+  "en": "Push transition",
+  "ko": "푸시 트랜지션",
+  "m": "다음 장면이 지금 장면을 밀어내며 들어온다",
+  "p": "Go to the next slide with a push transition from the right, 0.8 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "138",
+  "slug": "blinds-transition",
+  "en": "Blinds transition",
+  "ko": "블라인드 트랜지션",
+  "m": "가는 띠 사이로 다음 장면이 열린다",
+  "p": "Change scenes with a blinds transition: seven horizontal strips that open over 1 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "139",
+  "slug": "cube-transition",
+  "en": "Cube transition",
+  "ko": "큐브 트랜지션",
+  "m": "정육면체가 돌아가듯 장면이 바뀐다",
+  "p": "Switch the product shots with a cube transition, turning 90° to the left in 0.8 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "140",
+  "slug": "page-curl",
+  "en": "Page curl",
+  "ko": "페이지 컬",
+  "m": "종이를 넘기듯 말려 올라가며 다음 장이 나온다",
+  "p": "Go to the next chapter with a page curl from the bottom-right corner, 1.2 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "141",
+  "slug": "pixelate",
+  "en": "Pixelate",
+  "ko": "픽셀레이트",
+  "m": "큰 네모 조각으로 뭉개졌다가 장면이 바뀐다",
+  "p": "Use a pixelate transition: the mosaic gets coarser over 0.6 s and the scene changes at the coarsest point.",
+  "cat": "tr"
+ },
+ {
+  "mp": "142",
+  "slug": "shatter",
+  "en": "Shatter",
+  "ko": "섀터 (깨짐 효과)",
+  "m": "유리처럼 깨진 조각이 날아가며 장면이 바뀐다",
+  "p": "Before the title appears, break the previous scene with a shatter: cracks first, then the shards fall away in about 1 s.",
+  "cat": "tr"
+ },
+ {
+  "mp": "143",
+  "slug": "exploded-view",
+  "en": "Exploded view",
+  "ko": "익스플로디드 뷰 (분해도)",
+  "m": "부품이 따로 떨어지며 안쪽 구조를 보여 준다",
+  "p": "Show an exploded view of the product: four parts spread apart in 1 s, each with a name label.",
+  "cat": "mg"
+ },
+ {
+  "mp": "144",
+  "slug": "split-screen",
+  "en": "Split screen",
+  "ko": "스플릿 스크린 (분할 화면)",
+  "m": "화면을 나눠 여러 장면을 나란히 보여 준다",
+  "p": "Show three scenes at once with a split screen: from one panel to two, then three, 0.5 s each.",
+  "cat": "comp"
+ },
+ {
+  "mp": "145",
+  "slug": "timeline-on-scroll",
+  "en": "Timeline on scroll",
+  "ko": "스크롤 타임라인",
+  "m": "스크롤할수록 타임라인 선이 길어진다",
+  "p": "Turn the company history into a timeline on scroll: grow the vertical line with the scroll and reveal each year as the line reaches it.",
+  "cat": "web"
+ },
+ {
+  "mp": "146",
+  "slug": "scroll-text-reveal",
+  "en": "Scroll text reveal",
+  "ko": "스크롤 텍스트 리빌",
+  "m": "스크롤에 따라 글자가 하나씩 진해진다",
+  "p": "Add a scroll text reveal to the concept statement: start in light gray and darken it one character at a time as the page scrolls.",
+  "cat": "web"
+ },
+ {
+  "mp": "147",
+  "slug": "stacking-cards",
+  "en": "Stacking cards",
+  "ko": "스태킹 카드",
+  "m": "스크롤하면 카드가 차례로 위에 쌓인다",
+  "p": "Show the three service steps as stacking cards: on scroll, each card slides up and stacks 12 px below the top of the one before.",
+  "cat": "web"
+ },
+ {
+  "mp": "148",
+  "slug": "background-color-change",
+  "en": "Background color change on scroll",
+  "ko": "스크롤 배경색 전환",
+  "m": "구간이 바뀔 때마다 페이지 배경색이 바뀐다",
+  "p": "Add a background color change on scroll: blend smoothly from cream for the morning section to navy for night and light blue for the holiday section.",
+  "cat": "web"
+ },
+ {
+  "mp": "149",
+  "slug": "hide-on-scroll-header",
+  "en": "Hide-on-scroll header",
+  "ko": "스크롤 숨김 헤더",
+  "m": "내리면 헤더가 숨고 올리면 다시 나온다",
+  "p": "Make the header hide on scroll: slide it up out of view over 0.3 s when scrolling down, and bring it back as soon as the user scrolls up.",
+  "cat": "web"
+ },
+ {
+  "mp": "150",
+  "slug": "scrollspy",
+  "en": "Scrollspy",
+  "ko": "스크롤스파이",
+  "m": "메뉴에서 지금 보고 있는 구간이 강조된다",
+  "p": "Add scrollspy to the article's table of contents: highlight the item for the section being read in orange, switching over 0.25 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "151",
+  "slug": "back-to-top-button",
+  "en": "Back-to-top button",
+  "ko": "TOP 버튼 (맨 위로)",
+  "m": "아래로 내리면 나타나 누르면 맨 위로 돌아간다",
+  "p": "Add a back-to-top button to the article page: show it at the bottom right once the reader has scrolled a little, and scroll to the top in 0.6 s when clicked.",
+  "cat": "web"
+ },
+ {
+  "mp": "152",
+  "slug": "zoom-on-scroll",
+  "en": "Zoom on scroll",
+  "ko": "스크롤 줌",
+  "m": "스크롤하면 이미지가 커지며 화면을 가득 채운다",
+  "p": "Use zoom on scroll for the hero image: grow the small centered photo to fill the viewport as the user scrolls, then fade a headline in over it.",
+  "cat": "web"
+ },
+ {
+  "mp": "153",
+  "slug": "3d-tilt",
+  "en": "3D tilt on hover",
+  "ko": "3D 틸트 호버",
+  "m": "카드가 커서를 따라 입체적으로 기운다",
+  "p": "Add a 3D tilt on hover to the member card: tilt it up to 18° following the cursor, with a moving glare.",
+  "cat": "web"
+ },
+ {
+  "mp": "154",
+  "slug": "spotlight-hover",
+  "en": "Spotlight hover",
+  "ko": "스포트라이트 호버",
+  "m": "커서 주변만 환하게 밝아진다",
+  "p": "Add a spotlight hover to the feature cards: on the dark cards, light up only a circle of about 120 px around the cursor and make the borders glow too.",
+  "cat": "web"
+ },
+ {
+  "mp": "155",
+  "slug": "image-swap-on-hover",
+  "en": "Image swap on hover",
+  "ko": "호버 이미지 스왑",
+  "m": "마우스를 올리면 사진이 다른 컷으로 바뀐다",
+  "p": "Add an image swap on hover to the product grid: cross-fade to the back view over 0.3 s when the cursor is on a card.",
+  "cat": "web"
+ },
+ {
+  "mp": "156",
+  "slug": "text-roll-on-hover",
+  "en": "Text roll on hover",
+  "ko": "텍스트 롤 호버",
+  "m": "마우스를 올리면 글자가 위로 굴러가며 바뀐다",
+  "p": "Give the main menu a text roll on hover: the letters roll up one by one, 0.035 s apart, revealing the same word in orange from below.",
+  "cat": "web"
+ },
+ {
+  "mp": "157",
+  "slug": "hover-image-reveal",
+  "en": "Hover image reveal",
+  "ko": "호버 이미지 리빌",
+  "m": "목록 항목에 마우스를 올리면 그 사진이 나타난다",
+  "p": "Turn the property list into a hover image reveal: when the cursor is on a row, show its photo beside the cursor over 0.25 s and let it follow the cursor.",
+  "cat": "web"
+ },
+ {
+  "mp": "158",
+  "slug": "floating-label",
+  "en": "Floating label",
+  "ko": "플로팅 라벨",
+  "m": "입력을 시작하면 칸 안의 라벨이 위로 떠오른다",
+  "p": "Use floating labels in the form: on focus, shrink each label and move it onto the top border over 0.24 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "159",
+  "slug": "inline-validation",
+  "en": "Inline validation",
+  "ko": "인라인 유효성 검사",
+  "m": "입력하는 동안 맞는지 틀린지 바로 표시된다",
+  "p": "Add inline validation to the contact form: while the email address is incomplete show a red \"invalid format\" message, and switch to a green check once it is valid.",
+  "cat": "web"
+ },
+ {
+  "mp": "160",
+  "slug": "loading-button",
+  "en": "Loading button",
+  "ko": "로딩 버튼",
+  "m": "버튼 안에서 로딩 표시가 돌다 완료 표시로 바뀐다",
+  "p": "Make the submit button a loading button: on click, shrink it to a circle with a spinner over 0.3 s, then turn it green with a check and \"Done\".",
+  "cat": "web"
+ },
+ {
+  "mp": "161",
+  "slug": "view-transition",
+  "en": "View transition (shared element)",
+  "ko": "뷰 트랜지션 (공유 요소 전환)",
+  "m": "목록의 사진이 커지며 상세 페이지로 이어진다",
+  "p": "Use a view transition from the works list to the detail page: the clicked photo should grow into the top of the detail page over 0.6 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "162",
+  "slug": "lightbox",
+  "en": "Lightbox",
+  "ko": "라이트박스",
+  "m": "페이지를 어둡게 덮고 이미지를 크게 띄운다",
+  "p": "Let visitors view the case-study photos in a lightbox: on click, dim the page and enlarge the photo in the center, with arrows to go to the previous or next photo.",
+  "cat": "web"
+ },
+ {
+  "mp": "163",
+  "slug": "hotspots",
+  "en": "Hotspots",
+  "ko": "핫스팟",
+  "m": "이미지 위 점을 누르면 설명이 열린다",
+  "p": "Add hotspots to the product photo: put pulsing dots on the key features and open a tooltip over 0.25 s when one is clicked.",
+  "cat": "web"
+ },
+ {
+  "mp": "164",
+  "slug": "countdown-timer",
+  "en": "Countdown timer",
+  "ko": "카운트다운 타이머",
+  "m": "마감까지 남은 시간을 거꾸로 센다",
+  "p": "Add a countdown timer for the campaign deadline: hours, minutes and seconds, with each changing digit rolling in from below over 0.3 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "165",
+  "slug": "animated-shape-divider",
+  "en": "Animated shape divider",
+  "ko": "웨이브 구분선 애니메이션",
+  "m": "구간 사이 물결 모양 경계가 계속 움직인다",
+  "p": "Add an animated shape divider between the hero and the next section: two white wave layers drifting slowly in opposite directions.",
+  "cat": "web"
+ },
+ {
+  "mp": "166",
+  "slug": "like-button-animation",
+  "en": "Like button animation",
+  "ko": "좋아요 버튼 애니메이션",
+  "m": "누르면 하트가 톡 터지듯 커진다",
+  "p": "Add a like button animation to posts: fill the heart red, bounce it up to 1.45×, scatter a few small particles and count up by one.",
+  "cat": "web"
+ },
+ {
+  "mp": "167",
+  "slug": "scroll-down-cue",
+  "en": "Scroll-down cue",
+  "ko": "스크롤 유도 아이콘",
+  "m": "아래로 내리라고 반복해서 움직이는 표시",
+  "p": "Add a scroll-down cue below the hero: a dot inside a mouse outline slides down and fades about every 1.5 s, on repeat.",
+  "cat": "web"
+ },
+ {
+  "mp": "168",
+  "slug": "background-video",
+  "en": "Background video",
+  "ko": "배경 동영상",
+  "m": "첫 화면 뒤에서 영상이 계속 재생된다",
+  "p": "Give the hero a background video: muted and looping, with a dark gradient on the left so the headline stays readable.",
+  "cat": "web"
+ },
+ {
+  "mp": "169",
+  "slug": "pedestal",
+  "en": "Pedestal",
+  "ko": "페데스탈",
+  "m": "카메라 전체가 수직으로 곧게 오르내린다",
+  "p": "Pedestal up from eye level to about 3 meters, keeping the camera pointed straight ahead.",
+  "cat": "cam"
+ },
+ {
+  "mp": "170",
+  "slug": "barrel-roll",
+  "en": "Barrel roll",
+  "ko": "배럴 롤",
+  "m": "카메라가 렌즈 축을 중심으로 한 바퀴 통째로 돈다",
+  "p": "Barrel roll the drone shot through one full rotation over 3 seconds.",
+  "cat": "cam"
+ },
+ {
+  "mp": "171",
+  "slug": "hyperlapse",
+  "en": "Hyperlapse",
+  "ko": "하이퍼랩스",
+  "m": "카메라가 이동하면서 찍은 타임랩스",
+  "p": "Hyperlapse walking from the station to the park, clouds streaming and people in fast forward.",
+  "cat": "cam"
+ },
+ {
+  "mp": "172",
+  "slug": "long-take",
+  "en": "Long take",
+  "ko": "롱테이크",
+  "m": "컷 없이 한 번에 길게 이어지는 샷",
+  "p": "Shoot from the preparation to the departure as one long take, following the person without a cut.",
+  "cat": "cam"
+ },
+ {
+  "mp": "173",
+  "slug": "steadicam",
+  "en": "Steadicam",
+  "ko": "스테디캠",
+  "m": "흔들림 없이 떠다니듯 부드럽게 움직인다",
+  "p": "Follow the person down the corridor with a Steadicam: smooth, no shake.",
+  "cat": "cam"
+ },
+ {
+  "mp": "174",
+  "slug": "follow-shot",
+  "en": "Follow shot",
+  "ko": "팔로우 샷",
+  "m": "움직이는 피사체 뒤를 따라간다",
+  "p": "Follow shot behind the person walking through the woods, trailing a little behind.",
+  "cat": "cam"
+ },
+ {
+  "mp": "175",
+  "slug": "locked-off-shot",
+  "en": "Locked-off shot",
+  "ko": "고정 샷",
+  "m": "카메라는 꼼짝 않고 피사체만 움직인다",
+  "p": "Locked-off shot of the crossing: camera fixed on a tripod, only the people and cars pass through.",
+  "cat": "cam"
+ },
+ {
+  "mp": "176",
+  "slug": "fly-through",
+  "en": "Fly-through",
+  "ko": "플라이스루",
+  "m": "틈이나 입구를 통과해 다음 공간으로 날아 들어간다",
+  "p": "Fly-through from the window into the room and over to the table.",
+  "cat": "cam"
+ },
+ {
+  "mp": "177",
+  "slug": "low-angle",
+  "en": "Low angle",
+  "ko": "로우 앵글",
+  "m": "낮은 곳에서 올려다보며 찍는다",
+  "p": "Shoot the hero's entrance from a low angle, looking up from near the ground.",
+  "cat": "angle"
+ },
+ {
+  "mp": "178",
+  "slug": "high-angle",
+  "en": "High angle",
+  "ko": "하이 앵글",
+  "m": "높은 곳에서 내려다보며 찍는다",
+  "p": "Use a high angle for the lost-child scene, looking down from above so they look small.",
+  "cat": "angle"
+ },
+ {
+  "mp": "179",
+  "slug": "pov-shot",
+  "en": "POV shot",
+  "ko": "POV 샷 (시점 샷)",
+  "m": "등장인물의 눈으로 보는 화면",
+  "p": "The moment of opening the door and entering the room as a POV shot, through their eyes.",
+  "cat": "angle"
+ },
+ {
+  "mp": "180",
+  "slug": "over-the-shoulder",
+  "en": "Over-the-shoulder",
+  "ko": "오버 더 숄더 (OTS)",
+  "m": "한 사람의 어깨 너머로 상대를 잡는다",
+  "p": "Shoot the conversation over the shoulder, with the foreground shoulder slightly out of focus.",
+  "cat": "angle"
+ },
+ {
+  "mp": "181",
+  "slug": "birds-eye-view",
+  "en": "Bird's-eye view",
+  "ko": "버즈아이 뷰",
+  "m": "바로 위에서 수직으로 내려다본다",
+  "p": "Bird's-eye view of the crossing from directly above, people and cars moving as seen from the top.",
+  "cat": "angle"
+ },
+ {
+  "mp": "182",
+  "slug": "deep-focus",
+  "en": "Deep focus",
+  "ko": "딥 포커스",
+  "m": "가까운 것부터 먼 것까지 모두 선명하다",
+  "p": "Deep focus, so the cup in front and the person behind are both sharp.",
+  "cat": "comp"
+ },
+ {
+  "mp": "183",
+  "slug": "establishing-shot",
+  "en": "Establishing shot",
+  "ko": "설정 샷 (에스태블리싱 샷)",
+  "m": "장소 전체를 보여 주는 넓은 첫 화면",
+  "p": "Open with an establishing shot of the whole town, with the location name on screen.",
+  "cat": "size"
+ },
+ {
+  "mp": "184",
+  "slug": "extreme-close-up",
+  "en": "Extreme close-up",
+  "ko": "익스트림 클로즈업",
+  "m": "작은 부분 하나가 화면을 가득 채운다",
+  "p": "Extreme close-up on just the eye at the moment the tear falls.",
+  "cat": "size"
+ },
+ {
+  "mp": "185",
+  "slug": "insert-shot",
+  "en": "Insert shot",
+  "ko": "인서트 샷",
+  "m": "같은 장면 속 디테일을 잠깐 끼워 넣어 보여 준다",
+  "p": "Insert shot of the hand turning the key, then straight back to the scene.",
+  "cat": "tr"
+ },
+ {
+  "mp": "186",
+  "slug": "morph-cut",
+  "en": "Morph cut",
+  "ko": "모프 컷",
+  "m": "두 테이크를 섞어 이음매가 안 보이게 붙인다",
+  "p": "Remove the repeated sentence in the interview with a morph cut, so the join is invisible.",
+  "cat": "tr"
+ },
+ {
+  "mp": "187",
+  "slug": "fade-to-black",
+  "en": "Fade to black",
+  "ko": "페이드 투 블랙",
+  "m": "화면이 점점 어두워져 검게 된다",
+  "p": "End the scene with a 1-second fade to black, then fade in from black.",
+  "cat": "tr"
+ },
+ {
+  "mp": "188",
+  "slug": "iris-out",
+  "en": "Iris out",
+  "ko": "아이리스 아웃",
+  "m": "동그라미가 오므라들며 화면이 검게 닫힌다",
+  "p": "Old-film style: iris out, closing on the hero to end the scene.",
+  "cat": "tr"
+ },
+ {
+  "mp": "189",
+  "slug": "cutaway",
+  "en": "Cutaway",
+  "ko": "컷어웨이",
+  "m": "다른 것을 잠깐 보여 준 뒤 다시 돌아온다",
+  "p": "Cut away to the audience reaction in the middle of the talk, then back.",
+  "cat": "tr"
+ },
+ {
+  "mp": "190",
+  "slug": "cross-cutting",
+  "en": "Cross-cutting",
+  "ko": "교차 편집 (크로스 커팅)",
+  "m": "동시에 벌어지는 두 장면을 번갈아 보여 준다",
+  "p": "Cross-cut between the runner and the chasing car, with the cuts getting shorter.",
+  "cat": "tr"
+ },
+ {
+  "mp": "191",
+  "slug": "bullet-time",
+  "en": "Bullet time",
+  "ko": "불릿 타임",
+  "m": "시간이 멈춘 듯한데 카메라만 주위를 돈다",
+  "p": "Bullet time at the top of the jump: freeze the moment and circle the camera around.",
+  "cat": "fx"
+ },
+ {
+  "mp": "192",
+  "slug": "montage",
+  "en": "Montage",
+  "ko": "몽타주",
+  "m": "짧은 샷을 이어 붙여 시간을 압축한다",
+  "p": "A one-month training montage: about seven short shots in a row.",
+  "cat": "tr"
+ },
+ {
+  "mp": "193",
+  "slug": "watercolor",
+  "en": "Watercolor",
+  "ko": "수채화",
+  "m": "물감이 부드럽게 번지고 종이의 흰 바탕이 비치는 그림",
+  "p": "A cat asleep on a windowsill as a watercolor, with soft bleeds, white paper left showing and only pale colors.",
+  "cat": "style"
+ },
+ {
+  "mp": "194",
+  "slug": "impasto-oil-painting",
+  "en": "Impasto oil painting",
+  "ko": "임파스토 유화",
+  "m": "붓·나이프 자국이 남은 두꺼운 물감 그림",
+  "p": "A vase of sunflowers as an impasto oil painting, with thick paint and visible brush and palette-knife marks.",
+  "cat": "style"
+ },
+ {
+  "mp": "195",
+  "slug": "ink-wash-painting",
+  "en": "Ink wash painting (sumi-e)",
+  "ko": "수묵화",
+  "m": "먹의 농담과 번짐만으로 그린 그림",
+  "p": "Misty mountains and a small boat as an ink wash painting: one black ink in light and dark washes, no color.",
+  "cat": "style"
+ },
+ {
+  "mp": "196",
+  "slug": "ukiyo-e",
+  "en": "Ukiyo-e woodblock print",
+  "ko": "우키요에 목판화",
+  "m": "윤곽선과 평평한 색면으로 찍어 낸 일본 목판화",
+  "p": "A harbor town at dusk as an ukiyo-e woodblock print: thin black outlines, flat colors, and a sky that fades from the top down.",
+  "cat": "style"
+ },
+ {
+  "mp": "197",
+  "slug": "pointillism",
+  "en": "Pointillism",
+  "ko": "점묘화",
+  "m": "작은 색 점을 나란히 찍어 그린 그림",
+  "p": "A park bench and trees in pointillism, with clearly visible dots and no lines.",
+  "cat": "style"
+ },
+ {
+  "mp": "198",
+  "slug": "colored-pencil-drawing",
+  "en": "Colored pencil drawing",
+  "ko": "색연필화",
+  "m": "거친 종이 위에 색연필 결을 겹겹이 쌓은 그림",
+  "p": "Breakfast bread and coffee as a colored pencil drawing, built from layered fine strokes with the paper texture showing.",
+  "cat": "style"
+ },
+ {
+  "mp": "199",
+  "slug": "linocut",
+  "en": "Linocut print",
+  "ko": "리노컷 판화",
+  "m": "판을 깎아 낸 굵은 흑백 선의 판화",
+  "p": "A person riding a bicycle as a linocut print: black and white only, no gray, with rough marks from the carving.",
+  "cat": "style"
+ },
+ {
+  "mp": "200",
+  "slug": "stained-glass",
+  "en": "Stained glass",
+  "ko": "스테인드글라스",
+  "m": "검은 납선으로 나뉜 색유리가 빛나는 그림",
+  "p": "A bird with spread wings as stained glass, divided by thick black lead lines, with light shining through the colored glass.",
+  "cat": "style"
+ },
+ {
+  "mp": "201",
+  "slug": "pop-art",
+  "en": "Pop art",
+  "ko": "팝아트",
+  "m": "원색 면, 굵은 검은 윤곽선, 군데군데 망점",
+  "p": "A hamburger as pop art: flat primary colors, bold black outlines and a few halftone dots in the background.",
+  "cat": "style"
+ },
+ {
+  "mp": "202",
+  "slug": "neon-sign",
+  "en": "Neon sign",
+  "ko": "네온사인",
+  "m": "어두운 벽에 빛나는 관으로 그린 형태",
+  "p": "A coffee cup as a neon sign: only glowing tube lines on a dark brick wall, with the light softly spilling.",
+  "cat": "style"
+ },
+ {
+  "mp": "203",
+  "slug": "art-deco",
+  "en": "Art Deco",
+  "ko": "아르데코",
+  "m": "금색과 검정, 방사형 직선과 대칭 구도",
+  "p": "A hotel entrance as an Art Deco poster: mostly gold and black, radiating straight lines and symmetrical ornament, no text.",
+  "cat": "style"
+ },
+ {
+  "mp": "204",
+  "slug": "art-nouveau",
+  "en": "Art Nouveau",
+  "ko": "아르누보",
+  "m": "식물과 꽃의 흐르는 곡선으로 두른 장식",
+  "p": "A tea tin label in Art Nouveau: framed with flowing curves of vines and flowers, in muted ochre and olive.",
+  "cat": "style"
+ },
+ {
+  "mp": "205",
+  "slug": "risograph",
+  "en": "Risograph print",
+  "ko": "리소그래프",
+  "m": "두세 가지 잉크가 살짝 어긋나 겹친 인쇄",
+  "p": "A record shop flyer as a Risograph print: only yellow and teal ink, with visible misregistration and ink grain.",
+  "cat": "style"
+ },
+ {
+  "mp": "206",
+  "slug": "layered-paper-art",
+  "en": "Layered paper art",
+  "ko": "레이어드 페이퍼 아트",
+  "m": "오린 색종이를 겹겹이 쌓아 그림자로 깊이를 낸다",
+  "p": "Fish and coral under the sea as layered paper art: many layers of cut colored paper, with the shadows between them giving depth.",
+  "cat": "style"
+ },
+ {
+  "mp": "207",
+  "slug": "flat-illustration",
+  "en": "Flat illustration",
+  "ko": "플랫 일러스트",
+  "m": "윤곽선과 음영 없이 평평한 색면만 쓴 그림",
+  "p": "A person working from home as a flat illustration: no outlines, no shadows, no gradients, only flat fills.",
+  "cat": "style"
+ },
+ {
+  "mp": "208",
+  "slug": "line-art",
+  "en": "Line art",
+  "ko": "라인 아트",
+  "m": "채색 없이 한 가지 색 선으로만 그린 그림",
+  "p": "An old street as line art: only fine lines in one dark navy pen, with no fill and no shaded areas.",
+  "cat": "style"
+ },
+ {
+  "mp": "209",
+  "slug": "pixel-art",
+  "en": "Pixel art",
+  "ko": "픽셀 아트",
+  "m": "네모 픽셀이 그대로 보이는 게임풍 그림",
+  "p": "A hero and a treasure chest as pixel art: a flat, front-facing picture at low resolution with clearly visible pixels.",
+  "cat": "style"
+ },
+ {
+  "mp": "210",
+  "slug": "voxel-art",
+  "en": "Voxel art",
+  "ko": "복셀 아트",
+  "m": "작은 정육면체를 쌓아 만든 3D",
+  "p": "A small island with a lighthouse as voxel art: everything built from small cubes, seen slightly from above, with light and shade on each face.",
+  "cat": "style"
+ },
+ {
+  "mp": "211",
+  "slug": "low-poly",
+  "en": "Low poly",
+  "ko": "로우 폴리",
+  "m": "평평한 삼각형 면으로 깎아 만든 3D",
+  "p": "A mountain lake landscape in low poly: only seamless triangular faces, each with its own shade.",
+  "cat": "style"
+ },
+ {
+  "mp": "212",
+  "slug": "papercraft",
+  "en": "Papercraft",
+  "ko": "페이퍼크래프트",
+  "m": "종이를 접고 붙여 만든 입체 모형",
+  "p": "A small zoo in papercraft: folded and assembled from colored card stock, photographed so the folds and glue tabs show.",
+  "cat": "style"
+ },
+ {
+  "mp": "213",
+  "slug": "clay-animation-style",
+  "en": "Clay animation style",
+  "ko": "클레이 애니메이션 스타일",
+  "m": "손자국이 남은 점토 인형 느낌",
+  "p": "A breakfast table in clay animation style: clay models with fingerprints and the texture of the clay left visible.",
+  "cat": "style"
+ },
+ {
+  "mp": "214",
+  "slug": "embroidery",
+  "en": "Embroidery",
+  "ko": "자수",
+  "m": "색실로 천에 수놓은 그림",
+  "p": "A seasonal flower patch in embroidery: colored thread stitched into fabric, with the stitches and the weave of the cloth visible.",
+  "cat": "style"
+ },
+ {
+  "mp": "215",
+  "slug": "synthwave",
+  "en": "Synthwave",
+  "ko": "신스웨이브",
+  "m": "80년대풍 네온 격자와 줄무늬 노을",
+  "p": "A sports car on a coastal road in synthwave: a purple and cyan neon grid for the ground and a big sunset with horizontal stripes.",
+  "cat": "style"
+ },
+ {
+  "mp": "216",
+  "slug": "blueprint",
+  "en": "Blueprint",
+  "ko": "블루프린트 (청사진)",
+  "m": "파란 바탕에 흰 선으로 그린 설계도",
+  "p": "A new chair idea as a blueprint: fine white lines on blue, with a few dimension and construction lines.",
+  "cat": "style"
+ },
+ {
+  "mp": "217",
+  "slug": "venn-diagram",
+  "en": "Venn diagram",
+  "ko": "벤 다이어그램",
+  "m": "겹친 원으로 공통 부분을 보여 준다",
+  "p": "Compare online and in-person courses in a Venn diagram: two circles, with three shared points where they overlap.",
+  "cat": "mg"
+ },
+ {
+  "mp": "218",
+  "slug": "2x2-matrix",
+  "en": "2x2 matrix",
+  "ko": "2x2 매트릭스",
+  "m": "두 축으로 항목을 네 칸에 나눈다",
+  "p": "Place ten new business ideas on a 2x2 matrix: market size across, ease of delivery up, with the top-right quadrant highlighted.",
+  "cat": "mg"
+ },
+ {
+  "mp": "219",
+  "slug": "logic-tree",
+  "en": "Logic tree (issue tree)",
+  "ko": "로직 트리 (이슈 트리)",
+  "m": "질문 하나를 가지로 쪼개 내려간다",
+  "p": "Break down \"Why are sales flat?\" in a logic tree, three levels deep, branching from left to right.",
+  "cat": "mg"
+ },
+ {
+  "mp": "220",
+  "slug": "pyramid-diagram",
+  "en": "Pyramid diagram",
+  "ko": "피라미드 다이어그램",
+  "m": "바닥에서 꼭대기까지 층이 쌓여 있다",
+  "p": "Show Maslow's five levels of needs as a pyramid diagram, built from the bottom up, with only the top level in a darker color.",
+  "cat": "mg"
+ },
+ {
+  "mp": "221",
+  "slug": "mind-map",
+  "en": "Mind map",
+  "ko": "마인드맵",
+  "m": "가운데 주제에서 생각이 가지처럼 뻗어 나간다",
+  "p": "Brainstorm names for a new product as a mind map: the product in the middle, six branches, two ideas on each.",
+  "cat": "mg"
+ },
+ {
+  "mp": "222",
+  "slug": "flowchart",
+  "en": "Flowchart",
+  "ko": "플로차트 (순서도)",
+  "m": "단계를 따라가다 마름모에서 갈림길을 고른다",
+  "p": "Draw the expense claim process as a flowchart in five steps or fewer, with a diamond for \"Is it over the limit?\".",
+  "cat": "mg"
+ },
+ {
+  "mp": "223",
+  "slug": "cycle-diagram",
+  "en": "Cycle diagram",
+  "ko": "순환 다이어그램",
+  "m": "고리 모양 화살표가 계속 돌아간다",
+  "p": "Show PDCA as a cycle diagram: four stages in a ring, joined by arrows to the next stage.",
+  "cat": "mg"
+ },
+ {
+  "mp": "224",
+  "slug": "fishbone-diagram",
+  "en": "Fishbone diagram",
+  "ko": "피시본 다이어그램",
+  "m": "원인을 생선 뼈 모양으로 늘어놓는다",
+  "p": "Find why cancellations rose with a fishbone diagram: \"More cancellations\" at the head, and four bones for people, product, price and support.",
+  "cat": "mg"
+ },
+ {
+  "mp": "225",
+  "slug": "scatter-plot",
+  "en": "Scatter plot",
+  "ko": "산점도",
+  "m": "점으로 두 수치의 관계를 보여 준다",
+  "p": "Plot ad spend against sales as a scatter plot: one dot per month for 12 months, with a dotted trend line.",
+  "cat": "mg"
+ },
+ {
+  "mp": "226",
+  "slug": "bubble-chart",
+  "en": "Bubble chart",
+  "ko": "버블 차트",
+  "m": "원 크기로 세 번째 수치까지 보여 준다",
+  "p": "Show five products in a bubble chart: price across, satisfaction up, and bubble size for sales.",
+  "cat": "mg"
+ },
+ {
+  "mp": "227",
+  "slug": "heatmap",
+  "en": "Heatmap",
+  "ko": "히트맵",
+  "m": "표의 칸을 값에 따라 색으로 칠한다",
+  "p": "Show store visits by weekday and hour as a heatmap: 7 rows by 12 columns, darker blue for busier times.",
+  "cat": "mg"
+ },
+ {
+  "mp": "228",
+  "slug": "radar-chart",
+  "en": "Radar chart",
+  "ko": "방사형 차트 (레이더 차트)",
+  "m": "거미줄 모양으로 여러 항목을 비교한다",
+  "p": "Compare us with a competitor in a radar chart: six items such as price, quality and support, with ours on top in blue.",
+  "cat": "mg"
+ },
+ {
+  "mp": "229",
+  "slug": "gauge-chart",
+  "en": "Gauge chart",
+  "ko": "게이지 차트",
+  "m": "반원 눈금판과 바늘로 진행률을 보여 준다",
+  "p": "Show this month's progress toward the sales target as a gauge chart: a half-circle dial with the needle at 72%.",
+  "cat": "mg"
+ },
+ {
+  "mp": "230",
+  "slug": "combo-chart",
+  "en": "Combo chart (bar + line)",
+  "ko": "콤보 차트 (막대+선)",
+  "m": "막대와 선을 축 두 개로 한 차트에 그린다",
+  "p": "Show monthly sales and profit margin in a combo chart: sales as bars on the left axis, margin as a line on the right axis.",
+  "cat": "mg"
+ },
+ {
+  "mp": "231",
+  "slug": "pictogram-chart",
+  "en": "Pictogram chart (icon array)",
+  "ko": "픽토그램 차트",
+  "m": "사람이나 아이콘 개수로 비율을 보여 준다",
+  "p": "Show the share of people with a side job as a pictogram chart: ten person icons in one row, three of them in blue.",
+  "cat": "mg"
+ },
+ {
+  "mp": "232",
+  "slug": "100-stacked-bar-chart",
+  "en": "100% stacked bar chart",
+  "ko": "100% 누적 막대 차트",
+  "m": "막대를 비율로 나눠 구성을 비교한다",
+  "p": "Compare the devices each age group uses in a 100% stacked bar chart: four bars of equal length, with dotted lines joining the borders.",
+  "cat": "mg"
+ },
+ {
+  "mp": "233",
+  "slug": "gantt-chart",
+  "en": "Gantt chart",
+  "ko": "간트 차트",
+  "m": "날짜 축 위 막대로 작업 기간을 보여 준다",
+  "p": "Plan a website project as a Gantt chart: an 8-week scale with five tasks as horizontal bars.",
+  "cat": "mg"
+ },
+ {
+  "mp": "234",
+  "slug": "timeline",
+  "en": "Timeline",
+  "ko": "타임라인",
+  "m": "사건을 선 하나 위에 순서대로 늘어놓는다",
+  "p": "Show the company's history as a timeline: five events in order along one horizontal line, with labels alternating above and below.",
+  "cat": "mg"
+ },
+ {
+  "mp": "235",
+  "slug": "funnel-chart",
+  "en": "Funnel chart",
+  "ko": "퍼널 차트",
+  "m": "단계마다 숫자가 깔때기처럼 줄어든다",
+  "p": "Show landing-page visits down to purchases as a funnel chart: four stages with the count on each, centered and getting shorter.",
+  "cat": "mg"
+ },
+ {
+  "mp": "236",
+  "slug": "customer-journey-map",
+  "en": "Customer journey map",
+  "ko": "고객 여정 맵",
+  "m": "단계별 고객의 행동과 감정을 보여 준다",
+  "p": "Make a customer journey map for someone signing up for online English lessons: actions and feelings at five stages, with a line for the ups and downs.",
+  "cat": "mg"
+ },
+ {
+  "mp": "237",
+  "slug": "treemap",
+  "en": "Treemap",
+  "ko": "트리맵",
+  "m": "사각형 크기로 전체 중 각 부분의 비중을 보여 준다",
+  "p": "Show sales by product as a treemap: rectangle size follows sales, with the biggest product in dark blue.",
+  "cat": "mg"
+ },
+ {
+  "mp": "238",
+  "slug": "swimlane-diagram",
+  "en": "Swimlane diagram",
+  "ko": "스윔레인 다이어그램",
+  "m": "사람이나 팀별 칸으로 단계를 나눈다",
+  "p": "Draw the process from inquiry to delivery as a swimlane diagram: three lanes for customer, sales and production, with arrows between the steps.",
+  "cat": "mg"
+ },
+ {
+  "mp": "239",
+  "slug": "chevron-process",
+  "en": "Chevron process",
+  "ko": "셰브론 프로세스",
+  "m": "화살표 모양 단계가 한 줄로 이어진다",
+  "p": "Show a five-day training program as a chevron process: five arrows in a row, with two lines of content under each.",
+  "cat": "mg"
+ },
+ {
+  "mp": "240",
+  "slug": "concentric-circle-diagram",
+  "en": "Concentric circle diagram",
+  "ko": "동심원 다이어그램",
+  "m": "겹친 원이 안쪽으로 갈수록 시장을 좁혀 간다",
+  "p": "Show the size of the online learning market as a concentric circle diagram: TAM, SAM and SOM from the outside in, with the amounts.",
+  "cat": "mg"
+ },
+ {
+  "mp": "241",
+  "slug": "scrollytelling",
+  "en": "Scrollytelling",
+  "ko": "스크롤리텔링",
+  "m": "읽어 내려갈수록 고정된 그림이 바뀐다",
+  "p": "Tell the service's day as scrollytelling: as the text on the left moves through three steps, switch the pinned illustration on the right from morning to noon to night.",
+  "cat": "web"
+ },
+ {
+  "mp": "242",
+  "slug": "image-sequence-on-scroll",
+  "en": "Image sequence on scroll",
+  "ko": "스크롤 이미지 시퀀스",
+  "m": "스크롤하면 제품이 돌아가며 각도가 바뀐다",
+  "p": "Spin the new can with an image sequence on scroll: swap 36 frames by scroll position so it makes exactly one turn by the end of the section.",
+  "cat": "web"
+ },
+ {
+  "mp": "243",
+  "slug": "velocity-skew",
+  "en": "Velocity skew",
+  "ko": "벨로시티 스큐",
+  "m": "빠르게 스크롤하면 이미지가 비스듬히 기운다",
+  "p": "Add velocity skew to the work grid: tilt the images up to 9° with the scroll speed and let them settle back straight when the scroll stops.",
+  "cat": "web"
+ },
+ {
+  "mp": "244",
+  "slug": "multi-scroll",
+  "en": "Multi-scroll (split scrolling)",
+  "ko": "멀티 스크롤 (분할 스크롤)",
+  "m": "두 열이 서로 반대 방향으로 스크롤된다",
+  "p": "Make the service intro a multi-scroll: headings on the left, photos on the right, and each scroll moves the left column up and the right column down until the next pair lines up.",
+  "cat": "web"
+ },
+ {
+  "mp": "245",
+  "slug": "shrinking-header",
+  "en": "Shrinking header",
+  "ko": "슈링크 헤더",
+  "m": "스크롤하면 헤더가 작은 알약 모양으로 줄어 떠 있다",
+  "p": "Make it a shrinking header: within the first 70 px of scroll, turn the full-width white bar into a slim floating black pill.",
+  "cat": "web"
+ },
+ {
+  "mp": "246",
+  "slug": "reveal-footer",
+  "en": "Reveal footer",
+  "ko": "리빌 푸터",
+  "m": "페이지가 걷히며 아래에 고정된 푸터가 드러난다",
+  "p": "Make the footer a reveal footer: fix it to the bottom of the viewport behind the page, so that scrolling to the end lifts the page off it.",
+  "cat": "web"
+ },
+ {
+  "mp": "247",
+  "slug": "cover-flow",
+  "en": "Cover Flow",
+  "ko": "커버 플로우",
+  "m": "비스듬히 놓인 표지가 돌아 가운데로 온다",
+  "p": "Show the new albums as a Cover Flow: one cover facing front, the rest turned 62° and overlapping on both sides; each step swings the next one round to the front. Add a reflection on the floor.",
+  "cat": "web"
+ },
+ {
+  "mp": "248",
+  "slug": "infinite-canvas",
+  "en": "Infinite canvas",
+  "ko": "무한 캔버스",
+  "m": "어느 방향으로 끌어도 끝없이 이어진다",
+  "p": "Make the portfolio an infinite canvas: drag it in any direction, with the project tiles repeating so there is never an edge.",
+  "cat": "web"
+ },
+ {
+  "mp": "249",
+  "slug": "dock-magnification",
+  "en": "Dock magnification",
+  "ko": "독 확대 효과",
+  "m": "커서에 가까운 아이콘일수록 커진다",
+  "p": "Turn the bottom menu into dock magnification: icons near the cursor grow up to 1.85× and push their neighbors aside.",
+  "cat": "web"
+ },
+ {
+  "mp": "250",
+  "slug": "holographic-card",
+  "en": "Holographic card",
+  "ko": "홀로그래픽 카드",
+  "m": "기울이면 무지갯빛 광택이 표면을 흐른다",
+  "p": "Make the member card a holographic card: tilt it up to 24° toward the cursor, with a rainbow foil and a white glare that follow the cursor across the surface.",
+  "cat": "web"
+ },
+ {
+  "mp": "251",
+  "slug": "image-trail",
+  "en": "Image trail",
+  "ko": "이미지 트레일",
+  "m": "커서가 지나간 자리에 사진이 쌓인다",
+  "p": "Add an image trail over the hero heading: as the cursor moves, drop a project photo every 0.12 s and shrink it away over 0.85 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "252",
+  "slug": "fluid-simulation",
+  "en": "Fluid simulation",
+  "ko": "유체 시뮬레이션",
+  "m": "커서가 색 연기를 휘저어 소용돌이친다",
+  "p": "Put a fluid simulation behind the hero: colored smoke in five colors rises where the cursor passes and swirls away over 1.4 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "253",
+  "slug": "scratch-to-reveal",
+  "en": "Scratch to reveal",
+  "ko": "스크래치 리빌",
+  "m": "문지르면 아래 숨은 것이 드러난다",
+  "p": "Make the coupon a scratch to reveal card: wipe the coating only where it is dragged over, and once enough is gone clear it all and show \"30% OFF\" big.",
+  "cat": "web"
+ },
+ {
+  "mp": "254",
+  "slug": "swipe-cards",
+  "en": "Swipe cards",
+  "ko": "스와이프 카드",
+  "m": "카드를 좌우로 튕겨 넘긴다",
+  "p": "Show the suggested recipes as swipe cards: a \"LIKE\" stamp when flicked right and \"NOPE\" when flicked left, the card tilting off screen while the next one moves up.",
+  "cat": "web"
+ },
+ {
+  "mp": "255",
+  "slug": "split-flap-display",
+  "en": "Split-flap display",
+  "ko": "스플릿 플랩 디스플레이",
+  "m": "공항 출발 안내판처럼 글자가 촤르륵 넘어간다",
+  "p": "Show the destination and time in the hero as a split-flap display: each letter tile splits and flips 3 to 5 times and lands on the next letter, starting 0.045 s later per letter from the left.",
+  "cat": "web"
+ },
+ {
+  "mp": "256",
+  "slug": "flip-animation",
+  "en": "FLIP animation",
+  "ko": "FLIP 애니메이션",
+  "m": "필터를 걸면 카드가 새 자리로 미끄러져 간다",
+  "p": "Animate the portfolio filter with FLIP: cards that drop out shrink away, and the remaining cards slide from where they were to their new places in 0.65 s.",
+  "cat": "web"
+ },
+ {
+  "mp": "257",
+  "slug": "liquid-glass",
+  "en": "Liquid glass",
+  "ko": "리퀴드 글래스",
+  "m": "물로 된 렌즈처럼 뒤의 화면을 휘어 보인다",
+  "p": "Make the bottom menu liquid glass: inside the rounded bar, magnify the background 1.2× and bend it harder toward the edges up to 1.7×, with a white highlight along the top edge.",
+  "cat": "web"
+ },
+ {
+  "mp": "258",
+  "slug": "fluted-glass",
+  "en": "Fluted glass",
+  "ko": "플루티드 글래스",
+  "m": "골진 유리 너머로 색이 물결치듯 번진다",
+  "p": "Lay fluted glass over the right half of the hero: each 16 px vertical rib shows a squeezed slice of the colors and text behind it, with light on its left edge and shade on its right.",
+  "cat": "web"
+ },
+ {
+  "mp": "259",
+  "slug": "liquid-metal",
+  "en": "Liquid metal",
+  "ko": "리퀴드 메탈",
+  "m": "녹은 금속처럼 반사광이 흘러간다",
+  "p": "Give the heading a liquid metal look: silver, white and blue reflections that keep flowing and rippling like molten metal.",
+  "cat": "web"
+ },
+ {
+  "mp": "260",
+  "slug": "caustics",
+  "en": "Caustics",
+  "ko": "코스틱스 (수면 빛 무늬)",
+  "m": "물 밑바닥에 일렁이는 그물 모양 빛 무늬",
+  "p": "Make the pool page background caustics: a whitish net of light that keeps shimmering on a blue to light-blue water floor.",
+  "cat": "web"
+ },
+ {
+  "mp": "261",
+  "slug": "dappled-light",
+  "en": "Dappled light",
+  "ko": "나뭇잎 그림자 빛",
+  "m": "벽 위에 나뭇잎 그림자와 햇빛이 흔들린다",
+  "p": "Add dappled light behind the product page: slanted sunlight on the wall with blurred leaf shadows swaying slowly on a 4.7 s cycle.",
+  "cat": "web"
+ },
+ {
+  "mp": "262",
+  "slug": "topographic-contour-lines",
+  "en": "Topographic contour lines",
+  "ko": "등고선 애니메이션",
+  "m": "지도의 등고선이 천천히 모양을 바꾼다",
+  "p": "Give the research lab's event page a topographic background: eleven contour lines in shades of blue on a light ground, the terrain slowly shifting.",
+  "cat": "web"
+ },
+ {
+  "mp": "263",
+  "slug": "halftone",
+  "en": "Halftone",
+  "ko": "하프톤",
+  "m": "점의 크기로 명암을 표현한 그림",
+  "p": "Render the key visual as halftone: dots on an 8 px grid sized by brightness, with blue and mid-blue screens laid at different angles.",
+  "cat": "web"
+ },
+ {
+  "mp": "264",
+  "slug": "crt-effect",
+  "en": "CRT effect",
+  "ko": "CRT 효과",
+  "m": "주사선과 번짐으로 옛 브라운관 화면처럼 보인다",
+  "p": "Give the game announcement page a CRT effect: scanlines every 3 px, a red and blue color offset, a bright band rolling down and darker corners.",
+  "cat": "web"
+ }
+]

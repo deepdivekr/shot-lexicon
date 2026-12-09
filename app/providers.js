@@ -9,14 +9,17 @@ export const PROVIDERS = {
   manual:    { label: '수동 (내 구독 앱에 붙여넣기)', model: '' },
 };
 
-const AI_CATS = ['cam', 'size', 'angle', 'comp', 'mg', 'tr'];
+import { CATS } from './vocab.js';
+const AI_CATS = Object.keys(CATS);
 const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 직접 찾으므로 AI에 묻지 않는다
-const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id));
+// 앱이 직접 찾는 전환(컷·페이드·디졸브)과 같은 뜻의 다른 이름도 AI 후보에서 뺀다
+const LOCAL_LIKE = /\b(dissolve|fade|hard cut|straight cut)\b/i;
+const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
 
 function vocabText() {
   const by = {};
-  ALLOWED.forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en}: ${v.m})`));
-  return Object.entries(by).map(([c, l]) => `[${c}]\n` + l.join('\n')).join('\n\n');
+  ALLOWED.forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en})`));
+  return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].ko}]\n` + l.join('; ')).join('\n\n');
 }
 
 const LABEL_SCHEMA = {
@@ -24,7 +27,7 @@ const LABEL_SCHEMA = {
   properties: { labels: { type: 'array', items: {
     type: 'object', additionalProperties: false, required: ['id', 'start', 'end', 'conf', 'why'],
     properties: {
-      id: { type: 'string', enum: ALLOWED.map(v => v.id) },
+      id: { type: 'string' },
       start: { type: 'number' }, end: { type: 'number' },
       conf: { type: 'number' }, why: { type: 'string' },
     } } } },
@@ -41,7 +44,7 @@ ${vocabText()}
 
 Rules:
 - Give exactly one shot size (size) and one angle (angle) for the whole shot, start=${shot.start.toFixed(2)}, end=${shot.end.toFixed(2)}.
-- Add camera moves (cam), composition (comp) and motion graphics (mg) only when the frames show them. Give each its own start/end inside the shot, read from the frame times.
+- Add any other ids (camera moves, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
 - tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
 - conf is 0 to 1. why is one short Korean sentence naming what in the frames shows it.
 - Never guess motion you cannot see across frames; if nothing moves, use static.`;
@@ -124,7 +127,7 @@ export function manualPrompt(shots) {
 Use only these ids:
 ${vocabText()}
 
-For every shot give exactly one size id and one angle id for the whole shot, plus cam/comp/mg ids only when visible, each with start/end seconds read from the frame times. conf 0..1, why = one short Korean sentence.
+For every shot give exactly one size id and one angle id for the whole shot, plus any other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short Korean sentence.
 Return only JSON: {"shots":[{"shot":1,"labels":[{"id":"ms","start":0,"end":3.2,"conf":0.8,"why":"..."}]}]}
 
 Shots:`;

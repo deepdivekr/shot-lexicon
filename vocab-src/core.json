@@ -1,0 +1,587 @@
+[
+ {
+  "id": "static",
+  "cat": "cam",
+  "ko": "고정 샷",
+  "en": "Locked-off shot",
+  "m": "카메라가 전혀 움직이지 않음",
+  "p": "locked-off static camera, no movement",
+  "src": "core"
+ },
+ {
+  "id": "pan",
+  "cat": "cam",
+  "ko": "팬",
+  "en": "Pan",
+  "m": "카메라 위치는 그대로, 고개만 좌우로 돌림",
+  "p": "slow pan left to right",
+  "src": "core"
+ },
+ {
+  "id": "tilt",
+  "cat": "cam",
+  "ko": "틸트",
+  "en": "Tilt",
+  "m": "카메라 위치는 그대로, 고개만 위아래로 듦",
+  "p": "slow tilt up from feet to face",
+  "src": "core"
+ },
+ {
+  "id": "dolly-in",
+  "cat": "cam",
+  "ko": "돌리 인",
+  "en": "Dolly in",
+  "m": "카메라 자체가 피사체 쪽으로 다가감. 배경 원근이 함께 변함",
+  "p": "slow dolly in toward the subject",
+  "src": "core"
+ },
+ {
+  "id": "dolly-out",
+  "cat": "cam",
+  "ko": "돌리 아웃",
+  "en": "Dolly out",
+  "m": "카메라 자체가 뒤로 물러남",
+  "p": "slow dolly out revealing the room",
+  "src": "core"
+ },
+ {
+  "id": "truck",
+  "cat": "cam",
+  "ko": "트럭",
+  "en": "Truck",
+  "m": "카메라가 옆으로 평행 이동. 팬과 달리 원근이 어긋남",
+  "p": "truck right alongside the subject",
+  "src": "core"
+ },
+ {
+  "id": "pedestal",
+  "cat": "cam",
+  "ko": "페데스탈",
+  "en": "Pedestal",
+  "m": "카메라가 수직으로 오르내림",
+  "p": "pedestal up from table height to eye level",
+  "src": "core"
+ },
+ {
+  "id": "zoom-in",
+  "cat": "cam",
+  "ko": "줌 인",
+  "en": "Zoom in",
+  "m": "렌즈만 당겨 확대. 원근은 그대로",
+  "p": "slow optical zoom in",
+  "src": "core"
+ },
+ {
+  "id": "zoom-out",
+  "cat": "cam",
+  "ko": "줌 아웃",
+  "en": "Zoom out",
+  "m": "렌즈만 밀어 축소",
+  "p": "slow optical zoom out",
+  "src": "core"
+ },
+ {
+  "id": "orbit",
+  "cat": "cam",
+  "ko": "오르빗",
+  "en": "Orbit",
+  "m": "피사체를 중심에 두고 둘레를 돎",
+  "p": "camera orbits 180 degrees around the subject",
+  "src": "core"
+ },
+ {
+  "id": "crane",
+  "cat": "cam",
+  "ko": "크레인",
+  "en": "Crane",
+  "m": "크게 위로 솟거나 내려오며 시점이 바뀜",
+  "p": "crane up from ground level to high angle",
+  "src": "core"
+ },
+ {
+  "id": "handheld",
+  "cat": "cam",
+  "ko": "핸드헬드",
+  "en": "Handheld",
+  "m": "손에 든 듯 미세하게 흔들림",
+  "p": "handheld camera with subtle shake",
+  "src": "core"
+ },
+ {
+  "id": "whip-pan",
+  "cat": "cam",
+  "ko": "휩 팬",
+  "en": "Whip pan",
+  "m": "번지듯 아주 빠르게 옆으로 홱 돌림",
+  "p": "fast whip pan with motion blur",
+  "src": "core"
+ },
+ {
+  "id": "dolly-zoom",
+  "cat": "cam",
+  "ko": "돌리 줌",
+  "en": "Dolly zoom",
+  "m": "다가가며 줌 아웃(또는 반대). 인물은 그대로, 배경만 늘어남",
+  "p": "dolly zoom, background stretches while subject stays the same size",
+  "src": "core"
+ },
+ {
+  "id": "follow",
+  "cat": "cam",
+  "ko": "팔로우 샷",
+  "en": "Follow shot",
+  "m": "움직이는 피사체를 같은 거리로 따라감",
+  "p": "camera follows behind the walking subject",
+  "src": "core"
+ },
+ {
+  "id": "fly-through",
+  "cat": "cam",
+  "ko": "플라이스루",
+  "en": "Fly-through",
+  "m": "공간 사이를 날아 통과함(드론 등)",
+  "p": "drone fly-through between the buildings",
+  "src": "core"
+ },
+ {
+  "id": "rack-focus",
+  "cat": "cam",
+  "ko": "랙 포커스",
+  "en": "Rack focus",
+  "m": "초점이 앞 대상에서 뒤 대상으로 옮겨감",
+  "p": "rack focus from foreground to background",
+  "src": "core"
+ },
+ {
+  "id": "roll",
+  "cat": "cam",
+  "ko": "롤",
+  "en": "Barrel roll",
+  "m": "화면이 축을 따라 회전",
+  "p": "camera rolls 90 degrees",
+  "src": "core"
+ },
+ {
+  "id": "speed-ramp",
+  "cat": "cam",
+  "ko": "스피드 램프",
+  "en": "Speed ramp",
+  "m": "한 샷 안에서 빨라졌다 느려짐",
+  "p": "speed ramp from real time into slow motion",
+  "src": "core"
+ },
+ {
+  "id": "hyperlapse",
+  "cat": "cam",
+  "ko": "하이퍼랩스",
+  "en": "Hyperlapse",
+  "m": "이동하며 찍은 빠른 타임랩스",
+  "p": "hyperlapse moving down the street",
+  "src": "core"
+ },
+ {
+  "id": "hard-cut",
+  "cat": "tr",
+  "ko": "하드 컷",
+  "en": "Hard cut",
+  "m": "효과 없이 바로 다음 장면으로",
+  "p": "hard cut",
+  "src": "core"
+ },
+ {
+  "id": "fade-in",
+  "cat": "tr",
+  "ko": "페이드 인",
+  "en": "Fade in",
+  "m": "검은 화면에서 서서히 밝아짐",
+  "p": "fade in from black",
+  "src": "core"
+ },
+ {
+  "id": "fade-out",
+  "cat": "tr",
+  "ko": "페이드 아웃",
+  "en": "Fade out",
+  "m": "서서히 어두워져 검은 화면으로",
+  "p": "fade out to black",
+  "src": "core"
+ },
+ {
+  "id": "dissolve",
+  "cat": "tr",
+  "ko": "디졸브",
+  "en": "Dissolve",
+  "m": "앞 장면과 다음 장면이 겹치며 바뀜",
+  "p": "slow cross dissolve",
+  "src": "core"
+ },
+ {
+  "id": "match-cut",
+  "cat": "tr",
+  "ko": "매치 컷",
+  "en": "Match cut",
+  "m": "모양·움직임이 닮은 두 장면을 이어 붙임",
+  "p": "match cut on a similar circular shape",
+  "src": "core"
+ },
+ {
+  "id": "jump-cut",
+  "cat": "tr",
+  "ko": "점프 컷",
+  "en": "Jump cut",
+  "m": "같은 구도에서 시간만 건너뜀",
+  "p": "jump cuts within the same framing",
+  "src": "core"
+ },
+ {
+  "id": "whip-transition",
+  "cat": "tr",
+  "ko": "휩 전환",
+  "en": "Whip transition",
+  "m": "빠른 휩 팬의 번짐으로 장면을 넘김",
+  "p": "whip pan transition between scenes",
+  "src": "core"
+ },
+ {
+  "id": "wipe",
+  "cat": "tr",
+  "ko": "와이프",
+  "en": "Wipe",
+  "m": "선이나 모양이 화면을 쓸며 다음 장면을 드러냄",
+  "p": "horizontal wipe transition",
+  "src": "core"
+ },
+ {
+  "id": "flash",
+  "cat": "tr",
+  "ko": "플래시 전환",
+  "en": "Flash transition",
+  "m": "하얗게 번쩍이며 넘어감",
+  "p": "white flash transition",
+  "src": "core"
+ },
+ {
+  "id": "ews",
+  "cat": "size",
+  "ko": "익스트림 와이드",
+  "en": "Extreme wide shot",
+  "m": "인물보다 장소가 주인공인 아주 넓은 화면",
+  "p": "extreme wide shot, tiny figure in a vast landscape",
+  "src": "core"
+ },
+ {
+  "id": "ws",
+  "cat": "size",
+  "ko": "와이드",
+  "en": "Wide shot",
+  "m": "인물과 주변 공간이 함께 보임",
+  "p": "wide shot",
+  "src": "core"
+ },
+ {
+  "id": "fs",
+  "cat": "size",
+  "ko": "풀 샷",
+  "en": "Full shot",
+  "m": "머리부터 발끝까지",
+  "p": "full shot, head to toe",
+  "src": "core"
+ },
+ {
+  "id": "ms",
+  "cat": "size",
+  "ko": "미디엄 샷",
+  "en": "Medium shot",
+  "m": "허리 위까지",
+  "p": "medium shot from the waist up",
+  "src": "core"
+ },
+ {
+  "id": "mcu",
+  "cat": "size",
+  "ko": "미디엄 클로즈업",
+  "en": "Medium close-up",
+  "m": "가슴 위까지",
+  "p": "medium close-up",
+  "src": "core"
+ },
+ {
+  "id": "cu",
+  "cat": "size",
+  "ko": "클로즈업",
+  "en": "Close-up",
+  "m": "얼굴이 화면을 채움",
+  "p": "close-up on the face",
+  "src": "core"
+ },
+ {
+  "id": "ecu",
+  "cat": "size",
+  "ko": "익스트림 클로즈업",
+  "en": "Extreme close-up",
+  "m": "눈·입술처럼 일부만 크게",
+  "p": "extreme close-up on the eye",
+  "src": "core"
+ },
+ {
+  "id": "insert",
+  "cat": "size",
+  "ko": "인서트",
+  "en": "Insert shot",
+  "m": "손·물건 같은 세부를 따로 보여줌",
+  "p": "insert shot of hands on the keyboard",
+  "src": "core"
+ },
+ {
+  "id": "eye-level",
+  "cat": "angle",
+  "ko": "아이 레벨",
+  "en": "Eye level",
+  "m": "눈높이에서 수평으로",
+  "p": "eye-level angle",
+  "src": "core"
+ },
+ {
+  "id": "low-angle",
+  "cat": "angle",
+  "ko": "로우 앵글",
+  "en": "Low angle",
+  "m": "아래에서 올려봄. 크고 강해 보임",
+  "p": "low angle looking up at the subject",
+  "src": "core"
+ },
+ {
+  "id": "high-angle",
+  "cat": "angle",
+  "ko": "하이 앵글",
+  "en": "High angle",
+  "m": "위에서 내려봄. 작고 약해 보임",
+  "p": "high angle looking down",
+  "src": "core"
+ },
+ {
+  "id": "birds-eye",
+  "cat": "angle",
+  "ko": "버즈아이 뷰",
+  "en": "Bird's-eye view",
+  "m": "바로 위에서 수직으로 내려봄",
+  "p": "top-down bird's-eye view",
+  "src": "core"
+ },
+ {
+  "id": "worms-eye",
+  "cat": "angle",
+  "ko": "웜즈아이 뷰",
+  "en": "Worm's-eye view",
+  "m": "바닥에서 수직에 가깝게 올려봄",
+  "p": "worm's-eye view from the ground",
+  "src": "core"
+ },
+ {
+  "id": "dutch",
+  "cat": "angle",
+  "ko": "더치 앵글",
+  "en": "Dutch angle",
+  "m": "화면을 기울여 불안함을 줌",
+  "p": "dutch angle, tilted horizon",
+  "src": "core"
+ },
+ {
+  "id": "pov",
+  "cat": "angle",
+  "ko": "POV",
+  "en": "POV shot",
+  "m": "인물의 눈으로 보는 화면",
+  "p": "first-person POV shot",
+  "src": "core"
+ },
+ {
+  "id": "ots",
+  "cat": "angle",
+  "ko": "오버 더 숄더",
+  "en": "Over-the-shoulder",
+  "m": "한 인물의 어깨 너머로 상대를 봄",
+  "p": "over-the-shoulder shot",
+  "src": "core"
+ },
+ {
+  "id": "rule-of-thirds",
+  "cat": "comp",
+  "ko": "삼분할",
+  "en": "Rule of thirds",
+  "m": "주 피사체가 화면 3등분 선 위에 놓임",
+  "p": "subject placed on the left third",
+  "src": "core"
+ },
+ {
+  "id": "symmetry",
+  "cat": "comp",
+  "ko": "대칭 구도",
+  "en": "Symmetrical framing",
+  "m": "좌우가 거울처럼 맞는 중앙 구도",
+  "p": "perfectly symmetrical centered framing",
+  "src": "core"
+ },
+ {
+  "id": "leading-lines",
+  "cat": "comp",
+  "ko": "유도선",
+  "en": "Leading lines",
+  "m": "길·선이 시선을 피사체로 끌고 감",
+  "p": "leading lines converging on the subject",
+  "src": "core"
+ },
+ {
+  "id": "frame-in-frame",
+  "cat": "comp",
+  "ko": "프레임 속 프레임",
+  "en": "Frame within a frame",
+  "m": "문·창 같은 틀 안에 피사체를 넣음",
+  "p": "subject framed through a doorway",
+  "src": "core"
+ },
+ {
+  "id": "negative-space",
+  "cat": "comp",
+  "ko": "여백",
+  "en": "Negative space",
+  "m": "피사체는 작고 빈 공간이 넓음",
+  "p": "large negative space around a small subject",
+  "src": "core"
+ },
+ {
+  "id": "shallow-dof",
+  "cat": "comp",
+  "ko": "얕은 심도",
+  "en": "Shallow depth of field",
+  "m": "피사체만 선명하고 배경이 흐림",
+  "p": "shallow depth of field, blurred background",
+  "src": "core"
+ },
+ {
+  "id": "deep-focus",
+  "cat": "comp",
+  "ko": "딥 포커스",
+  "en": "Deep focus",
+  "m": "앞부터 멀리까지 모두 선명",
+  "p": "deep focus, everything sharp",
+  "src": "core"
+ },
+ {
+  "id": "silhouette",
+  "cat": "comp",
+  "ko": "실루엣",
+  "en": "Silhouette",
+  "m": "역광으로 형체만 검게 보임",
+  "p": "backlit silhouette against the sky",
+  "src": "core"
+ },
+ {
+  "id": "pop-in",
+  "cat": "mg",
+  "ko": "팝인",
+  "en": "Pop-in",
+  "m": "살짝 튕기며 커져서 나타남",
+  "p": "element pops in with a slight overshoot, 0.4 s",
+  "src": "core"
+ },
+ {
+  "id": "kinetic-type",
+  "cat": "mg",
+  "ko": "키네틱 타이포",
+  "en": "Kinetic typography",
+  "m": "글자가 박자에 맞춰 움직이며 등장",
+  "p": "kinetic typography synced to the beat",
+  "src": "core"
+ },
+ {
+  "id": "typewriter",
+  "cat": "mg",
+  "ko": "타자기 효과",
+  "en": "Typewriter",
+  "m": "글자가 한 자씩 찍히듯 나타남",
+  "p": "text appears letter by letter like a typewriter",
+  "src": "core"
+ },
+ {
+  "id": "lower-third",
+  "cat": "mg",
+  "ko": "로어 서드",
+  "en": "Lower third",
+  "m": "화면 아래쪽에 이름·설명 자막 띠",
+  "p": "lower third name title slides in",
+  "src": "core"
+ },
+ {
+  "id": "mask-reveal",
+  "cat": "mg",
+  "ko": "마스크 리빌",
+  "en": "Mask reveal",
+  "m": "가려져 있던 글자·이미지가 선을 따라 드러남",
+  "p": "text revealed by a sliding mask",
+  "src": "core"
+ },
+ {
+  "id": "slide-in",
+  "cat": "mg",
+  "ko": "슬라이드 인",
+  "en": "Slide in",
+  "m": "화면 밖에서 미끄러져 들어옴",
+  "p": "card slides in from the right",
+  "src": "core"
+ },
+ {
+  "id": "glitch",
+  "cat": "mg",
+  "ko": "글리치",
+  "en": "Glitch",
+  "m": "디지털 오류처럼 찢기고 번쩍임",
+  "p": "glitch effect with RGB split",
+  "src": "core"
+ },
+ {
+  "id": "counter",
+  "cat": "mg",
+  "ko": "숫자 카운트업",
+  "en": "Number counter",
+  "m": "숫자가 빠르게 올라가며 멈춤",
+  "p": "number counts up to 1,000",
+  "src": "core"
+ },
+ {
+  "id": "highlight",
+  "cat": "mg",
+  "ko": "형광펜 강조",
+  "en": "Highlighter",
+  "m": "글자 뒤에 형광펜이 그어짐",
+  "p": "highlighter stroke draws behind a word",
+  "src": "core"
+ },
+ {
+  "id": "callout",
+  "cat": "mg",
+  "ko": "콜아웃",
+  "en": "Callout",
+  "m": "선이 뻗어 나와 대상에 설명을 붙임",
+  "p": "callout line points to the object with a label",
+  "src": "core"
+ },
+ {
+  "id": "split-screen",
+  "cat": "mg",
+  "ko": "분할 화면",
+  "en": "Split screen",
+  "m": "화면을 나눠 여러 장면을 동시에",
+  "p": "split screen with two scenes side by side",
+  "src": "core"
+ },
+ {
+  "id": "zoom-punch",
+  "cat": "mg",
+  "ko": "줌 펀치",
+  "en": "Zoom punch",
+  "m": "박자에 맞춰 화면이 순간 확대됨",
+  "p": "quick punch-in zoom on the beat",
+  "src": "core"
+ }
+]

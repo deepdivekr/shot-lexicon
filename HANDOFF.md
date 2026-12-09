@@ -6,6 +6,12 @@
 - 확인한 것 (헤드리스 Chromium): 데모 로드 → 컷 2·디졸브·페이드 인/아웃 정확히 감지, 카드 10개, 카드 클릭 시 구간 반복, 퀴즈, 수동 모드 붙여넣기(사전에 없는 id는 버림), 콘솔 에러 0.
 - 확인 못 한 것: 실제 API 키로 Claude·OpenAI·Gemini 호출 (키 없음). OpenAI·Gemini 기본 모델명은 추정값이라 화면에서 바꿀 수 있게 둠.
 
+## 12-10 오후 (주인 정정 반영)
+- 로컬 브리지 `bridge/shot-lexicon-bridge.mjs` 추가, 앱 기본 연결로. Claude Code(sonnet 13초)·Codex(24초)로 데모 4샷 실제 분석 확인.
+- 사전 65 → 695개: core 65 + motion-prompt 231(한국어 이름 새로 씀) + omniailab·seedance 399. `node scripts/build-vocab.mjs`로 재생성.
+- AI 후보에서 앱이 직접 찾는 전환(컷·페이드·디졸브)의 동의어는 뺌.
+- 미확인: API 키 3사 실제 호출. 큰 영상(40샷)에서 브리지 소요 시간.
+
 ## 다음
 - 실제 키로 한 번씩 호출해 보기 (Claude는 `output_config.format` + `fallbacks: "default"` 사용).
 - 데모 영상을 진짜 카메라 무브(오르빗·돌리 등)가 보이는 자작 클립으로 교체 — 지금은 ffmpeg 합성 패턴.
