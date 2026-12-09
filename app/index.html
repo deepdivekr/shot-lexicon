@@ -5,77 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>샷 사전 — 영상 속 카메라 기법 이름 찾기</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' http://127.0.0.1:8787 https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' http://127.0.0.1:8787 https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--sub:#6b6a66;--line:#e3e1db;--acc:#2f6fd6;
-  --cam:#7F77DD;--cam-bg:#EEEDFE;--cam-ink:#3C3489;--tr:#D85A30;--tr-bg:#FAECE7;--tr-ink:#712B13;
-  --size:#1D9E75;--size-bg:#E1F5EE;--size-ink:#085041;--angle:#BA7517;--angle-bg:#FAEEDA;--angle-ink:#633806;
-  --mg:#D4537E;--mg-bg:#FBEAF0;--mg-ink:#72243E}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1e;--ink:#ecebe7;--sub:#a3a19b;--line:#34332f;--acc:#6ea2ff;
-  --cam-bg:#2b2850;--cam-ink:#CECBF6;--tr-bg:#4A1B0C;--tr-ink:#F5C4B3;--size-bg:#04342C;--size-ink:#9FE1CB;--angle-bg:#412402;--angle-ink:#FAC775;--mg-bg:#4B1528;--mg-ink:#F4C0D1}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:18px;font-weight:600;margin:0 12px 0 0}
+/* 디자인 시스템: taste-skill(design-taste-frontend) 토큰·모션 수치를 도구 화면에 맞게 가져옴.
+   바탕은 영상 색을 왜곡하지 않도록 무채색. 레인 색은 보라 없이 5색. */
+:root{--bg:#f3f2ef;--surface:#fff;--ink:#1b1a18;--muted:#67645e;--line:#e1dfd9;--line-2:#cfccc4;
+  --action:#1b1a18;--action-ink:#f3f2ef;--head:#e5484d;--stage:#0c0c0b;
+  --cam:#2563c9;--tr:#d4561c;--size:#1d8a5f;--angle:#b07a10;--mg:#c2306b;
+  --font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r-s:6px;--r-m:10px;--r-l:14px;--ease:cubic-bezier(.2,.8,.2,1);--m-in:150ms;--m-out:120ms;--m-press:90ms}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--surface:#1b1b19;--ink:#ecebe6;--muted:#9c998f;--line:#2c2b28;--line-2:#3d3c37;
+  --action:#ecebe6;--action-ink:#121211;--stage:#060606;
+  --cam:#5b8fe8;--tr:#ec7a43;--size:#3fb487;--angle:#d9a23a;--mg:#e2588f}}
+/* app.js가 칩에 쓰는 --{lane}-bg / --{lane}-ink */
+:root{--cam-bg:color-mix(in srgb,var(--cam) 14%,transparent);--tr-bg:color-mix(in srgb,var(--tr) 14%,transparent);
+  --size-bg:color-mix(in srgb,var(--size) 14%,transparent);--angle-bg:color-mix(in srgb,var(--angle) 16%,transparent);
+  --mg-bg:color-mix(in srgb,var(--mg) 14%,transparent);--cam-ink:var(--ink);--tr-ink:var(--ink);--size-ink:var(--ink);--angle-ink:var(--ink);--mg-ink:var(--ink)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:400 15px/1.6 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 button,select,input{font:inherit;color:inherit}
-button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
-button:hover{border-color:var(--sub)}button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button.on{background:var(--line)}
-input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
-@media (max-width:900px){main{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-video#player{width:100%;border-radius:8px;background:#000;display:block;max-height:60vh}
-.lanes{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:12px;font-size:12px;color:var(--sub)}
-.lane{position:relative;height:16px;background:var(--bg);border-radius:4px;cursor:pointer}
-.seg{position:absolute;top:0;height:16px;border-radius:3px;opacity:.55;min-width:3px}
-.seg.on{opacity:1;outline:2px solid var(--ink)}.tick{position:absolute;top:-2px;width:2px;height:20px;background:var(--sub)}
-.head{position:absolute;top:-3px;width:2px;height:22px;background:var(--acc);pointer-events:none}
-#status{font-size:13px;color:var(--sub);margin:10px 0 0;min-height:1.2em}
-.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;width:0;background:var(--acc)}
-#list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.card{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}
-.card.on{border:2px solid var(--acc);padding:7px}.card video{width:112px;flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000}
-.name{font-weight:600}.en{color:var(--sub);font-size:13px}.meta{font-size:13px;color:var(--sub)}
-.chip{font-size:11px;padding:1px 8px;border-radius:6px;white-space:nowrap}
-.dict{font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
-code{font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic,[class*=" i-"]::before,[class^="i-"]::before{content:"";display:inline-block;width:16px;height:16px;flex:none;background:currentColor;
+  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.i-upload{--i:url(icons/ui-upload.svg)}.i-play{--i:url(icons/ui-play.svg)}.i-repeat{--i:url(icons/ui-repeat.svg)}.i-quiz{--i:url(icons/ui-graduation-cap.svg)}
+.i-down{--i:url(icons/ui-download.svg)}.i-copy{--i:url(icons/ui-copy.svg)}.i-link{--i:url(icons/ui-external-link.svg)}.i-plug{--i:url(icons/ui-plug.svg)}
+.i-film{--i:url(icons/ui-film.svg)}.i-sort{--i:url(icons/ui-arrow-down-a-z.svg)}.i-clock{--i:url(icons/ui-clock.svg)}.i-x{--i:url(icons/ui-x.svg)}
+.i-check{--i:url(icons/ui-circle-check.svg)}.i-clap{--i:url(icons/ui-clapperboard.svg)}
+
+/* 버튼: 한 쌍(기본·주요). hover 1px 위로, press 1px 아래 */
+button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;background:var(--surface);border:1px solid var(--line-2);
+  border-radius:var(--r-s);cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap;
+  transition:transform var(--m-out) var(--ease),background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease)}
+button.primary{background:var(--action);color:var(--action-ink);border-color:var(--action)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){
+  button:hover{transform:translateY(-1px);border-color:var(--muted);background:color-mix(in srgb,var(--surface) 86%,var(--ink));transition-duration:var(--m-in)}
+  button.primary:hover,button.on:hover{background:color-mix(in srgb,var(--action) 86%,var(--bg))}}
+button:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
+input,select{min-height:34px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-s);padding:0 10px;font-size:14px}
+input::placeholder{color:var(--muted)}
+input[type=checkbox]{min-height:0;accent-color:var(--ink)}
+
+/* 머리줄 */
+header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 24px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:8px}
+.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);background:var(--ink);color:var(--bg)}
+.brand .mark::before{width:18px;height:18px}
+h1{font-size:17px;font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.conn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
+.conn input,.conn select{border-color:transparent;background:var(--bg)}
+.conn .lbl{font-size:12px;color:var(--muted);padding:0 4px 0 6px;display:inline-flex;gap:6px;align-items:center}
+.conn .lbl::before{width:14px;height:14px}
+
+/* 본문 2단: 왼쪽 플레이어·타임라인, 오른쪽 기법 목록 */
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:24px;padding:24px;max-width:1560px;margin:auto;align-items:start}
+@media (min-width:1001px){#right{position:sticky;top:76px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}#list{overflow:auto;min-height:0;padding-right:4px}}
+@media (max-width:1000px){main{grid-template-columns:1fr;padding:16px;gap:16px}header{padding:10px 16px}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:16px}
+h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+.stage{position:relative;background:var(--stage);border-radius:var(--r-m);overflow:hidden;aspect-ratio:16/9}
+video#player{width:100%;height:100%;display:block;background:var(--stage);object-fit:contain}
+.drop{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:10px;color:#d9d7d0;cursor:pointer;text-align:center;
+  background:repeating-linear-gradient(135deg,#141413 0 14px,#111110 14px 28px)}
+#player:not([src])+.drop{display:grid}
+.drop b{font-size:17px;font-weight:500;color:#f3f2ef}.drop span{font-size:13px;color:#8f8c84}
+.drop .ic{width:28px;height:28px;color:#f3f2ef}
+
+/* 타임라인 */
+.lanes{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:16px;font-size:12px;color:var(--muted)}
+.lane{position:relative;height:20px;background:var(--bg);border-radius:4px;cursor:pointer;
+  background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.seg{position:absolute;top:2px;height:16px;border-radius:3px;opacity:.6;min-width:3px;transition:opacity var(--m-out) var(--ease)}
+.seg:hover{opacity:.9}.seg.on{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--ink)}
+.tick{position:absolute;top:-1px;width:2px;height:22px;background:var(--muted);border-radius:1px}
+.head{position:absolute;top:-4px;width:2px;height:28px;background:var(--head);pointer-events:none;border-radius:1px}
+.head::before{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top:6px solid var(--head)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#status{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:1.2em}
+.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s var(--ease)}
+#quizbox{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* 기법 목록 */
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+#count{font:500 12px var(--mono);color:var(--muted)}
+#filters{display:flex;gap:6px;flex-wrap:wrap}
+#filters button{min-height:30px;padding:0 10px;font-size:13px;border-radius:999px}
+.subbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 4px}
+#sort{min-height:28px;font-size:12px;padding:0 10px}
+#list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#list>.meta{font-size:12px;font-weight:500;color:var(--muted);margin:10px 2px 0;letter-spacing:.02em}
+.card{display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:var(--r-m);cursor:pointer;background:var(--surface);
+  transition:transform var(--m-out) var(--ease),border-color var(--m-out) var(--ease),box-shadow var(--m-out) var(--ease)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent);transition-duration:180ms}}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card video{width:132px;flex:none;align-self:flex-start;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-s);background:var(--stage)}
+.card>div{min-width:0;flex:1}
+.card .row{gap:6px 8px}
+.name{font-weight:600;font-size:15px;letter-spacing:-.01em}.en{color:var(--muted);font-size:13px}
+.card .meta{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
+.meta{font-size:13px;color:var(--muted)}
+.chip{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.dict{font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.dict .why{color:var(--ink)}
+.dict button{min-height:28px;font-size:12px;padding:0 10px}
+.dict a{color:var(--ink);text-underline-offset:3px}
+code{font:12px var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:720px;width:92vw}
-textarea{width:100%;min-height:140px;font:12px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
-.empty{color:var(--sub);font-size:14px;padding:24px 8px;text-align:center}
-.err{color:#c0392b;font-size:13px}
+.empty{color:var(--muted);font-size:14px;padding:48px 16px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-m)}
+.err{color:#c4372b;font-size:13px}
+
+dialog{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--ink);max-width:720px;width:92vw;padding:24px}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+textarea{width:100%;min-height:140px;font:12px/1.5 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--r-s);padding:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}button:hover,button:active,.card:hover{transform:none!important}}
+@media (max-width:1000px){header{position:static}}
+@media (max-width:1280px){.brand small{display:none}}
+@media (max-width:560px){.card video{width:104px}.lanes{grid-template-columns:88px minmax(0,1fr);font-size:11px}.lanes>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conn{width:100%}.conn select,.conn input:not([type=checkbox]){flex:1 1 40%;min-width:0;width:auto!important}.conn .lbl{flex-basis:100%}.conn #analyze{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
 <header>
-  <h1>샷 사전</h1>
-  <label class="row"><button id="pick" class="primary">영상 올리기</button><input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" hidden></label>
-  <button id="demo">데모 보기</button>
+  <div class="brand"><span class="mark i-clap"></span><div><h1>샷 사전</h1><small>영상 속 촬영·편집 기법 이름 찾기</small></div></div>
+  <button id="pick" class="primary i-upload">영상 올리기</button><input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" hidden>
+  <button id="demo" class="i-play">데모 보기</button>
   <span style="flex:1"></span>
-  <select id="provider"></select>
-  <select id="engine"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
-  <input id="model" placeholder="모델" style="width:150px">
-  <input id="key" type="password" autocomplete="off" placeholder="API 키" style="width:180px">
-  <label class="meta row"><input type="checkbox" id="remember">기억</label>
-  <button id="ping" hidden>연결 확인</button>
-  <button id="analyze">AI 분석</button>
+  <div class="conn">
+    <span class="lbl i-plug">AI 연결</span>
+    <select id="provider" aria-label="AI 연결 방식"></select>
+    <select id="engine" aria-label="엔진"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
+    <input id="model" placeholder="모델" aria-label="모델" style="width:120px">
+    <input id="key" type="password" autocomplete="off" placeholder="API 키" aria-label="API 키 또는 페어링 코드" style="width:120px">
+    <label class="meta row" style="padding:0 6px"><input type="checkbox" id="remember">기억</label>
+    <button id="ping" hidden>연결 확인</button>
+    <button id="analyze" class="primary">AI 분석</button>
+  </div>
 </header>
 <main>
   <section class="panel">
-    <video id="player" controls playsinline></video>
-    <div class="lanes" id="lanes"></div>
-    <div class="row" style="margin-top:10px">
-      <button id="unloop" hidden>반복 해제</button>
-      <button id="quiz">퀴즈</button>
-      <button id="export">결과 내보내기</button>
-      <span id="quizbox" class="row"></span>
+    <div class="stage">
+      <video id="player" controls playsinline></video>
+      <label for="file" class="drop"><span class="ic" style="--i:url(icons/ui-upload.svg)"></span><b>분석할 영상을 고르세요</b><span>60초 이하 · 200MB 이하 · 영상은 이 브라우저 밖으로 나가지 않아요</span></label>
     </div>
-    <p id="status">영상(60초 이하)을 올리거나 데모를 눌러 보세요. 영상은 이 브라우저 밖으로 나가지 않아요.</p>
+    <div class="lanes" id="lanes"></div>
+    <div class="tools">
+      <button id="unloop" class="i-x" hidden>반복 해제</button>
+      <button id="quiz" class="i-quiz">퀴즈</button>
+      <button id="export" class="i-down">결과 내보내기</button>
+      <span id="quizbox"></span>
+    </div>
+    <p id="status">영상(60초 이하)을 올리거나 데모를 눌러 보세요.</p>
     <div class="bar"><i id="prog"></i></div>
   </section>
-  <section class="panel">
-    <div class="row" id="filters"></div>
-    <div class="row" style="margin-top:6px"><button id="sort">시간순</button><span class="meta" id="count"></span></div>
+  <section class="panel" id="right">
+    <div class="rhead"><h2>이 영상에 쓰인 기법</h2><span id="count"></span></div>
+    <div id="filters"></div>
+    <div class="subbar"><span class="meta">카드를 누르면 그 구간만 반복 재생돼요</span><button id="sort" class="i-sort">시간순</button></div>
     <div id="list"><p class="empty">여기에 이 영상에 쓰인 기법이 구간별로 쭉 떠요.</p></div>
   </section>
 </main>

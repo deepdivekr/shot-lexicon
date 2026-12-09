@@ -12,6 +12,8 @@
 - AI 후보에서 앱이 직접 찾는 전환(컷·페이드·디졸브)의 동의어는 뺌.
 - 미확인: API 키 3사 실제 호출. 큰 영상(40샷)에서 브리지 소요 시간.
 
+- 디자인 다시 잡음(taste-skill 시스템 차용): 무채색 바탕, Plex Sans KR, 편집기식 타임라인(빨간 재생 헤드), 빈 화면 업로드 안내, 모바일 정리. 스크린샷 `screenshot.png`·`screenshot-mobile.png`.
+
 ## 다음
 - 실제 키로 한 번씩 호출해 보기 (Claude는 `output_config.format` + `fallbacks: "default"` 사용).
 - 데모 영상을 진짜 카메라 무브(오르빗·돌리 등)가 보이는 자작 클립으로 교체 — 지금은 ffmpeg 합성 패턴.
