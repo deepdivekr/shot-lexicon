@@ -1,0 +1,139 @@
+// AI 연결. 키는 사용자 브라우저에서 각 회사 API로 직접 간다. 이 앱의 서버는 없다.
+import { VOCAB } from './vocab.js';
+
+export const PROVIDERS = {
+  anthropic: { label: 'Claude (Anthropic API 키)', model: 'claude-opus-5-5' },
+  openai:    { label: 'OpenAI API 키', model: 'gpt-5.1' },
+  gemini:    { label: 'Gemini API 키', model: 'gemini-2.5-flash' },
+  manual:    { label: '수동 (내 구독 앱에 붙여넣기)', model: '' },
+};
+
+const AI_CATS = ['cam', 'size', 'angle', 'comp', 'mg', 'tr'];
+const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 직접 찾으므로 AI에 묻지 않는다
+const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id));
+
+function vocabText() {
+  const by = {};
+  ALLOWED.forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en}: ${v.m})`));
+  return Object.entries(by).map(([c, l]) => `[${c}]\n` + l.join('\n')).join('\n\n');
+}
+
+const LABEL_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['labels'],
+  properties: { labels: { type: 'array', items: {
+    type: 'object', additionalProperties: false, required: ['id', 'start', 'end', 'conf', 'why'],
+    properties: {
+      id: { type: 'string', enum: ALLOWED.map(v => v.id) },
+      start: { type: 'number' }, end: { type: 'number' },
+      conf: { type: 'number' }, why: { type: 'string' },
+    } } } },
+};
+
+export function shotPrompt(shot) {
+  return `You label film technique in one shot of a video.
+The image is a 3x2 contact sheet of 6 frames from this shot in time order (left to right, top to bottom). Each cell shows its frame number and time in seconds: ${shot.sheetTimes.join(', ')}.
+Shot ${shot.index}: ${shot.start.toFixed(2)}s to ${shot.end.toFixed(2)}s.
+Measured global image motion (positive dx = content moves right, positive dy = content moves down, px per second at 64 px width): dx=${shot.motion.dx}, dy=${shot.motion.dy}. Use it to tell pan/truck/tilt apart; it cannot see zoom or orbit.
+
+Use only these ids:
+${vocabText()}
+
+Rules:
+- Give exactly one shot size (size) and one angle (angle) for the whole shot, start=${shot.start.toFixed(2)}, end=${shot.end.toFixed(2)}.
+- Add camera moves (cam), composition (comp) and motion graphics (mg) only when the frames show them. Give each its own start/end inside the shot, read from the frame times.
+- tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
+- conf is 0 to 1. why is one short Korean sentence naming what in the frames shows it.
+- Never guess motion you cannot see across frames; if nothing moves, use static.`;
+}
+
+function parseLabels(text) {
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('JSON을 찾지 못했어요');
+  const j = JSON.parse(m[0]);
+  return j.labels ?? j.shots ?? [];
+}
+
+let anthropicMod;
+async function callAnthropic({ key, model }, img, text) {
+  anthropicMod ??= await import('https://esm.sh/@anthropic-ai/sdk');
+  const client = new anthropicMod.default({ apiKey: key, dangerouslyAllowBrowser: true });
+  const res = await client.beta.messages.create({
+    model, max_tokens: 4000,
+    betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: LABEL_SCHEMA } },
+    messages: [{ role: 'user', content: [
+      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } },
+      { type: 'text', text },
+    ] }],
+  });
+  if (res.stop_reason === 'refusal') throw new Error('모델이 이 장면 분석을 거절했어요');
+  return parseLabels(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
+}
+
+async function callOpenAI({ key, model }, img, text) {
+  const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify({ model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [
+      { type: 'text', text: text + '\nReturn JSON: {"labels":[{"id","start","end","conf","why"}]}' },
+      { type: 'image_url', image_url: { url: img } },
+    ] }] }),
+  });
+  if (!r.ok) throw new Error(`OpenAI ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return parseLabels((await r.json()).choices[0].message.content);
+}
+
+async function callGemini({ key, model }, img, text) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ parts: [{ inline_data: { mime_type: 'image/jpeg', data: img.split(',')[1] } },
+        { text: text + '\nReturn JSON: {"labels":[{"id","start","end","conf","why"}]}' }] }],
+      generationConfig: { responseMimeType: 'application/json' },
+    }),
+  });
+  if (!r.ok) throw new Error(`Gemini ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return parseLabels((await r.json()).candidates[0].content.parts.map(p => p.text).join(''));
+}
+
+const CALL = { anthropic: callAnthropic, openai: callOpenAI, gemini: callGemini };
+
+// 샷마다 요청 하나. 동시에 3개, 실패하면 2번 더.
+export async function analyzeShots(cfg, shots, onShot) {
+  const queue = [...shots];
+  const worker = async () => {
+    while (queue.length) {
+      const s = queue.shift();
+      let err;
+      for (let a = 0; a < 3; a++) {
+        try { onShot(s, await CALL[cfg.provider](cfg, s.sheet, shotPrompt(s))); err = null; break; }
+        catch (e) { err = e; await new Promise(r => setTimeout(r, 1500 * (a + 1))); }
+      }
+      if (err) onShot(s, null, err);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+// 수동 모드: 시트 여러 장 + 프롬프트 하나 → 사용자가 구독 앱에 붙여넣고 JSON을 돌려받음
+export function manualPrompt(shots) {
+  const head = `You label film technique. I attached ${shots.length} contact-sheet images named shot01.jpg, shot02.jpg, ... Each is a 3x2 grid of 6 frames from one shot in time order, with frame times printed in each cell.
+
+Use only these ids:
+${vocabText()}
+
+For every shot give exactly one size id and one angle id for the whole shot, plus cam/comp/mg ids only when visible, each with start/end seconds read from the frame times. conf 0..1, why = one short Korean sentence.
+Return only JSON: {"shots":[{"shot":1,"labels":[{"id":"ms","start":0,"end":3.2,"conf":0.8,"why":"..."}]}]}
+
+Shots:`;
+  return head + '\n' + shots.map(s => `shot${String(s.index).padStart(2, '0')}.jpg = shot ${s.index}, ${s.start.toFixed(2)}s–${s.end.toFixed(2)}s, frame times ${s.sheetTimes.join(', ')}, motion dx=${s.motion.dx} dy=${s.motion.dy}`).join('\n');
+}
+
+export function parseManual(text) {
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('붙여넣은 글에서 JSON을 찾지 못했어요');
+  const j = JSON.parse(m[0]);
+  if (!Array.isArray(j.shots)) throw new Error('"shots" 목록이 없어요');
+  return j.shots;
+}

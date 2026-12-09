@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>샷 사전 — 영상 속 카메라 기법 이름 찾기</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--sub:#6b6a66;--line:#e3e1db;--acc:#2f6fd6;
+  --cam:#7F77DD;--cam-bg:#EEEDFE;--cam-ink:#3C3489;--tr:#D85A30;--tr-bg:#FAECE7;--tr-ink:#712B13;
+  --size:#1D9E75;--size-bg:#E1F5EE;--size-ink:#085041;--angle:#BA7517;--angle-bg:#FAEEDA;--angle-ink:#633806;
+  --mg:#D4537E;--mg-bg:#FBEAF0;--mg-ink:#72243E}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1e;--ink:#ecebe7;--sub:#a3a19b;--line:#34332f;--acc:#6ea2ff;
+  --cam-bg:#2b2850;--cam-ink:#CECBF6;--tr-bg:#4A1B0C;--tr-ink:#F5C4B3;--size-bg:#04342C;--size-ink:#9FE1CB;--angle-bg:#412402;--angle-ink:#FAC775;--mg-bg:#4B1528;--mg-ink:#F4C0D1}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;font-weight:600;margin:0 12px 0 0}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--sub)}button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.on{background:var(--line)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:20px;padding:20px;max-width:1500px;margin:auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+video#player{width:100%;border-radius:8px;background:#000;display:block;max-height:60vh}
+.lanes{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:12px;font-size:12px;color:var(--sub)}
+.lane{position:relative;height:16px;background:var(--bg);border-radius:4px;cursor:pointer}
+.seg{position:absolute;top:0;height:16px;border-radius:3px;opacity:.55;min-width:3px}
+.seg.on{opacity:1;outline:2px solid var(--ink)}.tick{position:absolute;top:-2px;width:2px;height:20px;background:var(--sub)}
+.head{position:absolute;top:-3px;width:2px;height:22px;background:var(--acc);pointer-events:none}
+#status{font-size:13px;color:var(--sub);margin:10px 0 0;min-height:1.2em}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;width:0;background:var(--acc)}
+#list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.card{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card)}
+.card.on{border:2px solid var(--acc);padding:7px}.card video{width:112px;flex:none;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#000}
+.name{font-weight:600}.en{color:var(--sub);font-size:13px}.meta{font-size:13px;color:var(--sub)}
+.chip{font-size:11px;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.dict{font-size:13px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+code{font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:720px;width:92vw}
+textarea{width:100%;min-height:140px;font:12px/1.5 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.empty{color:var(--sub);font-size:14px;padding:24px 8px;text-align:center}
+.err{color:#c0392b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>샷 사전</h1>
+  <label class="row"><button id="pick" class="primary">영상 올리기</button><input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" hidden></label>
+  <button id="demo">데모 보기</button>
+  <span style="flex:1"></span>
+  <select id="provider"></select>
+  <input id="model" placeholder="모델" style="width:150px">
+  <input id="key" type="password" autocomplete="off" placeholder="API 키" style="width:180px">
+  <label class="meta row"><input type="checkbox" id="remember">키 기억</label>
+  <button id="analyze">AI 분석</button>
+</header>
+<main>
+  <section class="panel">
+    <video id="player" controls playsinline></video>
+    <div class="lanes" id="lanes"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="unloop" hidden>반복 해제</button>
+      <button id="quiz">퀴즈</button>
+      <button id="export">결과 내보내기</button>
+      <span id="quizbox" class="row"></span>
+    </div>
+    <p id="status">영상(60초 이하)을 올리거나 데모를 눌러 보세요. 영상은 이 브라우저 밖으로 나가지 않아요.</p>
+    <div class="bar"><i id="prog"></i></div>
+  </section>
+  <section class="panel">
+    <div class="row" id="filters"></div>
+    <div class="row" style="margin-top:6px"><button id="sort">시간순</button><span class="meta" id="count"></span></div>
+    <div id="list"><p class="empty">여기에 이 영상에 쓰인 기법이 구간별로 쭉 떠요.</p></div>
+  </section>
+</main>
+<dialog id="manual">
+  <h3 style="margin-top:0">수동 모드 — 내 구독 앱으로 분석</h3>
+  <ol class="meta">
+    <li>아래 버튼으로 장면 이미지(shot01.jpg …)를 받으세요.</li>
+    <li>ChatGPT나 Claude 앱에 이미지를 모두 올리고, 프롬프트를 붙여넣어 보내세요. 한 번에 20장이 넘으면 나눠 보내세요.</li>
+    <li>답으로 온 JSON을 아래 칸에 붙여넣고 "적용"을 누르세요.</li>
+  </ol>
+  <div class="row"><button id="dlSheets">장면 이미지 받기</button><button id="copyPrompt">프롬프트 복사</button></div>
+  <textarea id="promptText" readonly style="margin-top:8px;min-height:90px"></textarea>
+  <textarea id="answer" placeholder='{"shots":[{"shot":1,"labels":[...]}]}' style="margin-top:8px"></textarea>
+  <p id="manualErr" class="err"></p>
+  <div class="row"><button id="applyManual" class="primary">적용</button><button id="closeManual">닫기</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
