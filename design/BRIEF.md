@@ -19,8 +19,9 @@ EDUCATIONAL site. Education means learning, so the screen must show:
    per-category progress, newly learned terms from this video ("+6 new terms").
 3. Achievement — streak, quiz accuracy, a level or milestone, a small celebratory moment when a video
    is fully studied.
-4. Sharing and networking — "Share breakdown" (a public link to this annotated video), other learners'
-   breakdowns, who else studied this term, follow / save someone's breakdown.
+There is NO sharing, community, social or account feature: no share button, no avatars, no other
+learners, no follow/save, no profile photo, no feed. This is a private study tool. Use the freed space
+for the learner's own progress (lexicon progress by category, terms to review next, quiz history).
 
 Deliverable: ONE high-fidelity desktop UI mockup, 16:9, about 1920x1080, a flat straight-on
 screenshot of the app in use (no device frame, no perspective, no hands). All UI text in English,
