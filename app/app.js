@@ -481,7 +481,7 @@ function ask() {
     <span class="qmeta"><span>Question ${Q.n + 1} of ${Q.list.length}</span>
     <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,.15)"/><circle id="qring" cx="18" cy="18" r="15" stroke="#5ab0ff" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg>
     <span style="color:var(--amber)">${Q.row ? `${Q.row} in a row` : ''}</span><button class="key sm ghost" id="qExit">Exit</button></span></div>
-    <div></div><div class="opts">${opts.map((o, k) => `<button class="opt" data-id="${o.id}">${esc(o.en)}<span class="tc" style="display:block;font-size:11px;color:var(--muted);font-weight:400">${k + 1}</span></button>`).join('')}</div>`;
+    <div></div><div class="tray" style="--c:${laneVar(id)}"><div class="opts">${opts.map((o, k) => `<button class="opt" data-id="${o.id}"><kbd>${k + 1}</kbd><span>${esc(o.en)}</span></button>`).join('')}</div></div>`;
   $('qExit').onclick = closeQuiz;
   seek(Q.seg.start); player.play().catch(() => {});
   const t0 = performance.now();
@@ -496,15 +496,14 @@ function ask() {
 function pick(choice) {
   const Q = S.quiz; if (!Q || Q.done) return; Q.done = true; clearInterval(Q.timer);
   const id = Q.list[Q.n], v = BY_ID[id], ok = choice === id;
-  document.querySelectorAll('.opt').forEach(b => b.classList.add(b.dataset.id === id ? 'right' : b.dataset.id === choice ? 'wrong' : 'dim'));
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; b.classList.add(b.dataset.id === id ? 'right' : b.dataset.id === choice ? 'wrong' : 'dim'); });
   PG.answer(id, v.cat, ok);
   let fresh = false;
   if (ok) { Q.right++; Q.row++; fresh = learn(id, 'quiz'); if (fresh) Q.fresh++; } else Q.row = 0;
-  const vd = document.createElement('div'); vd.className = 'verdict';
-  vd.style.color = ok ? 'var(--ok)' : 'var(--bad)';
-  vd.innerHTML = `${ok ? (fresh ? 'Correct · collected' : 'Correct') : choice ? 'Not quite' : 'Time is up'}<small></small>`;
-  vd.querySelector('small').textContent = `${v.en}: ${meaning(v)}`;
-  $('quiz').appendChild(vd);
+  const vd = document.createElement('div'); vd.className = 'verdict ' + (ok ? 'ok' : 'bad');
+  vd.innerHTML = `<b>${ok ? (fresh ? 'Correct, added to your collection' : 'Correct') : choice ? `It's ${esc(v.en)}` : `Time's up. It's ${esc(v.en)}`}</b><span></span>`;
+  vd.querySelector('span').textContent = meaning(v);
+  $('quiz').querySelector('.tray').prepend(vd);
   renderMine();
   setTimeout(() => { if (S.quiz !== Q) return; Q.n++; Q.n < Q.list.length ? ask() : summary(); }, ok ? 1500 : 2600);
 }
