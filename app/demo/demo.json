@@ -1,10 +1,95 @@
-{"note": "데모용으로 미리 적어 둔 AI 결과. 전환(페이드·디졸브·컷)은 앱이 영상에서 직접 찾는다.",
+{
+ "note": "Pre-written AI labels for the demo clip (made in this project from generated stills). Cuts, fades and dissolves are found by the app itself.",
+ "title": "Night walk",
  "labels": [
-  {"id": "zoom-in", "start": 0.2, "end": 4.0, "conf": 0.86, "why": "가운데 무늬가 원근 변화 없이 계속 커짐"},
-  {"id": "symmetry", "start": 0.0, "end": 4.0, "conf": 0.7, "why": "위아래가 대칭인 무늬가 화면 가운데 놓임"},
-  {"id": "pan", "start": 4.0, "end": 8.0, "conf": 0.8, "why": "화면 전체가 같은 속도로 왼쪽으로 흐름"},
-  {"id": "static", "start": 8.0, "end": 11.0, "conf": 0.9, "why": "배경이 전혀 움직이지 않음"},
-  {"id": "pop-in", "start": 9.0, "end": 9.7, "conf": 0.88, "why": "제목 상자가 작게 시작해 살짝 넘쳤다가 제자리에 멈춤"},
-  {"id": "negative-space", "start": 8.0, "end": 11.0, "conf": 0.55, "why": "제목 둘레가 넓게 비어 있음"},
-  {"id": "zoom-out", "start": 12.0, "end": 15.0, "conf": 0.84, "why": "무늬가 점점 작아지며 바깥이 드러남"}
- ]}
+  {
+   "id": "ews",
+   "start": 0.0,
+   "end": 4.5,
+   "conf": 0.84,
+   "why": "The walker is a tiny figure inside the whole intersection."
+  },
+  {
+   "id": "high-angle",
+   "start": 0.0,
+   "end": 4.5,
+   "conf": 0.9,
+   "why": "We look straight down on the street from above."
+  },
+  {
+   "id": "zoom-in",
+   "start": 0.3,
+   "end": 4.5,
+   "conf": 0.8,
+   "why": "The frame tightens evenly with no change in perspective."
+  },
+  {
+   "id": "teal-and-orange",
+   "start": 0.0,
+   "end": 16.2,
+   "conf": 0.86,
+   "why": "Teal neon and amber lamps split the palette all the way through."
+  },
+  {
+   "id": "ms",
+   "start": 4.5,
+   "end": 9.0,
+   "conf": 0.82,
+   "why": "The man fills the frame from the waist up."
+  },
+  {
+   "id": "back-shot",
+   "start": 4.5,
+   "end": 9.0,
+   "conf": 0.78,
+   "why": "We follow him from behind and never see his face."
+  },
+  {
+   "id": "truck",
+   "start": 4.6,
+   "end": 8.6,
+   "conf": 0.76,
+   "why": "The camera slides sideways along the shop window."
+  },
+  {
+   "id": "cu",
+   "start": 9.0,
+   "end": 12.2,
+   "conf": 0.8,
+   "why": "His head and shoulders fill the frame."
+  },
+  {
+   "id": "bokeh",
+   "start": 9.0,
+   "end": 12.2,
+   "conf": 0.74,
+   "why": "Street lamps melt into soft round discs behind him."
+  },
+  {
+   "id": "pop-in",
+   "start": 9.2,
+   "end": 9.7,
+   "conf": 0.88,
+   "why": "The title scales up past full size and settles."
+  },
+  {
+   "id": "high-angle",
+   "start": 12.2,
+   "end": 16.2,
+   "conf": 0.88,
+   "why": "Back above the intersection, looking down."
+  },
+  {
+   "id": "zoom-out",
+   "start": 12.3,
+   "end": 15.6,
+   "conf": 0.82,
+   "why": "The frame widens to reveal more of the street."
+  }
+ ],
+ "cuts": [
+  4.5,
+  9.0,
+  12.2
+ ]
+}

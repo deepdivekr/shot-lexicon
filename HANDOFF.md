@@ -21,3 +21,11 @@
 - 데모 영상을 진짜 카메라 무브(오르빗·돌리 등)가 보이는 자작 클립으로 교체 — 지금은 ffmpeg 합성 패턴.
 - Enter 프로젝트로 옮기기: CSP 메타가 Enter 주입 스크립트를 막는지 확인, `proj publish`.
 - v1.1 로컬 구독 브리지.
+
+## 2026-12-10 — English studio + live reveal + quiz overlay + 3D collection (implemented)
+- `app/app.js` rewritten for the new English markup: as the video plays, timeline bars pop in at their start and grow to their end (`.pop`/`.growing`, spark label); overlapping terms in one lane stack into sub-rows. Cards enter as they're revealed. "Reveal as it plays" off = show all.
+- Quiz (`Quiz me`): your clip loops the segment, 4 options pop in over the viewer, 20 s ring, right answer = collect. Keys 1–4.
+- `app/collection.js`: three.js ring per lane tab; collected plates lit with a frame from your clip (IndexedDB), locked plates show their number. Drag/arrows/click to focus.
+- Demo: `demo.json` now carries authored `cuts` (local detection misses the 4.5 s / 12.2 s cuts on this dark clip — detect.js thresholds still to tune).
+- Test: scratchpad `pw/v2.mjs` (headless, no console errors). Known: Playwright's native click on "Mark as learned" right after selecting a card can miss (smooth scroll); JS click works.
+- Next: Enter deploy, bridge on GitHub, detect.js tuning.

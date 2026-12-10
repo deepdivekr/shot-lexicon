@@ -1,294 +1,550 @@
-import { VOCAB, BY_ID, CATS, LANES, SRC } from './vocab.js';
+import { VOCAB, BY_ID, CATS, LANES, LANE_KEYS, SRC } from './vocab.js';
 import { LIMITS, sample, detect, contactSheet } from './detect.js';
 import { PROVIDERS, analyzeShots, manualPrompt, parseManual, analyzeBridge, bridgeHealth } from './providers.js';
+import * as PG from './progress.js';
 
 const $ = id => document.getElementById(id);
 const player = $('player');
-const S = { src: null, name: '', duration: 0, shots: [], labels: [], sel: -1, loop: null, filter: 'all', sortByName: false, quiz: null };
+const S = { src: null, name: '', title: '', size: 0, duration: 0, shots: [], labels: [], sel: -1, loop: false,
+  tab: 'all', live: true, maxT: 0, revealed: new Set(), shownCards: new Set(), newAtLoad: new Set(), quiz: null };
 
-const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+const fmtShort = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const smpte = s => { const f = Math.floor((s % 1) * 30); const t = Math.floor(s); return `00:${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
 const status = (t, p) => { $('status').textContent = t; if (p != null) $('prog').style.width = `${Math.round(p * 100)}%`; };
 const catOf = id => BY_ID[id]?.cat;
-const colors = c => ['cam', 'tr', 'size', 'angle', 'mg'][CATS[c].lane];
 const laneOf = id => CATS[catOf(id)].lane;
+const laneVar = id => `var(--${LANE_KEYS[laneOf(id)]})`;
+const meaning = v => v.me || v.m;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// ---------- 설정 ----------
+// ---------- connect AI ----------
 for (const [k, v] of Object.entries(PROVIDERS)) $('provider').add(new Option(v.label, k));
-const saved = JSON.parse(localStorage.getItem('sl-cfg') || '{}');
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('sl-cfg') || '{}'); } catch {}
 $('provider').value = saved.provider || 'bridge';
 $('engine').value = saved.engine || 'claude';
-$('model').value = saved.model || PROVIDERS[$('provider').value].model;
-$('key').value = sessionStorage.getItem('sl-key') || localStorage.getItem('sl-key') || '';
-$('remember').checked = !!localStorage.getItem('sl-key');
+$('model').value = saved.model ?? PROVIDERS[$('provider').value].model;
+try { $('key').value = sessionStorage.getItem('sl-key') || localStorage.getItem('sl-key') || ''; $('remember').checked = !!localStorage.getItem('sl-key'); } catch {}
 const syncCfg = () => {
   const pv = $('provider').value, manual = pv === 'manual', bridge = pv === 'bridge';
   $('model').hidden = $('key').hidden = $('remember').parentElement.hidden = manual;
-  $('engine').hidden = $('ping').hidden = !bridge;
-  $('key').placeholder = bridge ? '페어링 코드' : 'API 키';
-  $('model').placeholder = bridge ? '모델 (비우면 기본)' : '모델';
-  localStorage.setItem('sl-cfg', JSON.stringify({ provider: pv, model: $('model').value, engine: $('engine').value }));
+  $('engine').hidden = $('ping').hidden = $('bridgeHelp').hidden = !bridge;
+  $('key').placeholder = bridge ? 'Pairing code' : 'API key';
+  $('model').placeholder = bridge ? 'Model (blank = default)' : 'Model';
+  try { localStorage.setItem('sl-cfg', JSON.stringify({ provider: pv, model: $('model').value, engine: $('engine').value })); } catch {}
 };
-$('engine').onchange = syncCfg;
-$('ping').onclick = async () => {
-  try { const h = await bridgeHealth($('key').value.trim()); status(`브리지 연결됨 · 쓸 수 있는 CLI: ${Object.keys(h.engines).filter(k => h.engines[k]).join(', ') || '없음'}`); }
-  catch (e) { status(`브리지에 연결하지 못했어요: ${e.message}. 터미널에서 브리지를 켰는지, 페어링 코드가 맞는지 확인하세요.`); }
-};
+$('engine').onchange = $('model').onchange = syncCfg;
 $('provider').onchange = () => { $('model').value = PROVIDERS[$('provider').value].model; syncCfg(); };
-$('model').onchange = syncCfg;
 $('key').onchange = $('remember').onchange = () => {
-  sessionStorage.setItem('sl-key', $('key').value);
-  if ($('remember').checked) localStorage.setItem('sl-key', $('key').value); else localStorage.removeItem('sl-key');
+  try { sessionStorage.setItem('sl-key', $('key').value);
+    if ($('remember').checked) localStorage.setItem('sl-key', $('key').value); else localStorage.removeItem('sl-key'); } catch {}
+};
+$('connBtn').onclick = e => { e.stopPropagation(); $('connPop').hidden = !$('connPop').hidden; };
+document.addEventListener('click', e => { if (!$('connPop').hidden && !$('connPop').contains(e.target) && e.target !== $('connBtn')) $('connPop').hidden = true; });
+$('ping').onclick = async () => {
+  try { const h = await bridgeHealth($('key').value.trim());
+    $('connBtn').classList.add('live');
+    status(`Bridge connected · available: ${Object.keys(h.engines).filter(k => h.engines[k]).join(', ') || 'none'}`); }
+  catch (e) { $('connBtn').classList.remove('live'); status(`Could not reach the bridge (${e.message}). Is it running, and is the code right?`); }
 };
 syncCfg();
 
-// ---------- 영상 불러오기 + 로컬 분석 ----------
+// ---------- load a clip ----------
 $('pick').onclick = () => $('file').click();
 $('file').onchange = () => { const f = $('file').files[0]; if (f) load(f); };
-$('demo').onclick = async () => {
+const stage = $('stage');
+stage.ondragover = e => { e.preventDefault(); stage.classList.add('dragover'); };
+stage.ondragleave = () => stage.classList.remove('dragover');
+stage.ondrop = e => { e.preventDefault(); stage.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f) load(f); };
+$('demo').onclick = async e => {
+  e.preventDefault(); e.stopPropagation();
   const blob = await (await fetch('demo/demo.mp4')).blob();
-  await load(new File([blob], 'demo.mp4', { type: 'video/mp4' }));
   const demo = await (await fetch('demo/demo.json')).json();
+  await load(new File([blob], 'demo.mp4', { type: 'video/mp4' }), demo.title);
+  const edges = [0, ...demo.cuts, S.duration];
+  S.shots = edges.slice(1).map((e, k) => ({ index: k + 1, start: edges[k], end: e }));
+  $('clipMeta').textContent = `${fmtShort(S.duration)} · ${S.shots.length} shots`;
   S.labels = S.labels.filter(l => l.src === 'local');
   for (const l of demo.labels) {
-    const mid = (l.start + l.end) / 2;
-    const shot = S.shots.find(s => mid >= s.start && mid < s.end) || S.shots.at(-1);
-    addLabels({ ...shot, start: Math.min(shot.start, l.start), end: Math.max(shot.end, l.end) }, [l], 'demo');
+    const mid = (l.start + l.end) / 2, shot = S.shots.find(s => mid >= s.start && mid < s.end) || S.shots.at(-1);
+    addLabels({ index: shot.index, start: l.start, end: l.end }, [l], 'demo');
   }
-  render();
-  status(`데모: 로컬 감지 + 미리 받아 둔 AI 결과 ${S.labels.filter(l => l.src === 'demo').length}개`, 1);
+  labelsChanged();
+  status('Demo: the app found the cuts and fades; the camera and look labels were written in advance.', 1);
+  player.muted = true; player.play().catch(() => {});
 };
 
-async function load(file) {
-  if (file.size > LIMITS.maxBytes) return status('200MB가 넘는 파일은 받을 수 없어요. 줄여서 올려 주세요.');
+async function load(file, title) {
+  if (file.size > LIMITS.maxBytes) return status('Files over 200 MB are not accepted. Trim it and try again.');
   if (S.src) URL.revokeObjectURL(S.src);
   S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size;
-  Object.assign(S, { shots: [], labels: [], sel: -1, loop: null, quiz: null });
+  S.title = title || file.name.replace(/\.[^.]+$/, '');
+  Object.assign(S, { shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
+  closeQuiz();
   player.src = S.src;
-  await new Promise((res, rej) => { player.onloadedmetadata = res; player.onerror = () => rej(new Error('이 브라우저가 재생할 수 없는 형식이에요 (mp4 H.264 권장)')); })
-    .catch(e => { status(e.message); throw e; });
+  $('drop').hidden = true;
+  await new Promise((res, rej) => { player.onloadedmetadata = res; player.onerror = () => rej(new Error('This browser cannot play that format (MP4 with H.264 works best).')); })
+    .catch(e => { status(e.message); $('drop').hidden = false; throw e; });
   S.duration = Math.min(player.duration, LIMITS.maxSec);
-  if (player.duration > LIMITS.maxSec + 0.5) status(`${Math.round(player.duration)}초 영상이라 앞 60초만 분석해요.`);
-  const work = document.createElement('video');   // 분석은 보이지 않는 영상으로
+  const work = document.createElement('video');
   work.muted = true; work.src = S.src;
   await new Promise(r => { work.onloadeddata = r; });
   Object.defineProperty(work, 'duration', { value: S.duration });
-  status('장면 전환을 찾는 중…', 0);
-  const frames = await sample(work, p => status('장면 전환을 찾는 중…', p * 0.7));
+  status('Finding the cuts…', 0);
+  const frames = await sample(work, p => status('Finding the cuts…', p * 0.7));
   const { shots, events } = detect(frames, S.duration);
   S.shots = shots;
   S.labels = events.map(e => ({ ...e }));
-  for (const s of shots) { s.sheet = await contactSheet(work, s); status(`장면 이미지 만드는 중… ${s.index}/${shots.length}`, 0.7 + 0.3 * s.index / shots.length); }
+  for (const s of shots) { s.sheet = await contactSheet(work, s); status(`Making shot sheets… ${s.index}/${shots.length}`, 0.7 + 0.3 * s.index / shots.length); }
   work.removeAttribute('src'); work.load();
-  const cached = localStorage.getItem(cacheKey(file));
-  if (cached) applyShotLabels(JSON.parse(cached), 'cache');
-  status(`샷 ${shots.length}개, 전환 ${events.filter(e => !e.tick).length}개를 찾았어요. AI 분석은 요청 ${shots.length}회예요.`, 1);
-  render();
+  let cached = null; try { cached = localStorage.getItem(cacheKey(file)); } catch {}
+  if (cached) { for (const r of JSON.parse(cached)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'cache'); } }
+  status(`${shots.length} shots and ${events.filter(e => !e.tick).length} transitions found. Connect AI to name the rest.`, 1);
+  $('clipName').textContent = S.title;
+  $('clipMeta').textContent = `${fmtShort(S.duration)} · ${shots.length} shots`;
+  $('tDur').textContent = fmt(S.duration);
+  labelsChanged();
 }
 const cacheKey = f => `sl-res:${f.name}:${f.size}`;
 
-// AI 결과(샷별 labels)를 합치고 검사한다
-function applyShotLabels(shotResults, src) {
-  S.labels = S.labels.filter(l => l.src === 'local');
-  for (const r of shotResults) {
-    const shot = S.shots[(r.shot ?? r.index) - 1]; if (!shot) continue;
-    addLabels(shot, r.labels, src);
-  }
-  render();
-}
 function addLabels(shot, labels, src) {
   for (const l of labels || []) {
-    if (!BY_ID[l.id]) continue;                                    // 사전에 없는 이름은 버림
+    if (!BY_ID[l.id]) continue;                                    // ids outside the lexicon are dropped
     let a = Math.max(shot.start, Math.min(+l.start || shot.start, shot.end));
     let b = Math.max(a + 0.1, Math.min(+l.end || shot.end, shot.end));
     if (['size', 'angle'].includes(catOf(l.id))) { a = shot.start; b = shot.end; }
     S.labels.push({ id: l.id, start: a, end: b, conf: Math.max(0, Math.min(1, +l.conf || 0.5)), why: String(l.why || ''), src, shot: shot.index });
   }
 }
+function labelsChanged() {
+  S.labels.forEach((l, i) => { l.i = i; });
+  S.newAtLoad = new Set(terms().filter(id => !PG.isCollected(id)));
+  buildTimeline(); reveal(true); renderList(); renderMine(); renderStats();
+}
+// unique term ids in this clip, in time order
+const terms = () => [...new Set([...S.labels].sort((a, b) => a.start - b.start).map(l => l.id))];
+const namedTerms = () => terms().filter(id => S.labels.some(l => l.id === id && !l.tick));
 
-// ---------- AI 분석 ----------
+// ---------- AI analysis ----------
 $('analyze').onclick = async () => {
-  if (!S.shots.length) return status('먼저 영상을 올려 주세요.');
+  $('connPop').hidden = true;
+  if (!S.shots.length) return status('Drop a clip first.');
   const provider = $('provider').value;
   if (provider === 'manual') return openManual();
   const key = $('key').value.trim();
+  const keep = () => { S.labels = S.labels.filter(l => l.src === 'local'); };
   if (provider === 'bridge') {
-    if (!key) return status('브리지 터미널에 뜬 6자리 페어링 코드를 넣어 주세요.');
-    S.labels = S.labels.filter(l => l.src === 'local');
-    const results = []; let done = 0, fails = 0;
-    status(`내 ${$('engine').value === 'claude' ? 'Claude Code' : 'Codex'}로 분석 중… 0/${S.shots.length}샷 (샷 6개씩, 묶음 하나에 1~3분)`, 0);
+    if (!key) return status('Type the 6-digit pairing code the bridge printed.');
+    keep(); const results = []; let done = 0, fails = 0;
+    status(`Analyzing with your ${$('engine').value === 'claude' ? 'Claude Code' : 'Codex'}… 0/${S.shots.length} shots (6 per batch, 1–3 min each)`, 0);
     await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim() }, S.shots, (batch, shotRes, err) => {
-      done += batch.length;
-      if (err) fails += batch.length;
+      done += batch.length; if (err) fails += batch.length;
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
-      status(`분석 중… ${done}/${S.shots.length}샷${fails ? ` (실패 ${fails})` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-      render();
+      status(`Analyzing… ${done}/${S.shots.length} shots${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
+      labelsChanged();
     });
-    localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results));
+    try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
     return;
   }
-  if (!key) return status('API 키를 넣어 주세요. 키는 이 브라우저에만 저장돼요.');
-  if (!confirm(`${PROVIDERS[provider].label}로 요청 ${S.shots.length}회(이미지 ${S.shots.length}장)를 보내요. 요금은 키 주인에게 청구돼요. 진행할까요?`)) return;
-  S.labels = S.labels.filter(l => l.src === 'local');
-  const results = []; let done = 0, fails = 0;
+  if (!key) return status('Add your API key. It is stored only in this browser.');
+  if (!confirm(`This sends ${S.shots.length} requests (${S.shots.length} images) to ${PROVIDERS[provider].label}. The key owner is billed. Continue?`)) return;
+  keep(); const results = []; let done = 0, fails = 0;
   await analyzeShots({ provider, key, model: $('model').value }, S.shots, (shot, labels, err) => {
-    done++;
-    if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
-    status(`AI 분석 중… ${done}/${S.shots.length}${fails ? ` (실패 ${fails})` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-    render();
+    done++; if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
+    status(`Analyzing… ${done}/${S.shots.length}${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
+    labelsChanged();
   });
-  localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results));
+  try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
 };
-
-function openManual() {
-  $('promptText').value = manualPrompt(S.shots); $('manualErr').textContent = ''; $('manual').showModal();
-}
+function openManual() { $('promptText').value = manualPrompt(S.shots); $('manualErr').textContent = ''; $('manual').showModal(); }
 $('closeManual').onclick = () => $('manual').close();
-$('copyPrompt').onclick = () => navigator.clipboard.writeText($('promptText').value);
+$('copyPrompt').onclick = () => navigator.clipboard.writeText($('promptText').value).catch(() => {});
 $('dlSheets').onclick = () => S.shots.forEach((s, i) => setTimeout(() => {
   const a = document.createElement('a'); a.href = s.sheet; a.download = `shot${String(s.index).padStart(2, '0')}.jpg`; a.click();
 }, i * 250));
 $('applyManual').onclick = () => {
-  try { applyShotLabels(parseManual($('answer').value), 'manual'); $('manual').close(); status('붙여넣은 결과를 적용했어요.'); }
-  catch (e) { $('manualErr').textContent = e.message; }
+  try {
+    S.labels = S.labels.filter(l => l.src === 'local');
+    for (const r of parseManual($('answer').value)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'manual'); }
+    $('manual').close(); labelsChanged(); status('Pasted labels applied.');
+  } catch (e) { $('manualErr').textContent = e.message; }
 };
 $('answer').oninput = () => { $('manualErr').textContent = ''; };
 
-// ---------- 화면 ----------
-function visible() {
-  let L = S.labels.map((l, i) => ({ ...l, i })).filter(l => !l.tick);
-  if (S.filter !== 'all') L = L.filter(l => laneOf(l.id) === S.filter);
-  L.sort(S.sortByName ? (a, b) => BY_ID[a.id].ko.localeCompare(BY_ID[b.id].ko) || a.start - b.start : (a, b) => a.start - b.start || CATS[catOf(a.id)].lane - CATS[catOf(b.id)].lane);
-  return L;
+// ---------- timeline ----------
+const bars = new Map();   // label index -> element
+function buildTimeline() {
+  const r = $('ruler'); r.innerHTML = '';
+  if (S.duration) {
+    const step = S.duration > 40 ? 10 : S.duration > 20 ? 5 : 2;
+    for (let k = 0; k * step / 2 <= S.duration + 0.01; k++) {
+      const t = k * step / 2, x = `${100 * t / S.duration}%`, big = k % 2 === 0;
+      r.insertAdjacentHTML('beforeend', `<i class="${big ? 'big' : ''}" style="left:${x}"></i>${big ? `<span style="left:${x}">${fmtShort(t)}</span>` : ''}`);
+    }
+  }
+  const lanes = $('lanes'); lanes.innerHTML = ''; bars.clear();
+  LANES.forEach((name, li) => {
+    // overlapping techniques in one lane stack into sub-rows
+    const rowEnd = [], rowOf = new Map();
+    S.labels.filter(l => !l.tick && laneOf(l.id) === li).sort((a, b) => a.start - b.start).forEach(l => {
+      let r = rowEnd.findIndex(e => e <= l.start + 0.01); if (r < 0) r = rowEnd.length;
+      rowEnd[r] = l.end; rowOf.set(l.i, r);
+    });
+    const h = 6 + 26 * Math.max(1, rowEnd.length);
+    lanes.insertAdjacentHTML('beforeend', `<div class="lane-name" style="height:${h}px"><i class="sw" style="background:var(--${LANE_KEYS[li]})"></i>${name}</div>`);
+    const lane = document.createElement('div'); lane.className = 'lane'; lane.style.height = `${h}px`;
+    lane.onclick = e => { if (e.target === lane && S.duration) seek(S.duration * e.offsetX / lane.clientWidth); };
+    if (li === 0) { const h = document.createElement('i'); h.className = 'playhead'; h.id = 'playhead'; lane.appendChild(h); }
+    lanes.appendChild(lane);
+    S.labels.forEach(l => {
+      if (laneOf(l.id) !== li) return;
+      const el = document.createElement('div');
+      el.style.left = `${100 * l.start / S.duration}%`;
+      if (l.tick) el.className = 'tick';
+      else {
+        el.className = 'bar' + (l.conf < 0.6 ? ' low' : '');
+        el.style.top = `${3 + 26 * rowOf.get(l.i)}px`; el.style.height = '23px';
+        el.style.setProperty('--c', laneVar(l.id));
+        el.textContent = BY_ID[l.id].en;
+        el.title = `${BY_ID[l.id].en} · ${fmt(l.start)}–${fmt(l.end)}`;
+        el.onclick = ev => { ev.stopPropagation(); select(l.i, true); };
+      }
+      el.hidden = true;
+      bars.set(l.i, el); lane.appendChild(el);
+    });
+  });
+  movePlayhead(player.currentTime || 0);
 }
 
-function render() {
-  // 필터
-  const f = $('filters'); f.innerHTML = '';
-  [['all', '전체'], ...LANES.map((t, i) => [i, t])].forEach(([k, t]) => {
-    const n = S.labels.filter(l => !l.tick && (k === 'all' || laneOf(l.id) === k)).length;
-    const b = document.createElement('button'); b.textContent = `${t} ${n}`; b.className = S.filter === k ? 'on' : '';
-    b.onclick = () => { S.filter = k; render(); }; f.appendChild(b);
-  });
-  $('sort').textContent = S.sortByName ? '이름별' : '시간순';
-
-  // 레인
-  const lanes = $('lanes'); lanes.innerHTML = '';
-  LANES.forEach((name, li) => {
-    lanes.append(Object.assign(document.createElement('span'), { textContent: name }));
-    const lane = document.createElement('div'); lane.className = 'lane'; lane.dataset.lane = li;
-    lane.onclick = e => { if (e.target === lane) player.currentTime = S.duration * e.offsetX / lane.clientWidth; };
-    S.labels.forEach((l, i) => {
-      if (CATS[catOf(l.id)].lane !== li) return;
-      const el = document.createElement('div');
-      el.className = l.tick ? 'tick' : 'seg' + (i === S.sel ? ' on' : '');
-      el.style.left = `${100 * l.start / S.duration}%`;
-      if (!l.tick) { el.style.width = `${100 * (l.end - l.start) / S.duration}%`; el.style.background = `var(--${colors(catOf(l.id))})`; }
-      el.title = `${BY_ID[l.id].ko} ${fmt(l.start)}–${fmt(l.end)}`;
-      el.onclick = ev => { ev.stopPropagation(); select(i, true); };
-      lane.appendChild(el);
-    });
-    if (li === 0) { const h = document.createElement('div'); h.className = 'head'; h.id = 'head'; lane.appendChild(h); }
-    lanes.appendChild(lane);
-  });
-
-  // 카드
-  const list = $('list'); list.innerHTML = '';
-  const L = visible();
-  $('count').textContent = S.shots.length ? `구간 ${L.length}개 · 샷 ${S.shots.length}개` : '';
-  if (!L.length) { list.innerHTML = `<p class="empty">${S.shots.length ? 'AI 분석을 돌리면 카메라 무브·샷 크기·모션그래픽이 여기에 붙어요.' : '여기에 이 영상에 쓰인 기법이 구간별로 쭉 떠요.'}</p>`; return; }
-  let lastName = null;
-  for (const l of L) {
-    const v = BY_ID[l.id], c = colors(v.cat);
-    if (S.sortByName && v.id !== lastName) {
-      const cnt = L.filter(x => x.id === v.id).length;
-      list.append(Object.assign(document.createElement('div'), { className: 'meta', textContent: `${v.ko} ×${cnt}` }));
-      lastName = v.id;
-    }
-    const card = document.createElement('div'); card.className = 'card' + (l.i === S.sel ? ' on' : ''); card.dataset.i = l.i;
-    const clip = document.createElement('video');
-    clip.muted = true; clip.playsInline = true; clip.preload = 'metadata'; clip.src = `${S.src}#t=${((l.start + l.end) / 2).toFixed(2)}`;   // 정지 화면은 구간 가운데
-    clip.onmouseenter = () => { clip.currentTime = l.start; clip.play(); };
-    clip.onmouseleave = () => { clip.pause(); clip.currentTime = l.start; };
-    clip.ontimeupdate = () => { if (clip.currentTime >= l.end) clip.currentTime = l.start; };
-    const body = document.createElement('div'); body.style.minWidth = '0'; body.style.flex = '1';
-    body.innerHTML = `<div class="row"><span class="name"></span><span class="en"></span>
-      <span class="chip" style="background:var(--${c}-bg);color:var(--${c}-ink)">${CATS[v.cat].ko}</span>
-      ${l.conf < 0.6 ? '<span class="chip" style="background:var(--angle-bg);color:var(--angle-ink)">애매</span>' : ''}
-      ${l.src === 'local' ? '<span class="chip" style="background:var(--bg)">자동 감지</span>' : ''}</div>
-      <div class="meta"></div>`;
-    body.querySelector('.name').textContent = v.ko;
-    body.querySelector('.en').textContent = v.en;
-    body.querySelector('.meta').textContent = `${fmt(l.start)}–${fmt(l.end)} · ${v.m}`;
-    if (l.i === S.sel) {
-      const d = document.createElement('div'); d.className = 'dict';
-      d.innerHTML = `<div class="why"></div><div class="row" style="margin-top:4px">프롬프트 <code></code><button class="cp">복사</button></div>`;
-      d.querySelector('.why').textContent = l.why ? `근거: ${l.why}` : '';
-      d.querySelector('code').textContent = v.p;
-      d.querySelector('.cp').onclick = e => { e.stopPropagation(); navigator.clipboard.writeText(v.p); e.target.textContent = '복사됨'; };
-      if (SRC[v.src]) {
-        const a = Object.assign(document.createElement('a'), { href: SRC[v.src].url(v.mp), target: '_blank', rel: 'noopener',
-          textContent: v.src === 'mp' ? '움직이는 예시 보기 (motion-prompt)' : `출처: ${SRC[v.src].name}` });
-        a.onclick = e => e.stopPropagation(); a.style.display = 'block'; a.style.marginTop = '4px'; d.appendChild(a);
+// Bars appear when the playhead first reaches them and grow with it.
+function reveal(quiet) {
+  const t = S.live ? S.maxT : Infinity;
+  let added = false;
+  for (const l of S.labels) {
+    const el = bars.get(l.i); if (!el) continue;
+    if (l.start <= t + 0.02) {
+      if (!S.revealed.has(l.i)) {
+        S.revealed.add(l.i); el.hidden = false; added = true;
+        if (!quiet && S.live) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); if (!l.tick) spark(el, l); }
       }
-      body.appendChild(d);
+      el.hidden = false;
+      if (!l.tick) {
+        const reach = Math.min(l.end, t);
+        el.style.width = `${Math.max(0.6, 100 * (reach - l.start) / S.duration)}%`;
+        el.classList.toggle('growing', S.live && reach < l.end && !player.paused);
+      }
     }
-    card.append(clip, body);
-    card.onclick = () => select(l.i, true);
-    list.appendChild(card);
+  }
+  if (added) renderList();
+}
+const sparked = new Set();
+function spark(el, l) {
+  const k = `${S.src}|${l.id}`; if (sparked.has(k)) return; sparked.add(k);
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('span'); s.className = 'spark';
+  s.textContent = (S.newAtLoad.has(l.id) ? 'New · ' : '') + BY_ID[l.id].en;
+  s.style.left = `${r.left + 4}px`; s.style.top = `${r.top + window.scrollY - 18}px`;
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1400);
+}
+function movePlayhead(t) {
+  const h = $('playhead'); if (h && S.duration) { h.style.left = `${100 * Math.min(t, S.duration) / S.duration}%`; h.dataset.t = fmtShort(t); }
+  $('tNow').textContent = fmt(t); $('tcBig').textContent = smpte(t);
+  const shot = S.shots.find(s => t >= s.start && t < s.end) || S.shots.at(-1);
+  $('shotNo').textContent = shot ? `Shot ${String(shot.index).padStart(2, '0')} / ${String(S.shots.length).padStart(2, '0')}` : '';
+}
+$('live').onchange = () => { S.live = $('live').checked; reveal(true); renderList(); };
+
+// ---------- playback loop ----------
+function seek(t) { player.currentTime = Math.max(0, Math.min(t, S.duration - 0.05)); }
+function frame() {
+  const t = player.currentTime;
+  if (S.loop && S.sel >= 0 && !S.quiz) { const l = S.labels[S.sel]; if (l && (t >= l.end || t < l.start - 0.3)) player.currentTime = l.start; }
+  if (S.quiz?.seg) { const q = S.quiz.seg; if (t >= q.end || t < q.start - 0.3) player.currentTime = q.start; }
+  if (!player.paused && !S.quiz) { if (t > S.maxT) { S.maxT = t; reveal(false); } followCard(t); }
+  movePlayhead(t); drawScope();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+player.onplay = player.onpause = () => { $('playBtn').textContent = player.paused ? '▶' : '❚❚'; reveal(true); };
+player.onseeked = () => drawScope(true);
+$('playBtn').onclick = () => { if (!S.src) return; player.paused ? player.play() : player.pause(); };
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (e.code === 'Space' && S.src && location.hash !== '#collection') { e.preventDefault(); player.paused ? player.play() : player.pause(); }
+  if (S.quiz && !S.quiz.done && /^[1-4]$/.test(e.key)) document.querySelectorAll('.opt')[+e.key - 1]?.click();
+});
+const shotAt = t => S.shots.findIndex(s => t >= s.start - 0.01 && t < s.end);
+$('prevShot').onclick = () => { const i = shotAt(player.currentTime - 0.3); if (i >= 0) seek(S.shots[i].start); };
+$('nextShot').onclick = () => { const i = shotAt(player.currentTime); if (i >= 0 && S.shots[i + 1]) seek(S.shots[i + 1].start); };
+$('loopBtn').onclick = () => { S.loop = !S.loop; $('loopBtn').classList.toggle('on', S.loop); if (S.loop && S.sel < 0) status('Pick a technique to loop it.'); };
+
+// highlight the technique under the playhead (one card per term)
+let lastFollow = null;
+function followCard(t) {
+  const l = S.labels.find(x => !x.tick && t >= x.start && t < x.end && laneOf(x.id) !== 2 && S.revealed.has(x.i));
+  if (!l || l.id === lastFollow || S.sel >= 0) return; lastFollow = l.id;
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('sel', c.dataset.id === l.id));
+}
+
+// ---------- RGB parade ----------
+const sc = $('scope'), sx = sc.getContext('2d'), tiny = Object.assign(document.createElement('canvas'), { width: 96, height: 54 });
+const tx = tiny.getContext('2d', { willReadFrequently: true });
+let lastScope = 0;
+function drawScope(force) {
+  const now = performance.now();
+  if (!force && (player.paused || now - lastScope < 66)) return; lastScope = now;
+  if (!player.videoWidth || document.hidden) return;
+  tx.drawImage(player, 0, 0, 96, 54);
+  const d = tx.getImageData(0, 0, 96, 54).data, W = sc.width, H = sc.height, third = W / 3;
+  sx.fillStyle = force ? '#050606' : 'rgba(5,6,6,.55)'; sx.fillRect(0, 0, W, H);
+  sx.strokeStyle = 'rgba(255,255,255,.07)'; sx.beginPath();
+  for (let k = 1; k < 4; k++) { sx.moveTo(0, H * k / 4); sx.lineTo(W, H * k / 4); }
+  sx.moveTo(third, 0); sx.lineTo(third, H); sx.moveTo(third * 2, 0); sx.lineTo(third * 2, H); sx.stroke();
+  const col = ['rgba(255,70,60,.5)', 'rgba(60,230,100,.5)', 'rgba(70,120,255,.6)'];
+  for (let c = 0; c < 3; c++) {
+    sx.fillStyle = col[c];
+    for (let i = 0; i < d.length; i += 4) {
+      const p = i / 4, x = (p % 96) / 96 * third + third * c, y = H - 4 - d[i + c] / 255 * (H - 8);
+      sx.fillRect(x, y, 2, 2);
+    }
   }
 }
 
+// ---------- technique cards ----------
+const TABS = [['all', 'All'], ['new', 'New'], ['learned', 'Learned']];
+function renderList() {
+  const shown = new Set(S.labels.filter(l => S.revealed.has(l.i) && !l.tick).map(l => l.id));
+  const all = namedTerms().filter(id => shown.has(id)), total = namedTerms().length;
+  const isNew = id => S.newAtLoad.has(id) && !PG.isCollected(id);
+  const counts = { all: all.length, new: all.filter(isNew).length, learned: all.filter(PG.isCollected).length };
+  $('tabs').innerHTML = TABS.map(([k, t]) => `<button class="${S.tab === k ? 'on' : ''}" data-k="${k}">${t} ${counts[k]}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { S.tab = b.dataset.k; renderList(); });
+  $('found').textContent = S.shots.length ? `${all.length} of ${total} found` : '';
+  const newFound = all.filter(id => S.newAtLoad.has(id)).length;
+  $('clipNew').textContent = newFound ? `+${newFound} new terms` : '';
+  const ids = all.filter(id => S.tab === 'all' || (S.tab === 'new' ? isNew(id) : PG.isCollected(id)));
+  const list = $('list');
+  checkStudied();
+  if (!S.shots.length) { list.innerHTML = `<div class="empty"><b>Nothing here yet</b>Drop a clip or try the demo. Every technique the clip uses lands here as the video plays.</div>`; return; }
+  if (!total) { list.innerHTML = `<div class="empty"><b>${S.labels.length ? 'Only cuts so far' : 'No techniques yet'}</b>Connect AI to name the camera moves, framing and look in each shot.</div>`; return; }
+  if (!ids.length) { list.innerHTML = `<div class="empty"><b>${S.tab === 'all' ? 'Press play' : 'None in this tab'}</b>${S.tab === 'all' ? 'Techniques appear here the moment the video reaches them.' : ''}</div>`; return; }
+  const selId = S.sel >= 0 ? S.labels[S.sel]?.id : null;
+  list.innerHTML = '';
+  for (const id of ids) list.appendChild(card(id, id === selId));
+}
+function card(id, open) {
+  const v = BY_ID[id], occ = S.labels.filter(l => l.id === id && !l.tick), l = occ[0];
+  const el = document.createElement('article');
+  el.className = 'card' + (open ? ' sel' : ''); el.dataset.id = id; el.style.setProperty('--c', laneVar(id));
+  if (!S.shownCards.has(id)) { el.classList.add('enter'); S.shownCards.add(id); }
+  const got = PG.isCollected(id);
+  el.innerHTML = `<div class="thumb"><video muted playsinline preload="metadata"></video><span class="tc"><i class="ic" style="--i:url(icons/ui-repeat.svg)"></i>${fmt(l.start)} – ${fmt(l.end)}</span></div>
+    <div><div class="t"><h3>${esc(v.en)}</h3><span class="chip">${esc(CATS[v.cat].en)}</span>${l.src === 'local' ? '<span class="chip plain">auto</span>' : ''}${l.conf < 0.6 ? '<span class="chip plain">unsure</span>' : ''}
+      ${got ? '<span class="learned"><i class="ic" style="--i:url(icons/ui-circle-check.svg)"></i>Learned</span>' : ''}</div>
+      <p>${esc(meaning(v))}</p><div class="range tc">${occ.map(o => `${fmt(o.start)}–${fmt(o.end)}`).join('  ·  ')}</div></div>`;
+  const clip = el.querySelector('video');
+  clip.src = `${S.src}#t=${((l.start + l.end) / 2).toFixed(2)}`;
+  clip.onmouseenter = () => { clip.currentTime = l.start; clip.play().catch(() => {}); };
+  clip.onmouseleave = () => clip.pause();
+  clip.ontimeupdate = () => { if (clip.currentTime >= l.end) clip.currentTime = l.start; };
+  if (open) {
+    const sl = S.labels[S.sel] || l;
+    const more = document.createElement('div'); more.className = 'more';
+    more.innerHTML = `${sl.why ? '<div class="why"></div>' : ''}<div class="phrase"><span class="tc"></span><button class="key sm ghost cp" title="Copy prompt phrase"><i class="ic" style="--i:url(icons/ui-copy.svg)"></i></button></div>
+      <div class="acts">${got ? '' : '<button class="key sm amber mark">Mark as learned</button>'}<button class="key sm loop">Loop it</button></div>`;
+    if (sl.why) more.querySelector('.why').textContent = sl.why;
+    more.querySelector('.phrase span').textContent = v.p;
+    more.querySelector('.cp').onclick = e => { e.stopPropagation(); navigator.clipboard.writeText(v.p).catch(() => {}); status(`Copied: ${v.p}`); };
+    more.querySelector('.loop').onclick = e => { e.stopPropagation(); S.loop = true; $('loopBtn').classList.add('on'); seek(sl.start); player.play().catch(() => {}); };
+    const mk = more.querySelector('.mark');
+    if (mk) mk.onclick = e => { e.stopPropagation(); learn(id, 'mark', el); };
+    if (SRC[v.src]) {
+      const a = Object.assign(document.createElement('a'), { href: SRC[v.src].url(v.mp), target: '_blank', rel: 'noopener',
+        textContent: v.src === 'mp' ? 'See an animated example' : `Source: ${SRC[v.src].name}` });
+      a.onclick = e => e.stopPropagation(); more.querySelector('.acts').appendChild(a);
+    }
+    el.appendChild(more);
+  }
+  el.onclick = () => select(l.i, true);
+  return el;
+}
 function select(i, loop) {
   S.sel = i; const l = S.labels[i];
-  if (loop) { S.loop = [l.start, l.end]; player.currentTime = l.start; player.play(); $('unloop').hidden = false; }
-  render();
-  document.querySelector(`.card[data-i="${i}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (loop) { seek(l.start); S.loop = true; $('loopBtn').classList.add('on'); player.play().catch(() => {}); }
+  document.querySelectorAll('.bar.sel').forEach(b => b.classList.remove('sel'));
+  bars.get(i)?.classList.add('sel');
+  renderList();
+  document.querySelector(`.card[data-id="${CSS.escape(l.id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-$('unloop').onclick = () => { S.loop = null; $('unloop').hidden = true; };
-$('sort').onclick = () => { S.sortByName = !S.sortByName; render(); };
 
-player.ontimeupdate = () => {
-  const t = player.currentTime;
-  if (S.loop && (t >= S.loop[1] || t < S.loop[0] - 0.3)) player.currentTime = S.loop[0];
-  const h = $('head'); if (h && S.duration) h.style.left = `${100 * t / S.duration}%`;
-  if (!S.loop && !player.paused) {       // 그냥 재생 중이면 지금 시각의 카드를 따라감
-    const L = visible(); const cur = L.find(l => t >= l.start && t < l.end && l.i !== S.sel && laneOf(l.id) !== 2);
-    if (cur) { S.sel = cur.i; render(); document.querySelector(`.card[data-i="${cur.i}"]`)?.scrollIntoView({ block: 'nearest' }); }
+// ---------- learning: collect, stats, studied ----------
+function learn(id, how, cardEl) {
+  const fresh = PG.collect(id, how);
+  if (fresh) {
+    grabPlate(id);
+    if (cardEl) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = 'COLLECTED'; cardEl.appendChild(s); }
   }
-};
-
-// ---------- 퀴즈 ----------
-$('quiz').onclick = () => {
-  const pool = S.labels.map((l, i) => ({ ...l, i })).filter(l => !l.tick);
-  if (pool.length < 2) return status('퀴즈를 하려면 분석된 구간이 더 필요해요.');
-  const wrong = JSON.parse(localStorage.getItem('sl-wrong') || '{}');
-  pool.sort((a, b) => (wrong[b.id] || 0) - (wrong[a.id] || 0) + (Math.random() - 0.5) * 2);   // 자주 틀린 이름이 먼저
-  const q = pool[0], cat = catOf(q.id);
-  const others = VOCAB.filter(v => v.cat === cat && v.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
-  const opts = [BY_ID[q.id], ...others].sort(() => Math.random() - 0.5);
-  S.loop = [q.start, q.end]; player.currentTime = q.start; player.play(); $('unloop').hidden = false;
-  const box = $('quizbox'); box.innerHTML = '';
-  box.append(Object.assign(document.createElement('span'), { className: 'meta', textContent: `이 ${CATS[cat].ko}의 이름은?` }));
-  opts.forEach(o => {
-    const b = document.createElement('button'); b.textContent = o.ko;
-    b.onclick = () => {
-      const ok = o.id === q.id;
-      if (!ok) { wrong[q.id] = (wrong[q.id] || 0) + 1; localStorage.setItem('sl-wrong', JSON.stringify(wrong)); }
-      box.innerHTML = '';
-      box.append(Object.assign(document.createElement('span'), { textContent: ok ? `맞아요: ${BY_ID[q.id].ko} — ${BY_ID[q.id].m}` : `정답은 ${BY_ID[q.id].ko} — ${BY_ID[q.id].m}` }));
-      select(q.i, false);
+  setTimeout(() => { renderList(); renderMine(); }, cardEl ? 700 : 0);
+  renderStats(true);
+  return fresh;
+}
+// A frame from the learner's own video becomes the plate picture in the collection.
+const grab = document.createElement('video'); grab.muted = true;
+let grabQ = Promise.resolve();
+function grabPlate(id) {
+  const l = S.labels.find(x => x.id === id); if (!l || !S.src) return;
+  const src = S.src;
+  grabQ = grabQ.then(() => new Promise(res => {
+    const done = setTimeout(res, 4000);
+    grab.onseeked = () => {
+      const c = Object.assign(document.createElement('canvas'), { width: 384, height: 216 });
+      c.getContext('2d').drawImage(grab, 0, 0, 384, 216);
+      PG.savePlate(id, c.toDataURL('image/jpeg', 0.72)); clearTimeout(done); res();
     };
-    box.appendChild(b);
+    const go = () => { grab.currentTime = (l.start + l.end) / 2; };
+    if (grab.src !== src) { grab.onloadedmetadata = go; grab.src = src; } else go();
+  }));
+}
+let lastStats = null;
+function renderStats(bump) {
+  const n = PG.collectedCount(), st = PG.streak(), lv = PG.level();
+  $('stCount').textContent = n; $('stMeter').style.width = `${100 * n / VOCAB.length}%`;
+  $('stStreak').textContent = st; $('stLevel').textContent = lv;
+  if (bump && lastStats) {
+    if (n !== lastStats.n) pulse($('stCount'));
+    if (st !== lastStats.st) pulse($('stStreak'));
+    if (lv !== lastStats.lv) pulse($('stLevel'));
+  }
+  lastStats = { n, st, lv };
+}
+const pulse = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+function renderMine() {
+  const got = new Set(PG.collectedIds());
+  const rows = LANES.map((name, li) => {
+    const inLane = VOCAB.filter(v => CATS[v.cat].lane === li), n = inLane.filter(v => got.has(v.id)).length;
+    return `<div class="mrow" style="--c:var(--${LANE_KEYS[li]})"><span>${name}</span><span class="meter"><i style="width:${100 * n / inLane.length}%"></i></span><span class="tc">${n} / ${inLane.length}</span></div>`;
   });
-};
+  const q = PG.quizStats();
+  $('mine').innerHTML = rows.join('') + `<div class="mrow" style="color:var(--muted)"><span>Quiz accuracy</span><span></span><span class="tc">${q.total ? Math.round(100 * q.right / q.total) + '%' : '—'}</span></div>`;
+  $('mineTotal').textContent = `${got.size} / ${VOCAB.length}`;
+}
+function checkStudied() {
+  const ids = namedTerms();
+  const done = ids.length > 0 && ids.every(PG.isCollected);
+  const b = $('studied');
+  if (!done) { b.hidden = true; return; }
+  const q = PG.quizStats();
+  $('studiedTxt').textContent = `${ids.length} terms learned${q.total ? ` · ${Math.round(100 * q.right / q.total)}% quiz accuracy` : ''}`;
+  if (b.hidden) {
+    b.hidden = false;
+    if (!S.studiedShown) {
+      S.studiedShown = true; b.classList.remove('burst'); void b.offsetWidth; b.classList.add('burst');
+      confetti(b); PG.markStudied(cacheKey({ name: S.name, size: S.size }));
+    }
+  }
+}
+function confetti(from) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = from.getBoundingClientRect(), cols = ['#f2a93b', '#ffcf7a', '#2fa595', '#4479c4', '#ece8df', '#b8664c'];
+  for (let k = 0; k < 46; k++) {
+    const p = document.createElement('i'); p.className = 'confetti';
+    p.style.left = `${r.left + r.width / 2}px`; p.style.top = `${r.top + 10}px`; p.style.background = cols[k % cols.length];
+    document.body.appendChild(p);
+    const a = Math.random() * Math.PI - Math.PI, v = 180 + Math.random() * 260;
+    p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
+      { transform: `translate(${Math.cos(a) * v}px, ${Math.sin(a) * v + 220}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+      { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove();
+  }
+}
 
-// ---------- 내보내기 ----------
+// ---------- quiz: your clip replays, answers pop in over it ----------
+const QUESTION = ['What is the camera doing?', 'What is this transition called?', 'How is this shot framed?', 'What is this look called?', 'What is this motion called?'];
+$('quizBtn').onclick = () => startQuiz();
+function startQuiz() {
+  const pool = namedTerms();
+  if (pool.length < 2) return status('The quiz needs at least two named techniques. Try the demo or connect AI.');
+  pool.sort(() => Math.random() - 0.5);
+  pool.sort((a, b) => PG.isCollected(a) - PG.isCollected(b));   // not-yet-learned first
+  S.quiz = { list: pool.slice(0, 8), n: 0, right: 0, row: 0, fresh: 0 };
+  S.loop = false; $('loopBtn').classList.remove('on');
+  $('quiz').hidden = false; ask();
+}
+function ask() {
+  const Q = S.quiz, id = Q.list[Q.n], v = BY_ID[id];
+  const l = S.labels.find(x => x.id === id && !x.tick);
+  Q.seg = { start: l.start, end: Math.max(l.end, l.start + 1.2) }; Q.done = false;
+  const same = VOCAB.filter(x => x.id !== id && x.cat === v.cat);
+  const near = same.length >= 3 ? same : VOCAB.filter(x => x.id !== id && CATS[x.cat].lane === CATS[v.cat].lane);
+  const opts = [v, ...near.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  const dur = 20;
+  $('quiz').innerHTML = `<div class="qtop"><span class="q">${QUESTION[CATS[v.cat].lane]}</span>
+    <span class="qmeta"><span>Question ${Q.n + 1} of ${Q.list.length}</span>
+    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,.15)"/><circle id="qring" cx="18" cy="18" r="15" stroke="#5ab0ff" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg>
+    <span style="color:var(--amber)">${Q.row ? `${Q.row} in a row` : ''}</span><button class="key sm ghost" id="qExit">Exit</button></span></div>
+    <div></div><div class="opts">${opts.map((o, k) => `<button class="opt" data-id="${o.id}">${esc(o.en)}<span class="tc" style="display:block;font-size:11px;color:var(--muted);font-weight:400">${k + 1}</span></button>`).join('')}</div>`;
+  $('qExit').onclick = closeQuiz;
+  seek(Q.seg.start); player.play().catch(() => {});
+  const t0 = performance.now();
+  clearInterval(Q.timer);
+  Q.timer = setInterval(() => {
+    const k = (performance.now() - t0) / 1000 / dur;
+    const r = $('qring'); if (r) r.setAttribute('stroke-dashoffset', String(94.25 * Math.min(1, k)));
+    if (k >= 1) pick(null);
+  }, 100);
+  $('quiz').querySelectorAll('.opt').forEach(b => b.onclick = () => pick(b.dataset.id));
+}
+function pick(choice) {
+  const Q = S.quiz; if (!Q || Q.done) return; Q.done = true; clearInterval(Q.timer);
+  const id = Q.list[Q.n], v = BY_ID[id], ok = choice === id;
+  document.querySelectorAll('.opt').forEach(b => b.classList.add(b.dataset.id === id ? 'right' : b.dataset.id === choice ? 'wrong' : 'dim'));
+  PG.answer(id, v.cat, ok);
+  let fresh = false;
+  if (ok) { Q.right++; Q.row++; fresh = learn(id, 'quiz'); if (fresh) Q.fresh++; } else Q.row = 0;
+  const vd = document.createElement('div'); vd.className = 'verdict';
+  vd.style.color = ok ? 'var(--ok)' : 'var(--bad)';
+  vd.innerHTML = `${ok ? (fresh ? 'Correct · collected' : 'Correct') : choice ? 'Not quite' : 'Time is up'}<small></small>`;
+  vd.querySelector('small').textContent = `${v.en}: ${meaning(v)}`;
+  $('quiz').appendChild(vd);
+  renderMine();
+  setTimeout(() => { if (S.quiz !== Q) return; Q.n++; Q.n < Q.list.length ? ask() : summary(); }, ok ? 1500 : 2600);
+}
+function summary() {
+  const Q = S.quiz; Q.seg = null; player.pause();
+  $('quiz').innerHTML = `<div></div><div class="sum"><span>Quiz finished</span><b>${Q.right} / ${Q.list.length}</b>
+    <span>${Q.fresh ? `+${Q.fresh} new plates in your collection` : 'No new plates this round'}</span>
+    <div class="acts"><button class="key amber" id="qAgain">Quiz again</button><button class="key" id="qColl">Open collection</button><button class="key ghost" id="qDone">Back to study</button></div></div><div></div>`;
+  $('qAgain').onclick = startQuiz; $('qDone').onclick = closeQuiz;
+  $('qColl').onclick = () => { closeQuiz(); location.hash = '#collection'; };
+  renderList();
+}
+function closeQuiz() {
+  if (S.quiz) clearInterval(S.quiz.timer);
+  S.quiz = null; $('quiz').hidden = true; $('quiz').innerHTML = '';
+}
+
+// ---------- export ----------
 $('export').onclick = () => {
   const rows = S.labels.filter(l => !l.tick).sort((a, b) => a.start - b.start)
-    .map(l => `| ${fmt(l.start)}–${fmt(l.end)} | ${CATS[catOf(l.id)].ko} | ${BY_ID[l.id].ko} (${BY_ID[l.id].en}) | ${l.why || ''} | \`${BY_ID[l.id].p}\` |`);
-  const md = `# 샷 리스트 — ${S.name}\n\n| 구간 | 분류 | 기법 | 근거 | 프롬프트 |\n|---|---|---|---|---|\n${rows.join('\n')}\n`;
+    .map(l => `| ${fmt(l.start)}–${fmt(l.end)} | ${CATS[catOf(l.id)].en} | ${BY_ID[l.id].en} | ${l.why || ''} | \`${BY_ID[l.id].p}\` |`);
+  const md = `# Shot list — ${S.title}\n\n| Time | Category | Technique | Why | Prompt phrase |\n|---|---|---|---|---|\n${rows.join('\n')}\n`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
   a.download = 'shot-list.md'; a.click();
 };
 
-render();
+// ---------- views ----------
+let coll = null;
+async function route() {
+  const isColl = location.hash === '#collection';
+  $('viewStudy').hidden = isColl; $('viewColl').hidden = !isColl;
+  $('navStudy').classList.toggle('on', !isColl); $('navColl').classList.toggle('on', isColl);
+  if (isColl) {
+    player.pause();
+    coll ??= await import('./collection.js');
+    coll.open({ clip: S.src ? { src: S.src, labels: S.labels } : null, onStudy: id => {
+      location.hash = '#study'; const l = S.labels.find(x => x.id === id && !x.tick); if (l) setTimeout(() => select(l.i, true), 50);
+    } });
+  } else coll?.close();
+}
+addEventListener('hashchange', route);
+route();
+labelsChanged();

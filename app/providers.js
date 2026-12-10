@@ -2,11 +2,11 @@
 import { VOCAB } from './vocab.js';
 
 export const PROVIDERS = {
-  bridge:    { label: '내 구독 (로컬 브리지)', model: '' },
-  anthropic: { label: 'Claude (Anthropic API 키)', model: 'claude-opus-5-5' },
-  openai:    { label: 'OpenAI API 키', model: 'gpt-5.1' },
-  gemini:    { label: 'Gemini API 키', model: 'gemini-2.5-flash' },
-  manual:    { label: '수동 (내 구독 앱에 붙여넣기)', model: '' },
+  bridge:    { label: 'My subscription (local bridge)', model: '' },
+  anthropic: { label: 'Claude API key', model: 'claude-opus-5-5' },
+  openai:    { label: 'OpenAI API key', model: 'gpt-5.1' },
+  gemini:    { label: 'Gemini API key', model: 'gemini-2.5-flash' },
+  manual:    { label: 'Manual (paste into a chat app)', model: '' },
 };
 
 import { CATS } from './vocab.js';
@@ -19,7 +19,7 @@ const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(
 function vocabText() {
   const by = {};
   ALLOWED.forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en})`));
-  return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].ko}]\n` + l.join('; ')).join('\n\n');
+  return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].en}]\n` + l.join('; ')).join('\n\n');
 }
 
 const LABEL_SCHEMA = {
@@ -46,13 +46,13 @@ Rules:
 - Give exactly one shot size (size) and one angle (angle) for the whole shot, start=${shot.start.toFixed(2)}, end=${shot.end.toFixed(2)}.
 - Add any other ids (camera moves, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
 - tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
-- conf is 0 to 1. why is one short Korean sentence naming what in the frames shows it.
+- conf is 0 to 1. why is one short English sentence naming what in the frames shows it.
 - Never guess motion you cannot see across frames; if nothing moves, use static.`;
 }
 
 function parseLabels(text) {
   const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('JSON을 찾지 못했어요');
+  if (!m) throw new Error('No JSON found in the reply');
   const j = JSON.parse(m[0]);
   return j.labels ?? j.shots ?? [];
 }
@@ -70,7 +70,7 @@ async function callAnthropic({ key, model }, img, text) {
       { type: 'text', text },
     ] }],
   });
-  if (res.stop_reason === 'refusal') throw new Error('모델이 이 장면 분석을 거절했어요');
+  if (res.stop_reason === 'refusal') throw new Error('The model declined to analyze this shot');
   return parseLabels(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
 }
 
@@ -127,7 +127,7 @@ export function manualPrompt(shots) {
 Use only these ids:
 ${vocabText()}
 
-For every shot give exactly one size id and one angle id for the whole shot, plus any other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short Korean sentence.
+For every shot give exactly one size id and one angle id for the whole shot, plus any other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
 Return only JSON: {"shots":[{"shot":1,"labels":[{"id":"ms","start":0,"end":3.2,"conf":0.8,"why":"..."}]}]}
 
 Shots:`;
@@ -136,9 +136,9 @@ Shots:`;
 
 export function parseManual(text) {
   const m = text.match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('붙여넣은 글에서 JSON을 찾지 못했어요');
+  if (!m) throw new Error('No JSON found in the pasted text');
   const j = JSON.parse(m[0]);
-  if (!Array.isArray(j.shots)) throw new Error('"shots" 목록이 없어요');
+  if (!Array.isArray(j.shots)) throw new Error('The JSON has no "shots" list');
   return j.shots;
 }
 

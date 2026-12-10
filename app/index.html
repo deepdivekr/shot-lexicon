@@ -1,188 +1,118 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>샷 사전 — 영상 속 카메라 기법 이름 찾기</title>
+<title>Shot Lexicon — learn the name of every shot</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; connect-src 'self' http://127.0.0.1:8787 https://esm.sh https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* 디자인 시스템: taste-skill(design-taste-frontend) 토큰·모션 수치를 도구 화면에 맞게 가져옴.
-   바탕은 영상 색을 왜곡하지 않도록 무채색. 레인 색은 보라 없이 5색. */
-:root{--bg:#f3f2ef;--surface:#fff;--ink:#1b1a18;--muted:#67645e;--line:#e1dfd9;--line-2:#cfccc4;
-  --action:#1b1a18;--action-ink:#f3f2ef;--head:#e5484d;--stage:#0c0c0b;
-  --cam:#2563c9;--tr:#d4561c;--size:#1d8a5f;--angle:#b07a10;--mg:#c2306b;
-  --font:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r-s:6px;--r-m:10px;--r-l:14px;--ease:cubic-bezier(.2,.8,.2,1);--m-in:150ms;--m-out:120ms;--m-press:90ms}
-@media (prefers-color-scheme:dark){:root{--bg:#121211;--surface:#1b1b19;--ink:#ecebe6;--muted:#9c998f;--line:#2c2b28;--line-2:#3d3c37;
-  --action:#ecebe6;--action-ink:#121211;--stage:#060606;
-  --cam:#5b8fe8;--tr:#ec7a43;--size:#3fb487;--angle:#d9a23a;--mg:#e2588f}}
-/* app.js가 칩에 쓰는 --{lane}-bg / --{lane}-ink */
-:root{--cam-bg:color-mix(in srgb,var(--cam) 14%,transparent);--tr-bg:color-mix(in srgb,var(--tr) 14%,transparent);
-  --size-bg:color-mix(in srgb,var(--size) 14%,transparent);--angle-bg:color-mix(in srgb,var(--angle) 16%,transparent);
-  --mg-bg:color-mix(in srgb,var(--mg) 14%,transparent);--cam-ink:var(--ink);--tr-ink:var(--ink);--size-ink:var(--ink);--angle-ink:var(--ink);--mg-ink:var(--ink)}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:400 15px/1.6 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ic,[class*=" i-"]::before,[class^="i-"]::before{content:"";display:inline-block;width:16px;height:16px;flex:none;background:currentColor;
-  -webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.i-upload{--i:url(icons/ui-upload.svg)}.i-play{--i:url(icons/ui-play.svg)}.i-repeat{--i:url(icons/ui-repeat.svg)}.i-quiz{--i:url(icons/ui-graduation-cap.svg)}
-.i-down{--i:url(icons/ui-download.svg)}.i-copy{--i:url(icons/ui-copy.svg)}.i-link{--i:url(icons/ui-external-link.svg)}.i-plug{--i:url(icons/ui-plug.svg)}
-.i-film{--i:url(icons/ui-film.svg)}.i-sort{--i:url(icons/ui-arrow-down-a-z.svg)}.i-clock{--i:url(icons/ui-clock.svg)}.i-x{--i:url(icons/ui-x.svg)}
-.i-check{--i:url(icons/ui-circle-check.svg)}.i-clap{--i:url(icons/ui-clapperboard.svg)}
-
-/* 버튼: 한 쌍(기본·주요). hover 1px 위로, press 1px 아래 */
-button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;background:var(--surface);border:1px solid var(--line-2);
-  border-radius:var(--r-s);cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap;
-  transition:transform var(--m-out) var(--ease),background-color var(--m-out) var(--ease),border-color var(--m-out) var(--ease)}
-button.primary{background:var(--action);color:var(--action-ink);border-color:var(--action)}
-button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media (hover:hover) and (pointer:fine){
-  button:hover{transform:translateY(-1px);border-color:var(--muted);background:color-mix(in srgb,var(--surface) 86%,var(--ink));transition-duration:var(--m-in)}
-  button.primary:hover,button.on:hover{background:color-mix(in srgb,var(--action) 86%,var(--bg))}}
-button:active{transform:translateY(1px) scale(.985);transition-duration:var(--m-press)}
-input,select{min-height:34px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-s);padding:0 10px;font-size:14px}
-input::placeholder{color:var(--muted)}
-input[type=checkbox]{min-height:0;accent-color:var(--ink)}
-
-/* 머리줄 */
-header{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 24px;
-  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;margin-right:8px}
-.brand .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-s);background:var(--ink);color:var(--bg)}
-.brand .mark::before{width:18px;height:18px}
-h1{font-size:17px;font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.2}
-.brand small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.conn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}
-.conn input,.conn select{border-color:transparent;background:var(--bg)}
-.conn .lbl{font-size:12px;color:var(--muted);padding:0 4px 0 6px;display:inline-flex;gap:6px;align-items:center}
-.conn .lbl::before{width:14px;height:14px}
-
-/* 본문 2단: 왼쪽 플레이어·타임라인, 오른쪽 기법 목록 */
-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:24px;padding:24px;max-width:1560px;margin:auto;align-items:start}
-@media (min-width:1001px){#right{position:sticky;top:76px;max-height:calc(100vh - 100px);display:flex;flex-direction:column}#list{overflow:auto;min-height:0;padding-right:4px}}
-@media (max-width:1000px){main{grid-template-columns:1fr;padding:16px;gap:16px}header{padding:10px 16px}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:16px}
-h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
-.stage{position:relative;background:var(--stage);border-radius:var(--r-m);overflow:hidden;aspect-ratio:16/9}
-video#player{width:100%;height:100%;display:block;background:var(--stage);object-fit:contain}
-.drop{position:absolute;inset:0;display:none;place-items:center;align-content:center;gap:10px;color:#d9d7d0;cursor:pointer;text-align:center;
-  background:repeating-linear-gradient(135deg,#141413 0 14px,#111110 14px 28px)}
-#player:not([src])+.drop{display:grid}
-.drop b{font-size:17px;font-weight:500;color:#f3f2ef}.drop span{font-size:13px;color:#8f8c84}
-.drop .ic{width:28px;height:28px;color:#f3f2ef}
-
-/* 타임라인 */
-.lanes{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;align-items:center;margin-top:16px;font-size:12px;color:var(--muted)}
-.lane{position:relative;height:20px;background:var(--bg);border-radius:4px;cursor:pointer;
-  background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
-.seg{position:absolute;top:2px;height:16px;border-radius:3px;opacity:.6;min-width:3px;transition:opacity var(--m-out) var(--ease)}
-.seg:hover{opacity:.9}.seg.on{opacity:1;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--ink)}
-.tick{position:absolute;top:-1px;width:2px;height:22px;background:var(--muted);border-radius:1px}
-.head{position:absolute;top:-4px;width:2px;height:28px;background:var(--head);pointer-events:none;border-radius:1px}
-.head::before{content:"";position:absolute;top:0;left:-4px;border:5px solid transparent;border-top:6px solid var(--head)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-#status{font-size:13px;color:var(--muted);margin:12px 0 0;min-height:1.2em}
-.bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s var(--ease)}
-#quizbox{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-
-/* 기법 목록 */
-.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-#count{font:500 12px var(--mono);color:var(--muted)}
-#filters{display:flex;gap:6px;flex-wrap:wrap}
-#filters button{min-height:30px;padding:0 10px;font-size:13px;border-radius:999px}
-.subbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 4px}
-#sort{min-height:28px;font-size:12px;padding:0 10px}
-#list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-#list>.meta{font-size:12px;font-weight:500;color:var(--muted);margin:10px 2px 0;letter-spacing:.02em}
-.card{display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:var(--r-m);cursor:pointer;background:var(--surface);
-  transition:transform var(--m-out) var(--ease),border-color var(--m-out) var(--ease),box-shadow var(--m-out) var(--ease)}
-@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent);transition-duration:180ms}}
-.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.card video{width:132px;flex:none;align-self:flex-start;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-s);background:var(--stage)}
-.card>div{min-width:0;flex:1}
-.card .row{gap:6px 8px}
-.name{font-weight:600;font-size:15px;letter-spacing:-.01em}.en{color:var(--muted);font-size:13px}
-.card .meta{font-size:13px;color:var(--muted);line-height:1.5;margin-top:2px}
-.meta{font-size:13px;color:var(--muted)}
-.chip{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.5}
-.dict{font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.dict .why{color:var(--ink)}
-.dict button{min-height:28px;font-size:12px;padding:0 10px}
-.dict a{color:var(--ink);text-underline-offset:3px}
-code{font:12px var(--mono);background:var(--bg);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.empty{color:var(--muted);font-size:14px;padding:48px 16px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--r-m)}
-.err{color:#c4372b;font-size:13px}
-
-dialog{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--ink);max-width:720px;width:92vw;padding:24px}
-dialog::backdrop{background:rgb(0 0 0/.45)}
-dialog h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
-textarea{width:100%;min-height:140px;font:12px/1.5 var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--r-s);padding:10px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}button:hover,button:active,.card:hover{transform:none!important}}
-@media (max-width:1000px){header{position:static}}
-@media (max-width:1280px){.brand small{display:none}}
-@media (max-width:560px){.card video{width:104px}.lanes{grid-template-columns:88px minmax(0,1fr);font-size:11px}.lanes>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .conn{width:100%}.conn select,.conn input:not([type=checkbox]){flex:1 1 40%;min-width:0;width:auto!important}.conn .lbl{flex-basis:100%}.conn #analyze{flex:1;justify-content:center}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand"><span class="mark i-clap"></span><div><h1>샷 사전</h1><small>영상 속 촬영·편집 기법 이름 찾기</small></div></div>
-  <button id="pick" class="primary i-upload">영상 올리기</button><input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" hidden>
-  <button id="demo" class="i-play">데모 보기</button>
-  <span style="flex:1"></span>
-  <div class="conn">
-    <span class="lbl i-plug">AI 연결</span>
-    <select id="provider" aria-label="AI 연결 방식"></select>
-    <select id="engine" aria-label="엔진"><option value="claude">Claude Code</option><option value="codex">Codex</option></select>
-    <input id="model" placeholder="모델" aria-label="모델" style="width:120px">
-    <input id="key" type="password" autocomplete="off" placeholder="API 키" aria-label="API 키 또는 페어링 코드" style="width:120px">
-    <label class="meta row" style="padding:0 6px"><input type="checkbox" id="remember">기억</label>
-    <button id="ping" hidden>연결 확인</button>
-    <button id="analyze" class="primary">AI 분석</button>
+<header class="top">
+  <div class="brand"><i class="reel"></i><span>Shot Lexicon</span></div>
+  <nav class="nav"><a href="#study" id="navStudy" class="on">Study</a><a href="#collection" id="navColl">Collection</a></nav>
+  <div class="stats">
+    <div class="stat keep"><b class="tc" id="stCount">0</b>/ 695 collected<span class="meter"><i id="stMeter"></i></span></div>
+    <div class="stat"><span class="flame">●</span><b id="stStreak">0</b>-day streak</div>
+    <div class="stat">Level <b id="stLevel">1</b></div>
+    <button class="key conn-btn" id="connBtn"><i class="dot"></i>Connect AI</button>
+  </div>
+  <div class="pop" id="connPop" hidden>
+    <h3>Connect your AI</h3>
+    <p>Your video never leaves this browser. Only still frames go to the AI you pick, on your own subscription or key.</p>
+    <select id="provider" aria-label="Connection"></select>
+    <div class="row2"><select id="engine" aria-label="Engine"><option value="claude">Claude Code</option><option value="codex">Codex</option></select><input id="model" type="text" placeholder="Model" aria-label="Model"></div>
+    <input id="key" type="password" autocomplete="off" placeholder="Pairing code" aria-label="Pairing code or API key">
+    <label class="chk"><input type="checkbox" id="remember">Remember on this device</label>
+    <p id="bridgeHelp">Run <span class="tc">node bridge/shot-lexicon-bridge.mjs</span> in a terminal and type the 6-digit code it prints.</p>
+    <div class="drow"><button class="key" id="ping">Test connection</button><button class="key amber" id="analyze">Analyze this video</button></div>
   </div>
 </header>
-<main>
-  <section class="panel">
-    <div class="stage">
-      <video id="player" controls playsinline></video>
-      <label for="file" class="drop"><span class="ic" style="--i:url(icons/ui-upload.svg)"></span><b>분석할 영상을 고르세요</b><span>60초 이하 · 200MB 이하 · 영상은 이 브라우저 밖으로 나가지 않아요</span></label>
+
+<main id="viewStudy" class="studio">
+  <div class="col">
+    <div class="clip-title"><h1 id="clipName">Drop a clip to start</h1><span class="tc" id="clipMeta"></span><span class="new" id="clipNew"></span></div>
+    <section class="panel" id="viewer">
+      <div class="panel-h"><h2>Viewer</h2><span class="sp"></span><span class="tc" id="shotNo"></span></div>
+      <div class="stage" id="stage">
+        <video id="player" playsinline></video>
+        <i class="brk"></i>
+        <span class="tcov tc" id="tcBig">00:00:00:00</span>
+        <label class="drop" id="drop" for="file">
+          <i class="slate"></i>
+          <b>Drop a video here</b>
+          <span>60 seconds or less · stays in your browser</span>
+          <span><button class="key amber" id="demo" type="button">Try the demo clip</button></span>
+        </label>
+        <input type="file" id="file" accept="video/mp4,video/webm,video/quicktime" hidden>
+        <div class="quiz" id="quiz" hidden></div>
+      </div>
+      <div class="transport">
+        <button class="key icon ghost" id="loopBtn" title="Loop the selected technique"><i class="ic" style="--i:url(icons/ui-repeat.svg)"></i></button>
+        <button class="key icon ghost" id="prevShot" title="Previous shot">⏮</button>
+        <button class="key icon" id="playBtn" title="Play or pause (space)">▶</button>
+        <button class="key icon ghost" id="nextShot" title="Next shot">⏭</button>
+        <span class="tc"><b id="tNow">00:00.00</b> / <span id="tDur">00:00.00</span></span>
+        <span class="sp"></span>
+        <button class="key ghost" id="pick">Upload</button>
+        <button class="key amber" id="quizBtn"><i class="ic" style="--i:url(icons/ui-graduation-cap.svg)"></i>Quiz me</button>
+      </div>
+    </section>
+
+    <section class="panel tl">
+      <div class="ruler tc" id="ruler"></div>
+      <div class="lanes" id="lanes"></div>
+      <div class="tl-foot">
+        <label class="switch"><input type="checkbox" id="live" checked><i></i>Reveal as it plays</label>
+        <button class="key sm ghost" id="export">Export shot list</button>
+        <span id="status">Drop a clip, or try the demo.</span>
+      </div>
+      <div class="prog"><i id="prog"></i></div>
+    </section>
+
+    <div class="duo">
+      <section class="panel scope"><div class="panel-h" style="margin:-10px -12px 10px"><h2>RGB parade</h2><span class="sp"></span>live</div><canvas id="scope" width="640" height="200"></canvas></section>
+      <section class="panel"><div class="panel-h"><h2>Your lexicon</h2><span class="sp"></span><span class="tc" id="mineTotal"></span></div><div class="mine" id="mine"></div></section>
     </div>
-    <div class="lanes" id="lanes"></div>
-    <div class="tools">
-      <button id="unloop" class="i-x" hidden>반복 해제</button>
-      <button id="quiz" class="i-quiz">퀴즈</button>
-      <button id="export" class="i-down">결과 내보내기</button>
-      <span id="quizbox"></span>
-    </div>
-    <p id="status">영상(60초 이하)을 올리거나 데모를 눌러 보세요.</p>
-    <div class="bar"><i id="prog"></i></div>
-  </section>
-  <section class="panel" id="right">
-    <div class="rhead"><h2>이 영상에 쓰인 기법</h2><span id="count"></span></div>
-    <div id="filters"></div>
-    <div class="subbar"><span class="meta">카드를 누르면 그 구간만 반복 재생돼요</span><button id="sort" class="i-sort">시간순</button></div>
-    <div id="list"><p class="empty">여기에 이 영상에 쓰인 기법이 구간별로 쭉 떠요.</p></div>
+  </div>
+
+  <section class="panel tech">
+    <div class="panel-h"><h2>Techniques in this clip</h2><span class="sp"></span><span class="tc" id="found"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"></div>
+    <div class="studied" id="studied" hidden><span class="ok">✓</span><b>Clip studied</b><span id="studiedTxt"></span></div>
   </section>
 </main>
+
+<main id="viewColl" class="coll" hidden>
+  <canvas id="ring"></canvas>
+  <div class="head"><h1>Collection</h1><p id="collSub"></p></div>
+  <div class="total tc" id="collTotal"></div>
+  <div class="plate" id="plate"></div>
+  <div class="foot">
+    <span class="hint">Drag to rotate · click a plate</span>
+    <div class="ctabs" id="ctabs"></div>
+    <div class="cprog"><span class="meter"><i id="cMeter"></i></span><span class="tc" id="cText"></span></div>
+  </div>
+  <div class="arrows"><button class="key icon" id="rPrev">←</button><button class="key icon" id="rNext">→</button></div>
+</main>
+
 <dialog id="manual">
-  <h3 style="margin-top:0">수동 모드 — 내 구독 앱으로 분석</h3>
-  <ol class="meta">
-    <li>아래 버튼으로 장면 이미지(shot01.jpg …)를 받으세요.</li>
-    <li>ChatGPT나 Claude 앱에 이미지를 모두 올리고, 프롬프트를 붙여넣어 보내세요. 한 번에 20장이 넘으면 나눠 보내세요.</li>
-    <li>답으로 온 JSON을 아래 칸에 붙여넣고 "적용"을 누르세요.</li>
+  <h3>Manual mode — use your own chat app</h3>
+  <ol>
+    <li>Download the shot images (shot01.jpg …).</li>
+    <li>Upload them all to ChatGPT or Claude and paste the prompt. Send in groups of 20 if there are more.</li>
+    <li>Paste the JSON reply below and press Apply.</li>
   </ol>
-  <div class="row"><button id="dlSheets">장면 이미지 받기</button><button id="copyPrompt">프롬프트 복사</button></div>
+  <div class="drow"><button class="key" id="dlSheets">Download shot images</button><button class="key" id="copyPrompt">Copy prompt</button></div>
   <textarea id="promptText" readonly style="margin-top:8px;min-height:90px"></textarea>
   <textarea id="answer" placeholder='{"shots":[{"shot":1,"labels":[...]}]}' style="margin-top:8px"></textarea>
   <p id="manualErr" class="err"></p>
-  <div class="row"><button id="applyManual" class="primary">적용</button><button id="closeManual">닫기</button></div>
+  <div class="drow"><button class="key amber" id="applyManual">Apply</button><button class="key" id="closeManual">Close</button></div>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>
