@@ -146,8 +146,14 @@ function addLabels(shot, labels, src) {
     if (!BY_ID[l.id]) continue;                                    // ids outside the lexicon are dropped
     let a = Math.max(shot.start, Math.min(+l.start || shot.start, shot.end));
     let b = Math.max(a + 0.1, Math.min(+l.end || shot.end, shot.end));
-    if (['size', 'angle'].includes(catOf(l.id))) { a = shot.start; b = shot.end; }
-    S.labels.push({ id: l.id, start: a, end: b, conf: Math.max(0, Math.min(1, +l.conf || 0.5)), why: String(l.why || ''), src, shot: shot.index });
+    const conf = Math.max(0, Math.min(1, +l.conf || 0.5));
+    if (['size', 'angle'].includes(catOf(l.id))) {
+      // a shot has exactly one size and one angle: keep the surest answer and drop the rest
+      a = shot.start; b = shot.end;
+      const k = S.labels.findIndex(x => x.shot === shot.index && !x.tick && catOf(x.id) === catOf(l.id));
+      if (k >= 0) { if (S.labels[k].conf >= conf) continue; S.labels.splice(k, 1); }
+    }
+    S.labels.push({ id: l.id, start: a, end: b, conf, why: String(l.why || ''), src, shot: shot.index });
   }
 }
 function labelsChanged() {
@@ -411,11 +417,13 @@ async function makeThumbs(ids) {
   const todo = ids.filter(id => !thumbs.has(id)); if (!todo.length) return;
   const v = document.createElement('video'); v.muted = true; v.src = S.src; const src = S.src;
   await new Promise(r => { v.onloadeddata = r; });
-  const c = Object.assign(document.createElement('canvas'), { width: 300, height: 168 }), g = c.getContext('2d');
+  // keep the clip's own shape: a vertical short gets a tall preview, never a squashed one
+  const vw = v.videoWidth || 16, vh = v.videoHeight || 9, k0 = 320 / Math.max(vw, vh);
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(vw * k0), height: Math.round(vh * k0) }), g = c.getContext('2d');
   for (const [k, id] of todo.entries()) {
     const l = S.labels.find(x => x.id === id && !x.tick); if (!l || S.src !== src) continue;
     await new Promise(r => { v.onseeked = r; v.currentTime = Math.min((l.start + l.end) / 2, S.duration - 0.05); });
-    g.drawImage(v, 0, 0, 300, 168); thumbs.set(id, c.toDataURL('image/jpeg', 0.7));
+    g.drawImage(v, 0, 0, c.width, c.height); thumbs.set(id, c.toDataURL('image/jpeg', 0.7));
     status('Preparing previews…', (k + 1) / todo.length);
   }
   v.removeAttribute('src'); v.load();
@@ -426,7 +434,7 @@ async function recordFound() {
   for (const id of namedTerms()) {
     const l = S.labels.find(x => x.id === id && !x.tick);
     if (PG.found(id, { clip: S.title, t: l.start, end: l.end })) added++;
-    if (thumbs.has(id) && !(await PG.hasPlate(id))) PG.savePlate(id, thumbs.get(id));
+    if (thumbs.has(id) && (PG.collectedInfo(id)?.clip === S.title || !(await PG.hasPlate(id)))) PG.savePlate(id, thumbs.get(id));
   }
   if (added) { renderStats(true); renderMine(); toast(`+${added} added to your collection`); }
 }

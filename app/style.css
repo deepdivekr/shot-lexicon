@@ -375,3 +375,12 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
 .busy .key { justify-self: start; }
 .key.busyk { cursor: progress; } .key.busyk .ic { animation: blink .8s infinite alternate; }
 .key:disabled { filter: saturate(.7); }
+
+/* a vertical short keeps its shape: picture stands on the left, words on the right */
+.plate.tall { display: grid; grid-template-columns: 196px 1fr; column-gap: 20px; align-items: start; width: min(600px, 86vw); }
+.plate.tall > * { grid-column: 2; }
+.plate.tall { grid-template-rows: auto auto auto auto 1fr; }
+.plate.tall .pic { grid-column: 1; grid-row: 1 / -1; aspect-ratio: 9/16; }
+.plate.tall .no { margin-top: 2px; }
+.plate.tall h2 { font-size: 32px; margin-right: 70px; }
+.plate.tall .acts { grid-row: 5; align-self: end; }

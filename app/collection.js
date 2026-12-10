@@ -15,7 +15,7 @@ const laneOf = v => CATS[v.cat].lane;
 
 let R, scene, camera, ring, plates = [], raf = 0, ctx = null, built = false;
 let mode = 'mine', lane = -1, angle = 0, target = 0, vel = 0, dragging = false, lastX = 0, moved = 0, focus = 0;
-let pics = {};
+let pics = {}; const tallOf = {};
 const W = 1.0, H = 0.7, GAP = 0.14, PER_ROW = 56;
 
 function setup() {
@@ -66,19 +66,27 @@ function size() {
 }
 
 // ---- plate faces drawn on canvas ----
+const isTall = img => img && img.naturalHeight > img.naturalWidth;
+// draw img into the box, cropped to fill it without stretching
+function cover(g, img, x, y, w, h) {
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / s, sh = h / s;
+  g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+}
 function face(v, got, img) {
-  const c = document.createElement('canvas'); c.width = 320; c.height = 224;
+  const tall = isTall(img), CW = tall ? 224 : 320, CH = tall ? 340 : 224;
+  const c = document.createElement('canvas'); c.width = CW; c.height = CH;
   const g = c.getContext('2d'), col = LANE_COLOR[laneOf(v)];
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   if (got) {
-    rr(0, 0, 320, 224, 18); g.fillStyle = '#1b1f21'; g.fill();
-    if (img) { g.save(); rr(12, 58, 296, 154, 10); g.clip(); g.drawImage(img, 12, 58, 296, 166); g.restore(); }
-    else { const gr = g.createLinearGradient(0, 58, 0, 212); gr.addColorStop(0, col); gr.addColorStop(1, '#101314'); rr(12, 58, 296, 154, 10); g.fillStyle = gr; g.fill(); }
-    g.fillStyle = '#ece8df'; g.font = '600 30px Geist, system-ui, sans-serif'; g.textBaseline = 'top';
-    let name = v.en; while (g.measureText(name).width > 290 && name.length > 4) name = name.slice(0, -2);
+    const top = tall ? 46 : 58;
+    rr(0, 0, CW, CH, 18); g.fillStyle = '#1b1f21'; g.fill();
+    if (img) { g.save(); rr(12, top, CW - 24, CH - top - 12, 10); g.clip(); cover(g, img, 12, top, CW - 24, CH - top - 12); g.restore(); }
+    else { const gr = g.createLinearGradient(0, top, 0, CH - 12); gr.addColorStop(0, col); gr.addColorStop(1, '#101314'); rr(12, top, CW - 24, CH - top - 12, 10); g.fillStyle = gr; g.fill(); }
+    g.fillStyle = '#ece8df'; g.font = `600 ${tall ? 24 : 30}px Geist, system-ui, sans-serif`; g.textBaseline = 'top';
+    let name = v.en; while (g.measureText(name).width > CW - 30 && name.length > 4) name = name.slice(0, -2);
     if (name !== v.en) name += '…';
-    g.fillText(name, 14, 14);
-    g.strokeStyle = PG.isLearned(v.id) ? 'rgba(242,169,59,.9)' : col; g.lineWidth = 4; rr(2, 2, 316, 220, 17); g.stroke();
+    g.fillText(name, 14, tall ? 12 : 14);
+    g.strokeStyle = PG.isLearned(v.id) ? 'rgba(242,169,59,.9)' : col; g.lineWidth = 4; rr(2, 2, CW - 4, CH - 4, 17); g.stroke();
   } else {
     rr(0, 0, 320, 224, 18); g.fillStyle = 'rgba(52,58,62,.55)'; g.fill();
     g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; rr(2, 2, 316, 220, 16); g.stroke();
@@ -107,7 +115,7 @@ function build() {
   const radius = Math.max(4.2, per * (W + GAP) / (2 * Math.PI));
   // a few plates sit side by side at the front; many wrap all the way round
   const s = Math.min((W + GAP) / radius * 1.02, Math.PI * 2 / per) === Math.PI * 2 / per ? Math.PI * 2 / per : (W + GAP) / radius * 1.02;
-  const geo = new THREE.BoxGeometry(W, H, 0.035);
+  const geo = new THREE.BoxGeometry(W, H, 0.035), tallGeo = new THREE.BoxGeometry(H * 0.94, H * 1.43, 0.035);
   list.forEach((v, i) => {
     const row = Math.floor(i / per), k = i % per, a = -k * s;
     const got = PG.isCollected(v.id);
@@ -119,7 +127,14 @@ function build() {
     mesh.rotation.y = a;
     ring.add(mesh);
     plates.push({ v, mesh, a, row });
-    if (got && pics[v.id]) { const img = new Image(); img.onload = () => { front.map.dispose(); front.map = face(v, true, img); front.needsUpdate = true; }; img.src = pics[v.id]; }
+    if (got && pics[v.id]) {
+      const img = new Image();
+      img.onload = () => {
+        front.map.dispose(); front.map = face(v, true, img); front.needsUpdate = true;
+        if (isTall(img)) mesh.geometry = tallGeo;   // a vertical short stands as a tall plate
+      };
+      img.src = pics[v.id];
+    }
   });
   ring.position.y = 0.1;
   camera.position.set(0, 1.25 + rows * 0.25, radius + 4.6 + rows * 0.4); camera.lookAt(0, 0.1, radius * 0.35);
@@ -193,7 +208,7 @@ function detail() {
   el.classList.add('swap');
   clearTimeout(swapT);
   swapT = setTimeout(() => {
-    el.className = 'plate' + (got ? '' : ' locked');
+    el.className = 'plate' + (got ? '' : ' locked') + (tallOf[v.id] ? ' tall' : '');
     el.style.setProperty('--c', `var(--${LANE_KEYS[laneOf(v)]})`);
     const inClip = ctx?.clip?.labels.find(l => l.id === v.id && !l.tick);
     el.innerHTML = `<span class="no tc">No. ${pad(NO[v.id])} / ${VOCAB.length}</span><span class="tag">${learned ? 'Learned' : got ? 'Collected' : 'Not found yet'}</span>
@@ -206,9 +221,10 @@ function detail() {
         ${got && !learned ? '<button class="key sm amber" id="plLearn">Mark as learned</button>' : ''}
         ${inClip ? '<button class="key sm" id="plStudy">Study it in your clip</button>' : ''}
         ${SRC[v.src] ? `<a class="key sm ghost" target="_blank" rel="noopener" href="${esc(SRC[v.src].url(v.mp))}">${v.src === 'mp' ? 'Animated example' : 'Source'}</a>` : ''}</div>`;
-    const img = el.querySelector('img'); if (img) img.src = pics[v.id];
+    const img = el.querySelector('img'); if (img) { img.onload = () => el.classList.toggle('tall', tallOf[v.id] = isTall(img)); img.src = pics[v.id]; }
     const vid = el.querySelector('video');
     if (vid) {
+      vid.onloadedmetadata = () => el.classList.toggle('tall', vid.videoHeight > vid.videoWidth);
       vid.src = ctx.clip.src; vid.currentTime = inClip.start;
       vid.ontimeupdate = () => { if (vid.currentTime >= inClip.end) vid.currentTime = inClip.start; };
       vid.play().catch(() => {});
