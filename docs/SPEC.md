@@ -1,6 +1,6 @@
 # Shot Lexicon — 제품 설계서 (2026-12-10, 커밋 8297f47 기준)
 
-이 문서 하나로 최신판을 그대로 다시 만들거나 옮길 수 있게 쓴다. 중간에 버린 방향은 "다시 하지 말 것"에만 남기고 본문은 지금 상태만 적는다.
+이 문서 하나로 최신판을 그대로 다시 만들거나 옮길 수 있게 쓴다. AI 지시문 원문과 고정 목록은 부록에 그대로 붙였다. 사전 데이터(695개)·three.js·아이콘·데모 영상은 글로 옮길 수 없는 파일이라 리포에서 그대로 가져간다(11절). 중간에 버린 방향은 "다시 하지 말 것"에만 남기고 본문은 지금 상태만 적는다.
 **코드가 정답이다.** 이 문서와 코드가 다르면 코드(`app/`, `bridge/`)를 따르고 이 문서를 고친다.
 
 ---
@@ -96,7 +96,7 @@
 사전 695개 중 아래를 빼고 현재 갈래에 속한 것만 준다. 정의는 `app/vocab.js`, 거르는 곳은 `providers.js`의 `BASE`.
 - `LOCAL_TR` hard-cut, fade-in, fade-out, dissolve, 그리고 영어 이름에 dissolve·fade·hard cut·straight cut이 든 전환. 앱이 직접 찾는다.
 - `AUDIO_ONLY` j-cut, l-cut. 정지 프레임으로는 보이지 않는다.
-- `AI_SKIP` 49개. 출처 레포 한 곳에서만 지어 쓴 이름이라 모델이 이름만 보고 추측하게 되는 것들이다(예: letter-counter-portal, wright-quick-cut-montage, pov-glance-object-reaction). 네 모델 비교에서 한 번도 고르지 않았다. 사전과 컬렉션에는 그대로 남는다.
+- `AI_SKIP` 49개. 출처 레포 한 곳에서만 지어 쓴 이름이라 모델이 이름만 보고 추측하게 되는 것들이다(예: letter-counter-portal, wright-quick-cut-montage, pov-glance-object-reaction). varkas Film 비교에서 네 모델 모두 한 번도 고르지 않았다(style·mg 쪽 16개는 그 실험에서 후보가 아니었다). 사전과 컬렉션에는 그대로 남는다.
 - 결과: 지시문 길이 Film 34.0k → 30.1k자, Motion 30.7k → 26.5k자.
 
 ### 5.5 고정 칸과 판단 기준 (Film 갈래만)
@@ -247,6 +247,8 @@
 | 비개발자용 온보딩(AI 선택 → OS 선택 → 설치 명령 → 설치 확인) | 설계만. Claude·Codex는 가능, agy(Gemini)·Grok은 미확인 |
 | 브리지 배포처(GitHub 공개 리포) | 리모트 없음. 공개/비공개 미정 |
 | Enter에서 CSP 메타가 Enter 주입 스크립트를 막는지 | 미확인 |
+| Enter가 빌드 없는 정적 폴더(ES 모듈 그대로)를 서빙하는지, 1.7MB 영상·676KB three.js를 올릴 수 있는지 | 미확인 |
+| GitHub에서 가져온 코드를 Enter에서 조립한 것도 "Enter에서 만든 것"으로 인정되는지 | Henry·Iris에게 물을 것 |
 | 자동 테스트 | 리포에 없음(세션 임시 폴더의 Playwright 스크립트로만 돌렸다) |
 
 ## 11. Enter로 옮기기
@@ -260,13 +262,19 @@ Enter 에이전트는 클라우드 샌드박스에서 돌아 사용자 PC에 닿
 5. 공개 뒤 확인: 콘솔 CSP 오류, Geist 폰트, 데모 영상 재생, 컬렉션 three.js, 브리지 연결(Chrome이 로컬 네트워크 접근을 물으면 허용).
 
 ### Enter 에이전트에 단계별로 줄 지시
-한 번에 다 시키지 않는다. 단계마다 결과를 보고 다음으로 간다.
-1. "GitHub 리포 `<주소>`의 `app/` 폴더를 빌드 없이 그대로 정적 사이트로 서빙해 줘. 파일 내용은 바꾸지 마. `index.html`의 CSP 메타는 유지해."
-2. "공개 미리보기에서 콘솔 오류를 전부 알려 줘. CSP 때문에 막힌 것이 Enter 자체 스크립트라면, 그 출처만 CSP에 더해 줘."
-3. "데모 클립(Try the demo clip)을 눌렀을 때 영상이 재생되고 타임라인 막대가 나타나는지 확인해 줘."
-4. "#collection 화면에서 3D 링이 그려지는지 확인해 줘."
-5. "README 맨 위에 공개 주소와 브리지 실행 한 줄(`node bridge/shot-lexicon-bridge.mjs --origin <공개 주소>`)을 넣어 줘."
-6. 커스텀 도메인 연결.
+**전제: 이 리포가 GitHub에 있어야 한다**(공개/비공개는 주인이 정한다. 비공개면 Enter 화면에서 GitHub 연동을 주인이 직접 연결). 한 번에 다 시키지 않는다. 단계마다 미리보기로 확인하고 다음으로 간다. 이 과정이 그대로 Enter 빌드 기록이 된다.
+모든 단계 앞에 붙일 공통 문장: "빌드 도구 없이 ES 모듈 정적 파일로 만든다. 리포의 해당 파일을 기준으로 하고, 거기 있는 값·문구·임계값을 바꾸지 마. UI 글자는 영어."
+
+1. **뼈대와 디자인**: "리포 `app/index.html`, `app/style.css`, `app/icons/`를 기준으로 화면 뼈대를 만들어 줘. 위 막대, 왼쪽(Viewer·Transport·타임라인·RGB parade·Your lexicon), 오른쪽(Techniques in this clip), Collection 화면, 수동 분석 dialog. CSP 메타도 그대로."
+2. **업로드와 컷 찾기**: "`app/detect.js`를 그대로 가져와 업로드(드롭·파일·데모 버튼) → 로딩 막 → 샘플링 → 샷 나누기를 연결해 줘. 60초·200MB·40샷 제한. 데모는 `app/demo/demo.mp4`, `demo.json`."
+3. **타임라인과 재생**: "`app/app.js`의 timeline·playback 부분처럼, 재생 헤드가 닿으면 막대가 튀어나와 자라고, 한 레인에서 겹치면 아래 줄로 쌓이고, 컷은 눈금으로. 이전/다음 샷, 구간 반복, 스페이스 재생."
+4. **사전과 두 갈래**: "`app/vocab.js`와 `app/vocab-data.js`를 그대로 가져와 카드 목록(All/New/Learned), 카드 펼침(근거·프롬프트 복사·Mark as learned·Loop it·출처 링크), Film & drama / Motion design 전환을 만들어 줘."
+5. **AI 연결**: "`app/providers.js`를 그대로 가져와 Connect AI 팝오버(브리지 코드·API 키·수동)와 영상 아래 Analyze 버튼, 분석 진행 상자를 연결해 줘. 이미지 만들기와 분석을 겹치는 `startSheets`/`sheetsFor` 흐름을 지켜. AI 호출에 Enter 크레딧을 쓰지 마."
+6. **학습 기록과 퀴즈**: "`app/progress.js`를 가져와 수집·학습·연속 일수·레벨을 위 막대에 보여 주고, Quiz me(영상 위 4지선다, 20초, 키 1–4)를 `app.js` 퀴즈 부분대로 만들어 줘."
+7. **3D 컬렉션**: "`app/collection.js`와 `app/vendor/three.module.min.js`로 #collection 회전 링을 만들어 줘. My collection / All terms, 레인 탭, 판을 누르면 그 기법을 쓴 내 클립 구간 띠."
+8. **공개와 도메인**: "공개하고 콘솔 오류를 전부 알려 줘. CSP에 막힌 것이 Enter 자체 스크립트면 그 출처만 더해 줘. README 맨 위에 공개 주소와 `node bridge/shot-lexicon-bridge.mjs --origin <공개 주소>`를 적어 줘." 그다음 커스텀 도메인.
+
+단계가 끝날 때마다 12절 검사 중 해당 항목을 미리보기에서 확인한다. Enter 결과가 리포 코드와 다르게 움직이면 리포 파일을 다시 붙여 넣으라고 지시한다.
 
 ## 12. 내보내기 전 검사
 
@@ -275,3 +283,110 @@ Enter 에이전트는 클라우드 샌드박스에서 돌아 사용자 PC에 닿
 - 세로 영상: 미리보기·판·카드가 세로 모양을 유지한다.
 - 화면 폭 390px에서 겹침 없음.
 - 공개본에 키·이름·개인 경로가 없는지 `grep`.
+
+---
+
+## 부록 A. 고정 목록 원문 (`app/vocab.js`)
+
+```js
+export const SLOTS = {
+  size: ['ews', 'ws', 'fs', 'ms', 'mcu', 'cu', 'ecu', 'insert'],
+  angle: ['eye-level', 'high-angle', 'low-angle', 'birds-eye', 'worms-eye', 'ground-level-shot', 'hip-level-shot'],
+};
+export const slotOf = id => Object.keys(SLOTS).find(k => SLOTS[k].includes(id));
+export const CUES = {
+  ews: 'people are tiny, under about a quarter of the frame height; the place is the subject',
+  ws: 'the whole body is visible with plenty of space around it; the body is well under the frame height',
+  fs: 'the whole body, head to feet, fills most of the frame height',
+  ms: 'the body is cut between the knees and the waist',
+  mcu: 'the body is cut at the chest or upper arms',
+  cu: 'head and shoulders; the face fills much of the frame',
+  ecu: 'only part of a face (eyes, mouth) fills the frame',
+  insert: 'an object or hands shown as a detail; no face is the subject',
+  'eye-level': 'the camera is about at the subject\'s eye height and looks level',
+  'high-angle': 'the camera is above the subject and looks down at a slant',
+  'low-angle': 'the camera is below the subject and looks up at a slant',
+  'birds-eye': 'the camera looks straight down from directly above',
+  'worms-eye': 'the camera looks almost straight up from the ground',
+  'ground-level-shot': 'the lens sits near the ground and looks level across it',
+  'hip-level-shot': 'the camera is at hip height and looks level',
+};
+// techniques only the sound track shows; the AI sees still frames, so it is never asked for them
+export const AUDIO_ONLY = ['j-cut', 'l-cut'];
+// 2026-12-10 owner: names coined by one source collection that no film or design text uses, so a model can only guess
+// at them from the name. They stay in the dictionary for learning; the AI is not offered them. No model chose any of
+// them in the four-model varkas film runs (the style and motion graphics ones were not offered there).
+export const AI_SKIP = [
+  // transitions and edits
+  'pov-glance-object-reaction', 'letter-counter-portal', 'letterform-to-graphic', 'three-shot-action-cut',
+  'wide-close-wide-cut', 'wright-quick-cut-montage', 'line-carry-transition', 'motion-relay-transition',
+  'prism-refraction-transition', 'mechanical-aperture-transition', 'live-to-drawn-transition',
+  'panel-expand-transition', 'grid-flash-mosaic',
+  // camera
+  'impossible-camera-move', 'cursor-zoom-tour', 'surface-skim', 'perspective-screen-glide', 'roll-to-level', 'tilt-to-top-down',
+  // composition and staging
+  'halo-framing', 'maximalist-pattern-frame', 'one-vs-many-fight', 'pass-through-strike', 'wall-kick-off', 'skid-stop',
+  'surround-formation', 'back-to-back-stance', 'circular-grappling-choreography', 'foreground-background-swap', 'rising-into-frame',
+  // effects
+  'local-inversion-windows', 'smear-multiples', 'ingredient-orbit',
+  // style
+  'static-mad', 'dossier-classified', 'retro-space-archive', 'palace-glamour', 'tech-particle', 'acid-graphic',
+  'hand-drawn-variety-title', 'dark-pop-glitch', 'hybrid-3d-painted',
+  // motion graphics
+  'type-scale-ladder', 'split-line-type-assembly', '3d-type-corridor', 'echo-clones', 'flyline-arc', 'glow-orbs', 'red-string-connection',
+];
+```
+
+## 부록 B. AI 지시문 원문 (`app/providers.js`)
+
+`vocabText()`는 후보 id를 카테고리별로 `[cat: Name]\nid (English name); id (English name: meaning); ...` 형태로 늘어놓는다.
+
+```js
+const KNOWN = ['core', 'mp'];
+const entry = v => KNOWN.includes(v.src) || !v.me ? `${v.id} (${v.en})` : `${v.id} (${v.en}: ${v.me.replace(/\.$/, '')})`;
+function vocabText() {
+  const by = {};
+  ALLOWED.filter(v => !slotOf(v.id)).forEach(v => (by[v.cat] ??= []).push(entry(v)));
+  return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].en}]\n` + l.join('; ')).join('\n\n');
+}
+const cine = d => d !== 'motion';
+const schemaOf = d => cine(d) ? CINEMA_SCHEMA
+  : { type: 'object', additionalProperties: false, required: ['labels'], properties: { labels: CINEMA_SCHEMA.properties.labels } };
+const FORMAT_M = '{"labels":[{"id":"kinetic-type","start":0,"end":3.2,"conf":0.8,"why":"..."}]}';
+const formatOf = d => cine(d) ? FORMAT : FORMAT_M;
+const WHAT = d => cine(d) ? 'film technique' : 'motion design technique';
+const OTHER = d => cine(d) ? 'camera moves, composition, staging, lens, lighting, color/look, effects' : 'camera moves, motion graphics, UI motion, visual style';
+// the id lists for this world: cinema has fixed size/angle slots, motion design has labels only
+const idBlock = d => cine(d) ? `${slotsText()}\n\nOther ids, for "labels" only:\n${vocabText()}` : `Use only these ids, in "labels":\n${vocabText()}`;
+export function shotPrompt(shot, d = 'cinema') {
+  useDomain(d);
+  return `You label ${WHAT(d)} in one shot of a video.
+The image is a 3x2 contact sheet of 6 frames from this shot in time order (left to right, top to bottom). Each cell shows its frame number and time in seconds: ${shot.sheetTimes.join(', ')}.
+Shot ${shot.index}: ${shot.start.toFixed(2)}s to ${shot.end.toFixed(2)}s.
+Measured global image motion (positive dx = content moves right, positive dy = content moves down, px per second at 64 px width): dx=${shot.motion.dx}, dy=${shot.motion.dy}. Use it to tell pan/truck/tilt apart; it cannot see zoom or orbit.
+
+${idBlock(d)}
+
+Rules:
+${cine(d) ? '- "size" and "angle" each hold exactly one id for the whole shot. Never put a size or angle id in "labels".\n' : ''}- Add ids (${OTHER(d)}) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
+- tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
+- conf is 0 to 1. why is one short English sentence naming what in the frames shows it.
+- Never guess motion you cannot see across frames; if nothing moves, use static.`;
+}
+const FORMAT = '{"size":{"id":"ms","conf":0.8,"why":"..."},"angle":{"id":"eye-level","conf":0.8,"why":"..."},"labels":[{"id":"dolly-in","start":0,"end":3.2,"conf":0.8,"why":"..."}]}';
+function slotsText() {
+  return `"size" — how big the main subject is (the person or thing the shot is about). Judge the framing that holds longest; if it changes steadily, judge the middle frames. Pick exactly one:\n${listOf('size')}\n\n"angle" — how high the camera is relative to the subject. Pick exactly one:\n${listOf('angle')}\nWhere the camera looks from (over a shoulder, from behind, from the side) and shot types such as two-shot are labels, not size or angle.`;
+}
+export function manualPrompt(shots, d = 'cinema') {
+  useDomain(d);
+  const head = `You label ${WHAT(d)}. I attached ${shots.length} contact-sheet images named shot01.jpg, shot02.jpg, ... Each is a 3x2 grid of 6 frames from one shot in time order, with frame times printed in each cell.
+
+${idBlock(d)}
+
+For every shot ${cine(d) ? 'fill "size" and "angle" with exactly one id each for the whole shot; never put a size or angle id in "labels". Add other ids' : 'add ids'} (${OTHER(d)}) to "labels" only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
+Return only JSON: {"shots":[{"shot":1,${formatOf(d).slice(1)}]}
+
+Shots:`;
+  return head + '\n' + shots.map(s => `shot${String(s.index).padStart(2, '0')}.jpg = shot ${s.index}, ${s.start.toFixed(2)}s–${s.end.toFixed(2)}s, frame times ${s.sheetTimes.join(', ')}, motion dx=${s.motion.dx} dy=${s.motion.dy}`).join('\n');
+}
+```

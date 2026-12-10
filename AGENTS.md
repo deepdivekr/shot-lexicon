@@ -9,7 +9,7 @@
 | `AGENTS.md` | 규칙·작업 순서 |
 | `HANDOFF.md` | 진행 상황 |
 | `docs/SPEC.md` | 최신판 제품 설계서 (이것만 보고 다시 만들 수 있게) |
-| 홈 리포 `wiki/enter-pro-shot-lexicon-design.md` | 설계안 (구조·제약·Enter 배포) |
+| 홈 리포 `wiki/enter-pro-shot-lexicon-design.md` | 첫 설계안(12-09, React SPA 가정). `docs/SPEC.md`가 대신한다 |
 
 ## 핵심 결정
 - 12-09 설계: 서버 없는 정적 앱. 영상은 브라우저 밖으로 안 나감. 사용자가 고른 AI에 축소 프레임만 보냄.

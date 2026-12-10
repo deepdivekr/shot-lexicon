@@ -39,8 +39,8 @@ export const CUES = {
 // techniques only the sound track shows; the AI sees still frames, so it is never asked for them
 export const AUDIO_ONLY = ['j-cut', 'l-cut'];
 // 2026-12-10 owner: names coined by one source collection that no film or design text uses, so a model can only guess
-// at them from the name. They stay in the dictionary for learning; the AI is not offered them. None was ever chosen
-// in the four-model varkas runs.
+// at them from the name. They stay in the dictionary for learning; the AI is not offered them. No model chose any of
+// them in the four-model varkas film runs (the style and motion graphics ones were not offered there).
 export const AI_SKIP = [
   // transitions and edits
   'pov-glance-object-reaction', 'letter-counter-portal', 'letterform-to-graphic', 'three-shot-action-cut',
