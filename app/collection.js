@@ -1,5 +1,6 @@
-// Collection: every term is a plate on a rotating ring (three.js). Collected plates are lit and
-// carry a frame from the learner's own video; locked plates are frosted and show only their number.
+// Collection: plates on a rotating ring (three.js).
+// "My collection" holds only the techniques found in the learner's analyzed clips, each with a frame from that clip.
+// "All terms" is the full lexicon: owned plates are lit, the rest are frosted and show only their number.
 import * as THREE from './vendor/three.module.min.js';
 import { VOCAB, CATS, LANES, LANE_KEYS, SRC } from './vocab.js';
 import * as PG from './progress.js';
@@ -8,12 +9,14 @@ const $ = id => document.getElementById(id);
 const NO = Object.fromEntries(VOCAB.map((v, i) => [v.id, i + 1]));
 const pad = n => String(n).padStart(3, '0');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
 const LANE_COLOR = ['#2fa595', '#c4913c', '#4479c4', '#6b9a6f', '#b8664c'];
+const laneOf = v => CATS[v.cat].lane;
 
 let R, scene, camera, ring, plates = [], raf = 0, ctx = null, built = false;
-let lane = 0, angle = 0, target = 0, vel = 0, dragging = false, lastX = 0, moved = 0, focus = 0;
+let mode = 'mine', lane = -1, angle = 0, target = 0, vel = 0, dragging = false, lastX = 0, moved = 0, focus = 0;
 let pics = {};
-const W = 1.0, H = 0.7, PER_ROW = 56;
+const W = 1.0, H = 0.7, GAP = 0.14, PER_ROW = 56;
 
 function setup() {
   const canvas = $('ring');
@@ -25,7 +28,6 @@ function setup() {
   camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
   const spot = new THREE.SpotLight(0xffd9a0, 60, 30, 0.7, 0.6); spot.position.set(0, 10, 4); scene.add(spot);
-  // floor: a soft pool of light
   const fc = document.createElement('canvas'); fc.width = fc.height = 256;
   const g = fc.getContext('2d'), grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
   grd.addColorStop(0, 'rgba(70,74,72,.9)'); grd.addColorStop(.55, 'rgba(30,33,34,.6)'); grd.addColorStop(1, 'rgba(11,13,14,0)');
@@ -66,7 +68,7 @@ function size() {
 // ---- plate faces drawn on canvas ----
 function face(v, got, img) {
   const c = document.createElement('canvas'); c.width = 320; c.height = 224;
-  const g = c.getContext('2d'), col = LANE_COLOR[CATS[v.cat].lane];
+  const g = c.getContext('2d'), col = LANE_COLOR[laneOf(v)];
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   if (got) {
     rr(0, 0, 320, 224, 18); g.fillStyle = '#1b1f21'; g.fill();
@@ -76,7 +78,7 @@ function face(v, got, img) {
     let name = v.en; while (g.measureText(name).width > 290 && name.length > 4) name = name.slice(0, -2);
     if (name !== v.en) name += '…';
     g.fillText(name, 14, 14);
-    g.strokeStyle = 'rgba(242,169,59,.85)'; g.lineWidth = 4; rr(2, 2, 316, 220, 17); g.stroke();
+    g.strokeStyle = PG.isLearned(v.id) ? 'rgba(242,169,59,.9)' : col; g.lineWidth = 4; rr(2, 2, 316, 220, 17); g.stroke();
   } else {
     rr(0, 0, 320, 224, 18); g.fillStyle = 'rgba(52,58,62,.55)'; g.fill();
     g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 2; rr(2, 2, 316, 220, 16); g.stroke();
@@ -87,106 +89,122 @@ function face(v, got, img) {
   return t;
 }
 
-function laneTerms(li) { return VOCAB.filter(v => CATS[v.cat].lane === li); }
+const mine = () => VOCAB.filter(v => PG.isCollected(v.id));
+function terms() {
+  if (mode === 'mine') {
+    const at = id => PG.collectedInfo(id)?.at || 0;
+    return mine().filter(v => lane < 0 || laneOf(v) === lane).sort((a, b) => at(b.id) - at(a.id));   // newest first
+  }
+  return VOCAB.filter(v => laneOf(v) === lane)
+    .sort((a, b) => PG.isCollected(b.id) - PG.isCollected(a.id) || NO[a.id] - NO[b.id]);
+}
 
 function build() {
-  for (const p of plates) { ring.remove(p.mesh); p.mesh.material.forEach?.(m => m.map?.dispose()); p.mesh.geometry.dispose(); }
+  for (const p of plates) { ring.remove(p.mesh); p.mesh.material.forEach(m => m.map?.dispose()); }
   plates = [];
-  const list = laneTerms(lane);
-  // collected first so the front of the ring is lit, then the rest in lexicon order
-  list.sort((a, b) => PG.isCollected(b.id) - PG.isCollected(a.id) || NO[a.id] - NO[b.id]);
-  const rows = Math.ceil(list.length / PER_ROW), per = Math.ceil(list.length / rows);
-  const radius = Math.max(4.2, per * (W + 0.14) / (2 * Math.PI));
+  const list = terms();
+  const rows = Math.max(1, Math.ceil(list.length / PER_ROW)), per = Math.max(1, Math.ceil(list.length / rows));
+  const radius = Math.max(4.2, per * (W + GAP) / (2 * Math.PI));
+  // a few plates sit side by side at the front; many wrap all the way round
+  const s = Math.min((W + GAP) / radius * 1.02, Math.PI * 2 / per) === Math.PI * 2 / per ? Math.PI * 2 / per : (W + GAP) / radius * 1.02;
   const geo = new THREE.BoxGeometry(W, H, 0.035);
   list.forEach((v, i) => {
-    const row = Math.floor(i / per), k = i % per, a = -k / per * Math.PI * 2;
+    const row = Math.floor(i / per), k = i % per, a = -k * s;
     const got = PG.isCollected(v.id);
     const edge = new THREE.MeshStandardMaterial({ color: got ? 0x6b4a1c : 0x23292c, roughness: .5, metalness: .3 });
     const front = new THREE.MeshStandardMaterial({ map: face(v, got, null), transparent: !got, roughness: got ? .45 : .9, metalness: 0,
       emissive: got ? 0x2a1a06 : 0x000000 });
     const mesh = new THREE.Mesh(geo, [edge, edge, edge, edge, front, edge]);
-    const y = row * (H + 0.18);
-    mesh.position.set(Math.sin(a) * radius, y, Math.cos(a) * radius);
+    mesh.position.set(Math.sin(a) * radius, row * (H + 0.18), Math.cos(a) * radius);
     mesh.rotation.y = a;
     ring.add(mesh);
-    const p = { v, got, mesh, a, row, k, per };
-    plates.push(p);
+    plates.push({ v, mesh, a, row });
     if (got && pics[v.id]) { const img = new Image(); img.onload = () => { front.map.dispose(); front.map = face(v, true, img); front.needsUpdate = true; }; img.src = pics[v.id]; }
   });
   ring.position.y = 0.1;
-  const dist = radius + 4.6 + rows * 0.4;
-  camera.position.set(0, 1.25 + rows * 0.25, dist); camera.lookAt(0, 0.1, radius * 0.35);
+  camera.position.set(0, 1.25 + rows * 0.25, radius + 4.6 + rows * 0.4); camera.lookAt(0, 0.1, radius * 0.35);
   focus = 0; angle = target = 0; vel = 0;
-  tabs(); progress(); detail();
+  $('plate').hidden = !plates.length; $('rPrev').parentElement.hidden = plates.length < 2;
+  modes(); tabs(); progress(); detail();
 }
 
+// rotate so a plate faces the camera, the short way round
+function turnTo(a) { let d = -a - target; d = ((d + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI; target += d; }
 function goTo(i) {
   if (!plates.length) return;
-  const per = plates[0].per;
-  i = ((i % plates.length) + plates.length) % plates.length;
-  const p = plates[i];
-  // rotate so this plate faces the camera, the short way round
-  let want = -p.a, d = want - target;
-  d = ((d + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
-  target += d; focus = i; vel = 0;
-  detail();
-  void per;
+  focus = ((i % plates.length) + plates.length) % plates.length; vel = 0;
+  turnTo(plates[focus].a); detail();
 }
 function snap() {
   if (!plates.length) return;
-  const per = plates[0].per, step = Math.PI * 2 / per;
-  target = Math.round(target / step) * step;
-  let k = Math.round(-target / step) % per; k = (k + per) % per;
-  const row = plates[focus]?.row || 0;
-  const idx = plates.findIndex(p => p.k === k && p.row === row);
-  if (idx >= 0 && idx !== focus) { focus = idx; detail(); }
+  const row = plates[focus].row, dist = a => { const d = ((-a - target) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; return Math.abs(d); };
+  let best = focus;
+  plates.forEach((p, i) => { if (p.row === row && dist(p.a) < dist(plates[best].a)) best = i; });
+  if (best !== focus) { focus = best; detail(); }
+  turnTo(plates[focus].a);
 }
 
 function loop() {
   raf = requestAnimationFrame(loop);
-  if (!dragging) { angle += (target - angle) * 0.09; if (Math.abs(target - angle) < 0.0005) target += 0.0006; }
-  else angle += (target - angle) * 0.5;
+  angle += (target - angle) * (dragging ? 0.5 : 0.09);
   ring.rotation.y = angle;
-  plates.forEach((p, i) => {
-    const s = i === focus ? 1.0 : 1;   // the focused plate is shown large in HTML; keep its slot quiet
-    p.mesh.scale.setScalar(s);
-    const lift = i === focus ? 0.12 : 0;
-    p.mesh.position.y += ((p.row * (H + 0.18) + lift) - p.mesh.position.y) * 0.15;
-  });
+  plates.forEach((p, i) => { const y = p.row * (H + 0.18) + (i === focus ? 0.12 : 0); p.mesh.position.y += (y - p.mesh.position.y) * 0.15; });
   R.render(scene, camera);
 }
 
+function modes() {
+  $('cmode').innerHTML = `<button class="${mode === 'mine' ? 'on' : ''}" data-m="mine">My collection <span class="tc">${PG.collectedCount()}</span></button>`
+    + `<button class="${mode === 'all' ? 'on' : ''}" data-m="all">All terms <span class="tc">${VOCAB.length}</span></button>`;
+  $('cmode').querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (mode === b.dataset.m) return; mode = b.dataset.m; lane = mode === 'mine' ? -1 : Math.max(lane, 0); build();
+  });
+}
 function tabs() {
-  $('ctabs').innerHTML = LANES.map((n, i) => `<button class="${i === lane ? 'on' : ''}" data-i="${i}">${n}</button>`).join('');
+  const own = mine(), cnt = li => own.filter(v => laneOf(v) === li).length;
+  const items = mode === 'mine' ? [[-1, 'All', own.length], ...LANES.map((n, i) => [i, n, cnt(i)])] : LANES.map((n, i) => [i, n, null]);
+  $('ctabs').innerHTML = items.map(([i, n, c]) => `<button class="${i === lane ? 'on' : ''}" data-i="${i}"${c === 0 && i >= 0 ? ' disabled' : ''}>${n}${c != null ? ` <span class="tc">${c}</span>` : ''}</button>`).join('');
   $('ctabs').querySelectorAll('button').forEach(b => b.onclick = () => { lane = +b.dataset.i; build(); });
+  $('ctabs').hidden = mode === 'mine' && !own.length;
 }
 function progress() {
-  const list = laneTerms(lane), n = list.filter(v => PG.isCollected(v.id)).length;
-  $('cMeter').style.width = `${100 * n / list.length}%`;
-  $('cMeter').style.background = `linear-gradient(90deg, ${LANE_COLOR[lane]}, var(--amber-2))`;
-  $('cText').textContent = `${LANES[lane]}: ${n} of ${list.length} collected`;
-  const all = PG.collectedCount();
-  $('collTotal').textContent = `${all} of ${VOCAB.length} collected · level ${PG.level()}`;
-  $('collSub').textContent = all ? 'Every plate you own was learned from one of your clips.' : 'Learn a term in a clip or win it in a quiz to light up its plate.';
+  const own = PG.collectedCount(), learned = PG.learnedCount();
+  $('collTotal').textContent = `${own} collected · ${learned} learned · level ${PG.level()}`;
+  if (mode === 'mine') {
+    $('collSub').textContent = own ? 'Every technique found in the clips you analyzed. Learn one to edge its plate in amber.' : '';
+    $('cMeter').style.width = `${own ? 100 * learned / own : 0}%`;
+    $('cMeter').style.background = 'linear-gradient(90deg, #e3962a, var(--amber-2))';
+    $('cText').textContent = own ? `${learned} of ${own} learned` : '';
+  } else {
+    const list = terms(), n = list.filter(v => PG.isCollected(v.id)).length;
+    $('collSub').textContent = 'The whole lexicon. Plates you have found in your clips are lit.';
+    $('cMeter').style.width = `${100 * n / list.length}%`;
+    $('cMeter').style.background = `linear-gradient(90deg, ${LANE_COLOR[lane]}, var(--amber-2))`;
+    $('cText').textContent = `${LANES[lane]}: ${n} of ${list.length} found`;
+  }
+  $('cEmpty').hidden = !(mode === 'mine' && !own);
+  $('cMeter').parentElement.parentElement.hidden = !$('cText').textContent;
+  $('collHint').hidden = !plates.length;
 }
 
 let swapT;
 function detail() {
   const p = plates[focus]; if (!p) return;
-  const el = $('plate'), v = p.v, got = PG.isCollected(v.id);
+  const el = $('plate'), v = p.v, got = PG.isCollected(v.id), learned = PG.isLearned(v.id), info = PG.collectedInfo(v.id);
   el.classList.add('swap');
   clearTimeout(swapT);
   swapT = setTimeout(() => {
     el.className = 'plate' + (got ? '' : ' locked');
-    el.style.setProperty('--c', `var(--${LANE_KEYS[lane]})`);
+    el.style.setProperty('--c', `var(--${LANE_KEYS[laneOf(v)]})`);
     const inClip = ctx?.clip?.labels.find(l => l.id === v.id && !l.tick);
-    el.innerHTML = `<span class="no tc">No. ${pad(NO[v.id])} / ${VOCAB.length}</span><span class="tag">${got ? 'Collected' : 'Locked'}</span>
-      <h2>${got ? esc(v.en) : esc(v.en)}</h2>
-      <div class="pic">${got && pics[v.id] ? `<img alt="">` : inClip ? '<video muted playsinline autoplay loop></video>' :
-        `<div class="lockfog"><b>${got ? 'Collected' : 'Not collected yet'}</b><span>${got ? 'Open a clip that uses it to see it again.' : 'Find it in one of your clips, then learn it or win it in a quiz.'}</span></div>`}</div>
+    el.innerHTML = `<span class="no tc">No. ${pad(NO[v.id])} / ${VOCAB.length}</span><span class="tag">${learned ? 'Learned' : got ? 'Collected' : 'Not found yet'}</span>
+      <h2>${esc(v.en)}</h2>
+      <div class="pic">${got && pics[v.id] ? '<img alt="">' : inClip ? '<video muted playsinline autoplay loop></video>' :
+        `<div class="lockfog"><b>Not found yet</b><span>Analyze a clip that uses it and it joins your collection.</span></div>`}</div>
+      ${info?.clip ? `<div class="found tc">Found in ${esc(info.clip)} at ${fmt(info.t || 0)}</div>` : ''}
       <p>${esc(v.me || v.m)}</p>
-      <div class="acts"><span class="chip" style="--c:${LANE_COLOR[lane]}">${esc(CATS[v.cat].en)}</span>
-        ${inClip ? '<button class="key sm amber" id="plStudy">Study it in your clip</button>' : ''}
+      <div class="acts"><span class="chip" style="--c:${LANE_COLOR[laneOf(v)]}">${esc(CATS[v.cat].en)}</span>
+        ${got && !learned ? '<button class="key sm amber" id="plLearn">Mark as learned</button>' : ''}
+        ${inClip ? '<button class="key sm" id="plStudy">Study it in your clip</button>' : ''}
         ${SRC[v.src] ? `<a class="key sm ghost" target="_blank" rel="noopener" href="${esc(SRC[v.src].url(v.mp))}">${v.src === 'mp' ? 'Animated example' : 'Source'}</a>` : ''}</div>`;
     const img = el.querySelector('img'); if (img) img.src = pics[v.id];
     const vid = el.querySelector('video');
@@ -196,6 +214,7 @@ function detail() {
       vid.play().catch(() => {});
     }
     el.querySelector('#plStudy')?.addEventListener('click', () => ctx.onStudy(v.id));
+    el.querySelector('#plLearn')?.addEventListener('click', () => { PG.learn(v.id, 'mark'); ctx.onLearn?.(); const f = focus; build(); goTo(f); });
     el.classList.remove('swap');
   }, 180);
 }

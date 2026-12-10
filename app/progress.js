@@ -1,28 +1,41 @@
 // Learning progress, kept only in this browser (no server, no account).
-// collected: terms the learner owns (quiz answered right, or marked as learned).
+// collected: every technique found in one of the learner's analyzed clips (with where it was found).
+// learned: techniques the learner has mastered (quiz answered right, or marked as learned).
 // Plate pictures (a frame from the learner's own video) live in IndexedDB.
 const KEY = 'sl-progress';
-const blank = () => ({ collected: {}, quiz: { right: 0, total: 0, byCat: {} }, days: [], studied: {} });
+const blank = () => ({ collected: {}, learned: {}, quiz: { right: 0, total: 0, byCat: {} }, days: [], studied: {} });
 let P;
 try { P = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { P = blank(); }
+if (!localStorage.getItem(KEY + ':v2')) {   // before v2, "collected" meant learned
+  for (const [id, c] of Object.entries(P.collected)) if (c.how !== 'found') P.learned[id] ??= c;
+  try { localStorage.setItem(KEY + ':v2', '1'); } catch {}
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch { /* storage full or blocked */ } };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const touch = () => { const t = today(); if (P.days.at(-1) !== t) { P.days.push(t); P.days = P.days.slice(-400); } };
 
 export const isCollected = id => !!P.collected[id];
+export const collectedInfo = id => P.collected[id];
 export const collectedIds = () => Object.keys(P.collected);
 export const collectedCount = () => collectedIds().length;
-export const level = () => 1 + Math.floor(collectedCount() / 10);
-export const levelProgress = () => (collectedCount() % 10) / 10;
+export const isLearned = id => !!P.learned[id];
+export const learnedCount = () => Object.keys(P.learned).length;
+export const level = () => 1 + Math.floor((collectedCount() + 2 * learnedCount()) / 10);
 export const quizStats = () => P.quiz;
 
-export function collect(id, how) {
+// a technique was found in a clip: it joins the collection (first find is kept)
+export function found(id, meta) {
   const fresh = !P.collected[id];
-  if (fresh) P.collected[id] = { at: Date.now(), how };
+  if (fresh) { P.collected[id] = { at: Date.now(), how: 'found', ...meta }; touch(); save(); }
+  return fresh;
+}
+export function learn(id, how) {
+  const fresh = !P.learned[id];
+  if (fresh) P.learned[id] = { at: Date.now(), how };
+  P.collected[id] ??= { at: Date.now(), how };
   touch(); save();
   return fresh;
 }
-export function uncollect(id) { delete P.collected[id]; save(); }
 
 export function answer(id, cat, ok) {
   P.quiz.total++; if (ok) P.quiz.right++;
@@ -47,6 +60,9 @@ const db = () => dbp ??= new Promise((res, rej) => {
   r.onupgradeneeded = () => r.result.createObjectStore('plates');
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
+export async function hasPlate(id) {
+  try { const d = await db(); return await new Promise(res => { const r = d.transaction('plates').objectStore('plates').count(id); r.onsuccess = () => res(r.result > 0); r.onerror = () => res(false); }); } catch { return false; }
+}
 export async function savePlate(id, dataUrl) {
   try { const d = await db(); d.transaction('plates', 'readwrite').objectStore('plates').put(dataUrl, id); } catch { /* optional */ }
 }

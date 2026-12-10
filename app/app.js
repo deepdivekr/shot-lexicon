@@ -91,7 +91,7 @@ $('demo').onclick = async e => {
   }
   labelsChanged();
   status('Demo: the app found the cuts and fades; the camera and look labels were written in advance.', 1);
-  await makeThumbs(namedTerms()); renderList();
+  await makeThumbs(namedTerms()); renderList(); recordFound();
   demoLoading = false; setLoading(false); seek(0);
   status('Demo: the app found the cuts and fades; the camera and look labels were written in advance.', 1);
   player.muted = true; player.play().catch(() => {});
@@ -103,7 +103,7 @@ async function load(file, title) {
   if (S.src) URL.revokeObjectURL(S.src);
   S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size;
   S.title = title || file.name.replace(/\.[^.]+$/, '');
-  thumbs.clear(); cardCache.clear();
+  thumbs.clear(); cardCache.clear(); S.newAtLoad = new Set();
   Object.assign(S, { shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
   closeQuiz();
   player.src = S.src;
@@ -128,7 +128,7 @@ async function load(file, title) {
   $('clipMeta').textContent = `${fmtShort(S.duration)} · ${shots.length} shots`;
   $('tDur').textContent = fmt(S.duration);
   labelsChanged();
-  if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); setLoading(false); seek(0); status(namedTerms().length ? `${shots.length} shots found. Press play.` : `${shots.length} shots found. Connect AI to name the techniques in them.`, 1); }
+  if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); recordFound(); setLoading(false); seek(0); status(namedTerms().length ? `${shots.length} shots found. Press play.` : `${shots.length} shots found. Connect AI to name the techniques in them.`, 1); }
 }
 const cacheKey = f => `sl-res:${f.name}:${f.size}`;
 // shot images are only needed when an AI looks at the clip, so they are made then, not on load
@@ -136,7 +136,7 @@ async function ensureSheets() {
   if (S.shots.every(s => s.sheet)) return;
   const work = document.createElement('video'); work.muted = true; work.src = S.src;
   await new Promise(r => { work.onloadeddata = r; });
-  for (const s of S.shots) { if (!s.sheet) s.sheet = await contactSheet(work, s); status(`Making shot images… ${s.index}/${S.shots.length}`, s.index / S.shots.length); }
+  for (const s of S.shots) { if (!s.sheet) s.sheet = await contactSheet(work, s); status(`Making shot images… ${s.index}/${S.shots.length}`, s.index / S.shots.length); if (S.busy) busy({ ...S.busy, line: `Making one image per shot… ${s.index} of ${S.shots.length}`, p: s.index / S.shots.length }); }
   work.removeAttribute('src'); work.load();
 }
 
@@ -151,7 +151,7 @@ function addLabels(shot, labels, src) {
 }
 function labelsChanged() {
   S.labels.forEach((l, i) => { l.i = i; });
-  S.newAtLoad = new Set(terms().filter(id => !PG.isCollected(id)));
+  for (const id of terms()) if (!PG.isCollected(id)) S.newAtLoad.add(id);   // new to the collection because of this clip
   buildTimeline(); reveal(true); renderList(); renderMine(); renderStats();
 }
 // unique term ids in this clip, in time order
@@ -163,20 +163,26 @@ $('analyze').onclick = async () => {
   $('connPop').hidden = true;
   if (!S.shots.length) return status('Drop a clip first.');
   const provider = $('provider').value;
+  if (provider === 'bridge' && !$('key').value.trim()) return busy({ title: 'Type the pairing code first', line: 'Open Connect AI and type the 6-digit code the bridge printed.', bad: true });
+  busy({ title: 'Getting the clip ready for the AI', line: 'Making one image per shot…', p: 0 });
   await ensureSheets();
-  if (provider === 'manual') return openManual();
+  if (provider === 'manual') { busy(null); return openManual(); }
   const key = $('key').value.trim();
   const keep = () => { S.labels = S.labels.filter(l => l.src === 'local'); };
   if (provider === 'bridge') {
     if (!key) return status('Type the 6-digit pairing code the bridge printed.');
-    keep(); const results = []; let done = 0, fails = 0;
-    status(`Analyzing with your ${$('engine').value === 'claude' ? 'Claude Code' : 'Codex'}… 0/${S.shots.length} shots (6 per batch, 1–3 min each)`, 0);
+    const eng = ENGINE_NAME[$('engine').value];
+    keep(); const results = []; let done = 0, fails = 0, lastErr = '';
+    busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6. Each batch takes 1–3 minutes.`, p: 0 });
     await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim() }, S.shots, (batch, shotRes, err) => {
-      done += batch.length; if (err) fails += batch.length;
+      done += batch.length; if (err) { fails += batch.length; lastErr = err.message; }
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
+      busy({ title: `Your ${eng} is analyzing the clip`, line: `${done} of ${S.shots.length} shots done${fails ? ` · ${fails} failed` : ''}`, p: done / S.shots.length });
       status(`Analyzing… ${done}/${S.shots.length} shots${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-      labelsChanged(); makeThumbs(namedTerms()).then(renderList);
+      labelsChanged(); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
     });
+    if (fails === S.shots.length) busy({ title: 'The analysis failed', line: lastErr, bad: true });
+    else { busy(null); status(`Analysis finished: ${namedTerms().length} techniques named${fails ? `, ${fails} shots failed` : ''}.`, 1); }
     try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
     return;
   }
@@ -186,7 +192,7 @@ $('analyze').onclick = async () => {
   await analyzeShots({ provider, key, model: $('model').value }, S.shots, (shot, labels, err) => {
     done++; if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
     status(`Analyzing… ${done}/${S.shots.length}${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-    labelsChanged(); makeThumbs(namedTerms()).then(renderList);
+    labelsChanged(); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
   });
   try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
 };
@@ -200,7 +206,7 @@ $('applyManual').onclick = () => {
   try {
     S.labels = S.labels.filter(l => l.src === 'local');
     for (const r of parseManual($('answer').value)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'manual'); }
-    $('manual').close(); labelsChanged(); status('Pasted labels applied.'); makeThumbs(namedTerms()).then(renderList);
+    $('manual').close(); labelsChanged(); status('Pasted labels applied.'); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
   } catch (e) { $('manualErr').textContent = e.message; }
 };
 $('answer').oninput = () => { $('manualErr').textContent = ''; };
@@ -350,14 +356,14 @@ const TABS = [['all', 'All'], ['new', 'New'], ['learned', 'Learned']];
 function renderList() {
   const shown = new Set(S.labels.filter(l => S.revealed.has(l.i) && !l.tick).map(l => l.id));
   const all = namedTerms().filter(id => shown.has(id)), total = namedTerms().length;
-  const isNew = id => S.newAtLoad.has(id) && !PG.isCollected(id);
-  const counts = { all: all.length, new: all.filter(isNew).length, learned: all.filter(PG.isCollected).length };
+  const isNew = id => S.newAtLoad.has(id);
+  const counts = { all: all.length, new: all.filter(isNew).length, learned: all.filter(PG.isLearned).length };
   $('tabs').innerHTML = TABS.map(([k, t]) => `<button class="${S.tab === k ? 'on' : ''}" data-k="${k}">${t} ${counts[k]}</button>`).join('');
   $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { S.tab = b.dataset.k; renderList(); });
   $('found').textContent = S.shots.length ? `${all.length} of ${total} found` : '';
   const newFound = all.filter(id => S.newAtLoad.has(id)).length;
   $('clipNew').textContent = newFound ? `+${newFound} new terms` : '';
-  const ids = all.filter(id => S.tab === 'all' || (S.tab === 'new' ? isNew(id) : PG.isCollected(id)));
+  const ids = all.filter(id => S.tab === 'all' || (S.tab === 'new' ? isNew(id) : PG.isLearned(id)));
   const list = $('list');
   checkStudied();
   if (!S.shots.length) { list.innerHTML = `<div class="empty"><b>Nothing here yet</b>Drop a clip or try the demo. Every technique the clip uses lands here as the video plays.</div>`; return; }
@@ -369,7 +375,7 @@ function renderList() {
   if (!ids.length) { list.innerHTML = `<div class="empty"><b>${S.tab === 'all' ? 'Press play' : 'None in this tab'}</b>${S.tab === 'all' ? 'Techniques appear here the moment the video reaches them.' : ''}</div>`; return; }
   const selId = S.sel >= 0 ? S.labels[S.sel]?.id : null;
   const els = ids.map(id => {
-    const k = `${id}|${id === selId ? S.sel : ''}|${PG.isCollected(id)}|${thumbs.has(id)}`;
+    const k = `${id}|${id === selId ? S.sel : ''}|${PG.isLearned(id)}|${thumbs.has(id)}`;
     let el = cardCache.get(id);
     if (!el || el.dataset.k !== k) { el = card(id, id === selId); el.dataset.k = k; cardCache.set(id, el); }
     return el;
@@ -391,12 +397,43 @@ async function makeThumbs(ids) {
   }
   v.removeAttribute('src'); v.load();
 }
+// every named technique in an analyzed clip joins the collection, with its preview frame as the plate picture
+async function recordFound() {
+  let added = 0;
+  for (const id of namedTerms()) {
+    const l = S.labels.find(x => x.id === id && !x.tick);
+    if (PG.found(id, { clip: S.title, t: l.start, end: l.end })) added++;
+    if (thumbs.has(id) && !(await PG.hasPlate(id))) PG.savePlate(id, thumbs.get(id));
+  }
+  if (added) { renderStats(true); renderMine(); toast(`+${added} added to your collection`); }
+}
+// analysis progress shown at the top of the technique panel, with elapsed time
+const busyEl = Object.assign(document.createElement('div'), { className: 'busy', hidden: true });
+$('list').before(busyEl);
+let busyTimer;
+function busy(b) {
+  if (b && !S.busy) S.busyT0 = Date.now();
+  S.busy = b; clearInterval(busyTimer); busyEl.hidden = !b; if (!b) return;
+  const draw = () => {
+    const s = Math.round((Date.now() - S.busyT0) / 1000);
+    busyEl.className = 'busy' + (b.bad ? ' bad' : '');
+    busyEl.innerHTML = `<div class="bh"><i></i><b></b>${b.bad ? '' : `<span class="tc">${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</span>`}</div><p></p>${b.bad ? '<button class="key sm">Close</button>' : `<span class="meter"><i style="width:${Math.round((b.p || 0) * 100)}%"></i></span>`}`;
+    busyEl.querySelector('b').textContent = b.title; busyEl.querySelector('p').textContent = b.line;
+    busyEl.querySelector('button')?.addEventListener('click', () => busy(null));
+  };
+  draw(); if (!b.bad) busyTimer = setInterval(draw, 1000);
+}
+function toast(msg) {
+  const t = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
+  t.onclick = () => { location.hash = '#collection'; };
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
 function card(id, open) {
   const v = BY_ID[id], occ = S.labels.filter(l => l.id === id && !l.tick), l = occ[0];
   const el = document.createElement('article');
   el.className = 'card' + (open ? ' sel' : ''); el.dataset.id = id; el.style.setProperty('--c', laneVar(id));
   if (!S.shownCards.has(id)) { el.classList.add('enter'); S.shownCards.add(id); }
-  const got = PG.isCollected(id);
+  const got = PG.isLearned(id);
   el.innerHTML = `<div class="thumb"><img alt="" ${thumbs.has(id) ? `src="${thumbs.get(id)}"` : ''}><span class="tc"><i class="ic" style="--i:url(icons/ui-repeat.svg)"></i>${fmt(l.start)} – ${fmt(l.end)}</span></div>
     <div><div class="t"><h3>${esc(v.en)}</h3><span class="chip">${esc(CATS[v.cat].en)}</span>${l.src === 'local' ? '<span class="chip plain">auto</span>' : ''}${l.conf < 0.6 ? '<span class="chip plain">unsure</span>' : ''}
       ${got ? '<span class="learned"><i class="ic" style="--i:url(icons/ui-circle-check.svg)"></i>Learned</span>' : ''}</div>
@@ -440,31 +477,13 @@ function select(i, loop) {
 
 // ---------- learning: collect, stats, studied ----------
 function learn(id, how, cardEl) {
-  const fresh = PG.collect(id, how);
+  const fresh = PG.learn(id, how);
   if (fresh) {
-    grabPlate(id);
-    if (cardEl) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = 'COLLECTED'; cardEl.appendChild(s); }
+    if (cardEl) { const s = document.createElement('span'); s.className = 'stamp'; s.textContent = 'LEARNED'; cardEl.appendChild(s); }
   }
   setTimeout(() => { renderList(); renderMine(); }, cardEl ? 700 : 0);
   renderStats(true);
   return fresh;
-}
-// A frame from the learner's own video becomes the plate picture in the collection.
-const grab = document.createElement('video'); grab.muted = true;
-let grabQ = Promise.resolve();
-function grabPlate(id) {
-  const l = S.labels.find(x => x.id === id); if (!l || !S.src) return;
-  const src = S.src;
-  grabQ = grabQ.then(() => new Promise(res => {
-    const done = setTimeout(res, 4000);
-    grab.onseeked = () => {
-      const c = Object.assign(document.createElement('canvas'), { width: 384, height: 216 });
-      c.getContext('2d').drawImage(grab, 0, 0, 384, 216);
-      PG.savePlate(id, c.toDataURL('image/jpeg', 0.72)); clearTimeout(done); res();
-    };
-    const go = () => { grab.currentTime = (l.start + l.end) / 2; };
-    if (grab.src !== src) { grab.onloadedmetadata = go; grab.src = src; } else go();
-  }));
 }
 let lastStats = null;
 function renderStats(bump) {
@@ -491,7 +510,7 @@ function renderMine() {
 }
 function checkStudied() {
   const ids = namedTerms();
-  const done = ids.length > 0 && ids.every(PG.isCollected);
+  const done = ids.length > 0 && ids.every(PG.isLearned);
   const b = $('studied');
   if (!done) { b.hidden = true; return; }
   const q = PG.quizStats();
@@ -525,7 +544,7 @@ function startQuiz() {
   const pool = namedTerms();
   if (pool.length < 2) return status('The quiz needs at least two named techniques. Try the demo or connect AI.');
   pool.sort(() => Math.random() - 0.5);
-  pool.sort((a, b) => PG.isCollected(a) - PG.isCollected(b));   // not-yet-learned first
+  pool.sort((a, b) => PG.isLearned(a) - PG.isLearned(b));   // not-yet-learned first
   S.quiz = { list: pool.slice(0, 8), n: 0, right: 0, row: 0, fresh: 0 };
   S.loop = false; $('loopBtn').classList.remove('on');
   $('quiz').hidden = false; ask();
@@ -562,7 +581,7 @@ function pick(choice) {
   let fresh = false;
   if (ok) { Q.right++; Q.row++; fresh = learn(id, 'quiz'); if (fresh) Q.fresh++; } else Q.row = 0;
   const vd = document.createElement('div'); vd.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  vd.innerHTML = `<b>${ok ? (fresh ? 'Correct, added to your collection' : 'Correct') : choice ? `It's ${esc(v.en)}` : `Time's up. It's ${esc(v.en)}`}</b><span></span>`;
+  vd.innerHTML = `<b>${ok ? (fresh ? 'Correct, marked as learned' : 'Correct') : choice ? `It's ${esc(v.en)}` : `Time's up. It's ${esc(v.en)}`}</b><span></span>`;
   vd.querySelector('span').textContent = meaning(v);
   $('quiz').querySelector('.tray').prepend(vd);
   renderMine();
@@ -571,7 +590,7 @@ function pick(choice) {
 function summary() {
   const Q = S.quiz; Q.seg = null; player.pause();
   $('quiz').innerHTML = `<div></div><div class="sum"><span>Quiz finished</span><b>${Q.right} / ${Q.list.length}</b>
-    <span>${Q.fresh ? `+${Q.fresh} new plates in your collection` : 'No new plates this round'}</span>
+    <span>${Q.fresh ? `${Q.fresh} more ${Q.fresh === 1 ? 'technique' : 'techniques'} learned` : 'Nothing new learned this round'}</span>
     <div class="acts"><button class="key amber" id="qAgain">Quiz again</button><button class="key" id="qColl">Open collection</button><button class="key ghost" id="qDone">Back to study</button></div></div><div></div>`;
   $('qAgain').onclick = startQuiz; $('qDone').onclick = closeQuiz;
   $('qColl').onclick = () => { closeQuiz(); location.hash = '#collection'; };
@@ -600,7 +619,7 @@ async function route() {
   if (isColl) {
     player.pause();
     coll ??= await import('./collection.js');
-    coll.open({ clip: S.src ? { src: S.src, labels: S.labels } : null, onStudy: id => {
+    coll.open({ clip: S.src ? { src: S.src, labels: S.labels } : null, onLearn: () => { renderStats(true); renderMine(); renderList(); }, onStudy: id => {
       location.hash = '#study'; const l = S.labels.find(x => x.id === id && !x.tick); if (l) setTimeout(() => select(l.i, true), 50);
     } });
   } else coll?.close();

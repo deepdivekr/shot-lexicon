@@ -14,7 +14,7 @@ const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[
 const PORT = +opt('--port', 8787);
 const ORIGINS = new Set(['http://localhost:8765', 'http://127.0.0.1:8765',
   ...args.flatMap((a, i) => a === '--origin' ? [args[i + 1]] : [])]);
-const CODE = String(randomInt(100000, 1000000));
+const CODE = opt('--code', '') || String(randomInt(100000, 1000000));
 const TIMEOUT_MS = 10 * 60 * 1000;
 const MAX_BODY = 40 * 1024 * 1024;
 
@@ -65,6 +65,7 @@ async function analyze({ engine, model, prompt, images }) {
 }
 
 const server = http.createServer((req, res) => {
+  if (req.method !== 'OPTIONS') console.log(`[${new Date().toLocaleTimeString()}] ${req.method} ${req.url} · ${req.headers.origin || '주소 없음'}${req.headers['x-pair-code'] === CODE ? '' : ' · 코드 불일치'}`);
   const origin = req.headers.origin;
   const allowed = origin && ORIGINS.has(origin);
   const send = (code, body) => {

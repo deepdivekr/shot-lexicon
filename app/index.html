@@ -92,11 +92,12 @@
 
 <main id="viewColl" class="coll" hidden>
   <canvas id="ring"></canvas>
-  <div class="head"><h1>Collection</h1><p id="collSub"></p></div>
+  <div class="head"><h1>Collection</h1><div class="cmode" id="cmode"></div><p id="collSub"></p></div>
   <div class="total tc" id="collTotal"></div>
   <div class="plate" id="plate"></div>
+  <div class="cempty" id="cEmpty" hidden><i class="slate"></i><b>Your collection is empty</b><span>Analyze a clip and every technique the AI finds in it lands here, with a frame from your video.</span><a class="key amber" href="#study">Analyze a clip</a></div>
   <div class="foot">
-    <span class="hint">Drag to rotate · click a plate</span>
+    <span class="hint" id="collHint">Drag to rotate · click a plate</span>
     <div class="ctabs" id="ctabs"></div>
     <div class="cprog"><span class="meter"><i id="cMeter"></i></span><span class="tc" id="cText"></span></div>
   </div>
