@@ -1,5 +1,5 @@
 // AI 연결. 키는 사용자 브라우저에서 각 회사 API로 직접 간다. 이 앱의 서버는 없다.
-import { VOCAB } from './vocab.js';
+import { VOCAB, inDomain } from './vocab.js';
 
 export const PROVIDERS = {
   bridge:    { label: 'My subscription (local bridge)', model: '' },
@@ -14,11 +14,13 @@ const AI_CATS = Object.keys(CATS);
 const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 직접 찾으므로 AI에 묻지 않는다
 // 앱이 직접 찾는 전환(컷·페이드·디졸브)과 같은 뜻의 다른 이름도 AI 후보에서 뺀다
 const LOCAL_LIKE = /\b(dissolve|fade|hard cut|straight cut)\b/i;
-const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
+const BASE = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
 
 // shot size and angle each get one fixed answer slot, so a shot can never be both medium and wide
 const ONE = ['size', 'angle'];
-const idsOf = cat => ALLOWED.filter(v => v.cat === cat).map(v => v.id);
+let ALLOWED = BASE.filter(v => inDomain(v.cat, 'cinema'));
+const useDomain = d => { ALLOWED = BASE.filter(v => inDomain(v.cat, d)); };
+const idsOf = cat => BASE.filter(v => v.cat === cat).map(v => v.id);
 const listOf = cat => ALLOWED.filter(v => v.cat === cat).map(v => `${v.id} (${v.en})`).join('; ');
 function vocabText() {
   const by = {};
@@ -28,7 +30,7 @@ function vocabText() {
 
 const pick = cat => ({ type: 'object', additionalProperties: false, required: ['id', 'conf', 'why'],
   properties: { id: { type: 'string', enum: idsOf(cat) }, conf: { type: 'number' }, why: { type: 'string' } } });
-const LABEL_SCHEMA = {
+const CINEMA_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['size', 'angle', 'labels'],
   properties: { size: pick('size'), angle: pick('angle'), labels: { type: 'array', items: {
     type: 'object', additionalProperties: false, required: ['id', 'start', 'end', 'conf', 'why'],
@@ -39,20 +41,27 @@ const LABEL_SCHEMA = {
     } } } },
 };
 
-export function shotPrompt(shot) {
-  return `You label film technique in one shot of a video.
+const cine = d => d !== 'motion';
+const schemaOf = d => cine(d) ? CINEMA_SCHEMA
+  : { type: 'object', additionalProperties: false, required: ['labels'], properties: { labels: CINEMA_SCHEMA.properties.labels } };
+const FORMAT_M = '{"labels":[{"id":"kinetic-type","start":0,"end":3.2,"conf":0.8,"why":"..."}]}';
+const formatOf = d => cine(d) ? FORMAT : FORMAT_M;
+const WHAT = d => cine(d) ? 'film technique' : 'motion design technique';
+const OTHER = d => cine(d) ? 'camera moves, composition, staging, lens, lighting, color/look, effects' : 'camera moves, motion graphics, UI motion, visual style';
+// the id lists for this world: cinema has fixed size/angle slots, motion design has labels only
+const idBlock = d => cine(d) ? `${slotsText()}\n\nOther ids, for "labels" only:\n${vocabText()}` : `Use only these ids, in "labels":\n${vocabText()}`;
+
+export function shotPrompt(shot, d = 'cinema') {
+  useDomain(d);
+  return `You label ${WHAT(d)} in one shot of a video.
 The image is a 3x2 contact sheet of 6 frames from this shot in time order (left to right, top to bottom). Each cell shows its frame number and time in seconds: ${shot.sheetTimes.join(', ')}.
 Shot ${shot.index}: ${shot.start.toFixed(2)}s to ${shot.end.toFixed(2)}s.
 Measured global image motion (positive dx = content moves right, positive dy = content moves down, px per second at 64 px width): dx=${shot.motion.dx}, dy=${shot.motion.dy}. Use it to tell pan/truck/tilt apart; it cannot see zoom or orbit.
 
-${slotsText()}
-
-Other ids, for "labels" only:
-${vocabText()}
+${idBlock(d)}
 
 Rules:
-- "size" and "angle" each hold exactly one id for the whole shot. Never put a size or angle id in "labels".
-- Add any other ids (camera moves, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
+${cine(d) ? '- "size" and "angle" each hold exactly one id for the whole shot. Never put a size or angle id in "labels".\n' : ''}- Add ids (${OTHER(d)}) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
 - tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
 - conf is 0 to 1. why is one short English sentence naming what in the frames shows it.
 - Never guess motion you cannot see across frames; if nothing moves, use static.`;
@@ -76,13 +85,13 @@ function parseLabels(text) {
 }
 
 let anthropicMod;
-async function callAnthropic({ key, model }, img, text) {
+async function callAnthropic({ key, model, domain }, img, text) {
   anthropicMod ??= await import('https://esm.sh/@anthropic-ai/sdk');
   const client = new anthropicMod.default({ apiKey: key, dangerouslyAllowBrowser: true });
   const res = await client.beta.messages.create({
     model, max_tokens: 4000,
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: LABEL_SCHEMA } },
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: schemaOf(domain) } },
     messages: [{ role: 'user', content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } },
       { type: 'text', text },
@@ -92,12 +101,12 @@ async function callAnthropic({ key, model }, img, text) {
   return parseLabels(res.content.filter(b => b.type === 'text').map(b => b.text).join(''));
 }
 
-async function callOpenAI({ key, model }, img, text) {
+async function callOpenAI({ key, model, domain }, img, text) {
   const r = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
     body: JSON.stringify({ model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [
-      { type: 'text', text: text + '\nReturn only JSON: ' + FORMAT },
+      { type: 'text', text: text + '\nReturn only JSON: ' + formatOf(domain) },
       { type: 'image_url', image_url: { url: img } },
     ] }] }),
   });
@@ -105,13 +114,13 @@ async function callOpenAI({ key, model }, img, text) {
   return parseLabels((await r.json()).choices[0].message.content);
 }
 
-async function callGemini({ key, model }, img, text) {
+async function callGemini({ key, model, domain }, img, text) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ parts: [{ inline_data: { mime_type: 'image/jpeg', data: img.split(',')[1] } },
-        { text: text + '\nReturn only JSON: ' + FORMAT }] }],
+        { text: text + '\nReturn only JSON: ' + formatOf(domain) }] }],
       generationConfig: { responseMimeType: 'application/json' },
     }),
   });
@@ -129,7 +138,7 @@ export async function analyzeShots(cfg, shots, onShot) {
       const s = queue.shift();
       let err;
       for (let a = 0; a < 3; a++) {
-        try { onShot(s, await CALL[cfg.provider](cfg, s.sheet, shotPrompt(s))); err = null; break; }
+        try { onShot(s, await CALL[cfg.provider](cfg, s.sheet, shotPrompt(s, cfg.domain))); err = null; break; }
         catch (e) { err = e; await new Promise(r => setTimeout(r, 1500 * (a + 1))); }
       }
       if (err) onShot(s, null, err);
@@ -139,16 +148,14 @@ export async function analyzeShots(cfg, shots, onShot) {
 }
 
 // 수동 모드: 시트 여러 장 + 프롬프트 하나 → 사용자가 구독 앱에 붙여넣고 JSON을 돌려받음
-export function manualPrompt(shots) {
-  const head = `You label film technique. I attached ${shots.length} contact-sheet images named shot01.jpg, shot02.jpg, ... Each is a 3x2 grid of 6 frames from one shot in time order, with frame times printed in each cell.
+export function manualPrompt(shots, d = 'cinema') {
+  useDomain(d);
+  const head = `You label ${WHAT(d)}. I attached ${shots.length} contact-sheet images named shot01.jpg, shot02.jpg, ... Each is a 3x2 grid of 6 frames from one shot in time order, with frame times printed in each cell.
 
-${slotsText()}
+${idBlock(d)}
 
-Other ids, for "labels" only:
-${vocabText()}
-
-For every shot fill "size" and "angle" with exactly one id each for the whole shot; never put a size or angle id in "labels". Add other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) to "labels" only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
-Return only JSON: {"shots":[{"shot":1,${FORMAT.slice(1)}]}
+For every shot ${cine(d) ? 'fill "size" and "angle" with exactly one id each for the whole shot; never put a size or angle id in "labels". Add other ids' : 'add ids'} (${OTHER(d)}) to "labels" only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
+Return only JSON: {"shots":[{"shot":1,${formatOf(d).slice(1)}]}
 
 Shots:`;
   return head + '\n' + shots.map(s => `shot${String(s.index).padStart(2, '0')}.jpg = shot ${s.index}, ${s.start.toFixed(2)}s–${s.end.toFixed(2)}s, frame times ${s.sheetTimes.join(', ')}, motion dx=${s.motion.dx} dy=${s.motion.dy}`).join('\n');
@@ -180,7 +187,7 @@ export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
       try {
         const r = await fetch(`${BRIDGE_URL}/analyze`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Pair-Code': cfg.key },
-          body: JSON.stringify({ engine: cfg.engine, model: cfg.model || undefined, prompt: manualPrompt(b),
+          body: JSON.stringify({ engine: cfg.engine, model: cfg.model || undefined, prompt: manualPrompt(b, cfg.domain),
             images: b.map(s => ({ name: `shot${String(s.index).padStart(2, '0')}.jpg`, data: s.sheet })) }),
         });
         const j = await r.json(); if (!r.ok) throw new Error(bridgeError(r.status, j.error));

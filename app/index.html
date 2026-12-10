@@ -36,7 +36,7 @@
 
 <main id="viewStudy" class="studio">
   <div class="col">
-    <div class="clip-title"><h1 id="clipName">Drop a clip to start</h1><span class="tc" id="clipMeta"></span><span class="new" id="clipNew"></span></div>
+    <div class="clip-title"><h1 id="clipName">Drop a clip to start</h1><span class="tc" id="clipMeta"></span><div class="seg dom" id="domClip" title="Which kind of video is this?" hidden></div><span class="new" id="clipNew"></span></div>
     <section class="panel" id="viewer">
       <div class="panel-h"><h2>Viewer</h2><span class="sp"></span><span class="tc" id="shotNo"></span></div>
       <div class="stage" id="stage">
@@ -47,6 +47,7 @@
         <label class="drop" id="drop" for="file">
           <i class="slate"></i>
           <b>Drop a video here</b>
+          <span class="seg dom" id="domPick"></span>
           <span>60 seconds or less · stays in your browser</span>
           <span><button class="key amber" id="demo" type="button">Try the demo clip</button></span>
         </label>

@@ -1,4 +1,4 @@
-import { VOCAB, BY_ID, CATS, LANES, LANE_KEYS, SRC } from './vocab.js';
+import { VOCAB, BY_ID, CATS, DOMAINS, inDomain, LANE_KEYS, SRC } from './vocab.js';
 import { LIMITS, sample, detect, contactSheet } from './detect.js';
 import { PROVIDERS, analyzeShots, manualPrompt, parseManual, analyzeBridge, bridgeHealth } from './providers.js';
 import * as PG from './progress.js';
@@ -6,7 +6,8 @@ import * as PG from './progress.js';
 const $ = id => document.getElementById(id);
 const player = $('player');
 const S = { src: null, name: '', title: '', size: 0, duration: 0, shots: [], labels: [], sel: -1, loop: false,
-  tab: 'all', live: true, maxT: 0, revealed: new Set(), shownCards: new Set(), newAtLoad: new Set(), quiz: null };
+  tab: 'all', live: true, maxT: 0, revealed: new Set(), shownCards: new Set(), newAtLoad: new Set(), quiz: null,
+  domain: (() => { try { return localStorage.getItem('sl-domain') === 'motion' ? 'motion' : 'cinema'; } catch { return 'cinema'; } })() };
 
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
 const fmtShort = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -78,7 +79,7 @@ stage.ondragover = e => { e.preventDefault(); stage.classList.add('dragover'); }
 stage.ondragleave = () => stage.classList.remove('dragover');
 stage.ondrop = e => { e.preventDefault(); stage.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f) load(f); };
 $('demo').onclick = async e => {
-  e.preventDefault(); e.stopPropagation(); demoLoading = true;
+  e.preventDefault(); e.stopPropagation(); demoLoading = true; setDomain('cinema');
   const blob = await (await fetch('demo/demo.mp4')).blob();
   const demo = await (await fetch('demo/demo.json')).json();
   await load(new File([blob], 'demo.mp4', { type: 'video/mp4' }), demo.title);
@@ -122,16 +123,40 @@ async function load(file, title) {
   S.shots = shots;
   S.labels = events.map(e => ({ ...e }));
   work.removeAttribute('src'); work.load();
-  let cached = null; try { cached = localStorage.getItem(cacheKey(file)); } catch {}
-  if (cached) { for (const r of JSON.parse(cached)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'cache'); } }
+  restoreCache();
   status(`${shots.length} shots and ${events.filter(e => !e.tick).length} transitions found. Connect AI to name the rest.`, 1);
-  $('clipName').textContent = S.title;
+  $('clipName').textContent = S.title; $('domClip').hidden = false;
   $('clipMeta').textContent = `${fmtShort(S.duration)} · ${shots.length} shots`;
   $('tDur').textContent = fmt(S.duration);
   labelsChanged();
   if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); recordFound(); setLoading(false); seek(0); status(namedTerms().length ? `${shots.length} shots found. Press play.` : `${shots.length} shots found. Connect AI to name the techniques in them.`, 1); }
 }
 const cacheKey = f => `sl-res:${f.name}:${f.size}`;
+const resKey = f => cacheKey(f) + (S.domain === 'motion' ? ':motion' : '');   // AI answers are kept per world
+function restoreCache() {
+  let cached = null; try { cached = localStorage.getItem(resKey({ name: S.name, size: S.size })); } catch {}
+  if (cached) for (const r of JSON.parse(cached)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'cache'); }
+}
+// Film & drama or Motion design: chosen at upload, changeable before analyzing
+const laneNames = () => DOMAINS[S.domain].lanes;
+function drawDomain() {
+  for (const id of ['domPick', 'domClip']) $(id).innerHTML = Object.entries(DOMAINS).map(([k, d]) =>
+    `<button type="button" class="${k === S.domain ? 'on' : ''}" data-d="${k}">${d.en}</button>`).join('');
+}
+function setDomain(d) {
+  if (d === S.domain) return;
+  S.domain = d; try { localStorage.setItem('sl-domain', d); } catch {}
+  drawDomain();
+  if (!S.shots.length) return;
+  S.labels = S.labels.filter(l => l.src === 'local' || l.src === 'demo');
+  restoreCache(); labelsChanged(); anBtn();
+  makeThumbs(namedTerms()).then(renderList);
+}
+drawDomain();
+for (const id of ['domPick', 'domClip']) $(id).addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); setDomain(b.dataset.d);
+});
 // shot images are only needed when an AI looks at the clip, so they are made then, not on load
 async function ensureSheets() {
   if (S.shots.every(s => s.sheet)) return;
@@ -143,7 +168,7 @@ async function ensureSheets() {
 
 function addLabels(shot, labels, src) {
   for (const l of labels || []) {
-    if (!BY_ID[l.id]) continue;                                    // ids outside the lexicon are dropped
+    if (!BY_ID[l.id] || !inDomain(catOf(l.id), S.domain)) continue;   // ids outside the lexicon or this clip's world are dropped
     let a = Math.max(shot.start, Math.min(+l.start || shot.start, shot.end));
     let b = Math.max(a + 0.1, Math.min(+l.end || shot.end, shot.end));
     const conf = Math.max(0, Math.min(1, +l.conf || 0.5));
@@ -194,7 +219,7 @@ $('analyze').onclick = async e => {
     const eng = ENGINE_NAME[$('engine').value];
     keep(); const results = []; let done = 0, fails = 0, lastErr = '';
     busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6. Each batch takes 1–3 minutes.`, p: 0 }); anBtn(`Analyzing… 0/${S.shots.length}`);
-    await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim() }, S.shots, (batch, shotRes, err) => {
+    await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim(), domain: S.domain }, S.shots, (batch, shotRes, err) => {
       done += batch.length; if (err) { fails += batch.length; lastErr = err.message; }
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
       busy({ title: `Your ${eng} is analyzing the clip`, line: `${done} of ${S.shots.length} shots done${fails ? ` · ${fails} failed` : ''}`, p: done / S.shots.length }); anBtn(`Analyzing… ${done}/${S.shots.length}`);
@@ -204,20 +229,20 @@ $('analyze').onclick = async e => {
     anBtn();
     if (fails === S.shots.length) busy({ title: 'The analysis failed', line: lastErr, bad: true });
     else { busy(null); status(`Analysis finished: ${namedTerms().length} techniques named${fails ? `, ${fails} shots failed` : ''}.`, 1); }
-    try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
+    try { localStorage.setItem(resKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
     return;
   }
   if (!key) return status('Add your API key. It is stored only in this browser.');
   if (!confirm(`This sends ${S.shots.length} requests (${S.shots.length} images) to ${PROVIDERS[provider].label}. The key owner is billed. Continue?`)) return;
   keep(); const results = []; let done = 0, fails = 0;
-  await analyzeShots({ provider, key, model: $('model').value }, S.shots, (shot, labels, err) => {
+  await analyzeShots({ provider, key, model: $('model').value, domain: S.domain }, S.shots, (shot, labels, err) => {
     done++; if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
     status(`Analyzing… ${done}/${S.shots.length}${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
     labelsChanged(); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
   });
-  try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
+  try { localStorage.setItem(resKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
 };
-function openManual() { $('promptText').value = manualPrompt(S.shots); $('manualErr').textContent = ''; $('manual').showModal(); }
+function openManual() { $('promptText').value = manualPrompt(S.shots, S.domain); $('manualErr').textContent = ''; $('manual').showModal(); }
 $('closeManual').onclick = () => $('manual').close();
 $('copyPrompt').onclick = () => navigator.clipboard.writeText($('promptText').value).catch(() => {});
 $('dlSheets').onclick = () => S.shots.forEach((s, i) => setTimeout(() => {
@@ -244,7 +269,7 @@ function buildTimeline() {
     }
   }
   const lanes = $('lanes'); lanes.innerHTML = ''; bars.clear();
-  LANES.forEach((name, li) => {
+  laneNames().forEach((name, li) => {
     // overlapping techniques in one lane stack into sub-rows
     const rowEnd = [], rowOf = new Map();
     // a short bar's name sits beside it, so it takes that room on its row too
@@ -531,8 +556,8 @@ function renderStats(bump) {
 const pulse = el => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
 function renderMine() {
   const got = new Set(PG.collectedIds());
-  const rows = LANES.map((name, li) => {
-    const inLane = VOCAB.filter(v => CATS[v.cat].lane === li), n = inLane.filter(v => got.has(v.id)).length;
+  const rows = laneNames().map((name, li) => {
+    const inLane = VOCAB.filter(v => CATS[v.cat].lane === li && inDomain(v.cat, S.domain)), n = inLane.filter(v => got.has(v.id)).length;
     return `<div class="mrow" style="--c:var(--${LANE_KEYS[li]})"><span>${name}</span><span class="meter"><i style="width:${100 * n / inLane.length}%"></i></span><span class="tc">${n} / ${inLane.length}</span></div>`;
   });
   const q = PG.quizStats();
@@ -585,7 +610,7 @@ function ask() {
   const l = S.labels.find(x => x.id === id && !x.tick);
   Q.seg = { start: l.start, end: Math.max(l.end, l.start + 1.2) }; Q.done = false;
   const same = VOCAB.filter(x => x.id !== id && x.cat === v.cat);
-  const near = same.length >= 3 ? same : VOCAB.filter(x => x.id !== id && CATS[x.cat].lane === CATS[v.cat].lane);
+  const near = same.length >= 3 ? same : VOCAB.filter(x => x.id !== id && CATS[x.cat].lane === CATS[v.cat].lane && inDomain(x.cat, S.domain));
   const opts = [v, ...near.sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
   const dur = 20;
   $('quiz').innerHTML = `<div class="qtop"><span class="q">${QUESTION[CATS[v.cat].lane]}</span>
@@ -650,7 +675,7 @@ async function route() {
   if (isColl) {
     player.pause();
     coll ??= await import('./collection.js');
-    coll.open({ clip: S.src ? { src: S.src, labels: S.labels } : null, onLearn: () => { renderStats(true); renderMine(); renderList(); }, onStudy: id => {
+    coll.open({ domain: S.domain, clip: S.src ? { src: S.src, labels: S.labels } : null, onLearn: () => { renderStats(true); renderMine(); renderList(); }, onStudy: id => {
       location.hash = '#study'; const l = S.labels.find(x => x.id === id && !x.tick); if (l) setTimeout(() => select(l.i, true), 50);
     } });
   } else coll?.close();

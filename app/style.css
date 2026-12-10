@@ -347,9 +347,9 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
   box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 3px 0 #8a5a17, 0 14px 30px -8px rgba(242,169,59,.5); animation: burst .6s var(--spring) both; }
 
 /* collection: My collection / All terms */
-.cmode { display: inline-flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: var(--r2); background: var(--s1); border: 1px solid var(--edge-2); box-shadow: 0 1px 3px rgba(0,0,0,.6) inset; }
-.cmode button { border: 0; background: none; color: var(--muted); padding: 7px 14px; border-radius: var(--r1); cursor: pointer; font-weight: 500; }
-.cmode button.on { color: var(--ink); background: linear-gradient(#262c30, #1a1f22); box-shadow: 0 1px 0 var(--lit) inset, 0 2px 0 #07090a; }
+.cmode, .seg { display: inline-flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: var(--r2); background: var(--s1); border: 1px solid var(--edge-2); box-shadow: 0 1px 3px rgba(0,0,0,.6) inset; }
+.cmode button, .seg button { border: 0; background: none; color: var(--muted); padding: 7px 14px; border-radius: var(--r1); cursor: pointer; font-weight: 500; }
+.cmode button.on, .seg button.on { color: var(--ink); background: linear-gradient(#262c30, #1a1f22); box-shadow: 0 1px 0 var(--lit) inset, 0 2px 0 #07090a; }
 .cmode button .tc { color: var(--muted); font-size: 12px; margin-left: 4px; }
 .cmode button.on .tc { color: var(--amber); }
 .ctabs button .tc { font-size: 12px; opacity: .7; margin-left: 2px; }
@@ -384,3 +384,7 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
 .plate.tall .no { margin-top: 2px; }
 .plate.tall h2 { font-size: 32px; margin-right: 70px; }
 .plate.tall .acts { grid-row: 5; align-self: end; }
+.head .cmode + .seg { margin-left: 8px; }
+.clip-title .seg { margin: 0 0 0 6px; padding: 3px; align-self: center; }
+.clip-title .seg button { padding: 4px 10px; font-size: 12.5px; }
+.drop .seg { margin: 4px 0 2px; }

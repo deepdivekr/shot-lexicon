@@ -2,11 +2,11 @@
 // "My collection" holds only the techniques found in the learner's analyzed clips, each with a frame from that clip.
 // "All terms" is the full lexicon: owned plates are lit, the rest are frosted and show only their number.
 import * as THREE from './vendor/three.module.min.js';
-import { VOCAB, CATS, LANES, LANE_KEYS, SRC } from './vocab.js';
+import { VOCAB as ALL, CATS, DOMAINS, inDomain, LANE_KEYS, SRC } from './vocab.js';
 import * as PG from './progress.js';
 
 const $ = id => document.getElementById(id);
-const NO = Object.fromEntries(VOCAB.map((v, i) => [v.id, i + 1]));
+const NO = Object.fromEntries(ALL.map((v, i) => [v.id, i + 1]));
 const pad = n => String(n).padStart(3, '0');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
@@ -14,6 +14,7 @@ const LANE_COLOR = ['#2fa595', '#c4913c', '#4479c4', '#6b9a6f', '#b8664c'];
 const laneOf = v => CATS[v.cat].lane;
 
 let R, scene, camera, ring, plates = [], raf = 0, ctx = null, built = false;
+let dom = 'cinema', VOCAB = ALL, LANES = DOMAINS.cinema.lanes;
 let mode = 'mine', lane = -1, angle = 0, target = 0, vel = 0, dragging = false, lastX = 0, moved = 0, focus = 0;
 let pics = {}; const tallOf = {};
 const W = 1.0, H = 0.7, GAP = 0.14, PER_ROW = 56;
@@ -168,11 +169,16 @@ function loop() {
 }
 
 function modes() {
-  $('cmode').innerHTML = `<button class="${mode === 'mine' ? 'on' : ''}" data-m="mine">My collection <span class="tc">${PG.collectedCount()}</span></button>`
+  $('cmode').innerHTML = `<button class="${mode === 'mine' ? 'on' : ''}" data-m="mine">My collection <span class="tc">${mine().length}</span></button>`
     + `<button class="${mode === 'all' ? 'on' : ''}" data-m="all">All terms <span class="tc">${VOCAB.length}</span></button>`;
   $('cmode').querySelectorAll('button').forEach(b => b.onclick = () => {
     if (mode === b.dataset.m) return; mode = b.dataset.m; lane = mode === 'mine' ? -1 : Math.max(lane, 0); build();
   });
+  // Film & drama and Motion design are separate shelves
+  let seg = $('cdom');
+  if (!seg) { seg = Object.assign(document.createElement('div'), { id: 'cdom', className: 'seg' }); $('cmode').after(seg); }
+  seg.innerHTML = Object.entries(DOMAINS).map(([k, d]) => `<button class="${k === dom ? 'on' : ''}" data-d="${k}">${d.en}</button>`).join('');
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => { if (dom !== b.dataset.d) { setDom(b.dataset.d); lane = mode === 'mine' ? -1 : 0; build(); } });
 }
 function tabs() {
   const own = mine(), cnt = li => own.filter(v => laneOf(v) === li).length;
@@ -182,8 +188,8 @@ function tabs() {
   $('ctabs').hidden = mode === 'mine' && !own.length;
 }
 function progress() {
-  const own = PG.collectedCount(), learned = PG.learnedCount();
-  $('collTotal').textContent = `${own} collected · ${learned} learned · level ${PG.level()}`;
+  const own = mine().length, learned = mine().filter(v => PG.isLearned(v.id)).length;
+  $('collTotal').textContent = `${PG.collectedCount()} collected · ${PG.learnedCount()} learned · level ${PG.level()}`;
   if (mode === 'mine') {
     $('collSub').textContent = own ? 'Every technique found in the clips you analyzed. Learn one to edge its plate in amber.' : '';
     $('cMeter').style.width = `${own ? 100 * learned / own : 0}%`;
@@ -211,7 +217,7 @@ function detail() {
     el.className = 'plate' + (got ? '' : ' locked') + (tallOf[v.id] ? ' tall' : '');
     el.style.setProperty('--c', `var(--${LANE_KEYS[laneOf(v)]})`);
     const inClip = ctx?.clip?.labels.find(l => l.id === v.id && !l.tick);
-    el.innerHTML = `<span class="no tc">No. ${pad(NO[v.id])} / ${VOCAB.length}</span><span class="tag">${learned ? 'Learned' : got ? 'Collected' : 'Not found yet'}</span>
+    el.innerHTML = `<span class="no tc">No. ${pad(NO[v.id])} / ${ALL.length}</span><span class="tag">${learned ? 'Learned' : got ? 'Collected' : 'Not found yet'}</span>
       <h2>${esc(v.en)}</h2>
       <div class="pic">${got && pics[v.id] ? '<img alt="">' : inClip ? '<video muted playsinline autoplay loop></video>' :
         `<div class="lockfog"><b>Not found yet</b><span>Analyze a clip that uses it and it joins your collection.</span></div>`}</div>
@@ -235,8 +241,9 @@ function detail() {
   }, 180);
 }
 
+function setDom(d) { dom = d; VOCAB = ALL.filter(v => inDomain(v.cat, d)); LANES = DOMAINS[d].lanes; }
 export async function open(c) {
-  ctx = c;
+  ctx = c; setDom(c.domain || dom);
   if (!built) setup();
   pics = await PG.loadPlates();
   size(); build();
