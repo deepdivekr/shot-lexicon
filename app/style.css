@@ -373,3 +373,5 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
 .busy.bad .bh i { background: var(--bad); animation: none; }
 .busy.bad p { color: var(--ink); }
 .busy .key { justify-self: start; }
+.key.busyk { cursor: progress; } .key.busyk .ic { animation: blink .8s infinite alternate; }
+.key:disabled { filter: saturate(.7); }

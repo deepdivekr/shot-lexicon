@@ -17,7 +17,7 @@ const status = (t, p) => {
   if (!$('loading').hidden) { $('loadTxt').textContent = t.replace(/ \d+\/\d+$/, ''); $('loadBar').style.width = `${Math.round(p * 100)}%`; $('loadPct').textContent = `${Math.round(p * 100)}%`; }
 };
 // the clip can't be played until its cuts are found, so bars can reveal from the first frame
-const setLoading = on => { S.ready = !on; $('loading').hidden = !on; $('stage').classList.toggle('busy', on); if (on) { player.pause(); status('Reading the clip…', 0); } };
+const setLoading = on => { S.ready = !on; setTimeout(() => anBtn()); $('loading').hidden = !on; $('stage').classList.toggle('busy', on); if (on) { player.pause(); status('Reading the clip…', 0); } };
 const catOf = id => BY_ID[id]?.cat;
 const laneOf = id => CATS[catOf(id)].lane;
 const laneVar = id => `var(--${LANE_KEYS[laneOf(id)]})`;
@@ -52,7 +52,7 @@ const ENGINE_NAME = { claude: 'Claude Code', codex: 'Codex' };
 const setConn = (state, msg) => {   // state: 'ok' | 'bad' | 'wait' | null
   $('connBtn').classList.toggle('live', state === 'ok');
   $('connLbl').textContent = state === 'ok' ? `${ENGINE_NAME[$('engine').value]} connected` : 'Connect AI';
-  const r = $('connRes'); r.hidden = !state; r.className = `connres ${state || ''}`; r.textContent = msg || '';
+  anBtn?.(); const r = $('connRes'); r.hidden = !state; r.className = `connres ${state || ''}`; r.textContent = msg || '';
 };
 async function ping(quiet) {
   const code = $('key').value.trim();
@@ -61,7 +61,8 @@ async function ping(quiet) {
   try {
     const h = await bridgeHealth(code), eng = $('engine').value;
     if (!h.engines[eng]) throw new Error(`${ENGINE_NAME[eng]} is not installed on this computer. Pick ${Object.keys(h.engines).filter(k => h.engines[k]).map(k => ENGINE_NAME[k]).join(' or ') || 'another option'}.`);
-    setConn('ok', S.shots.length ? `Connected to your ${ENGINE_NAME[eng]}. Press Analyze this video.` : `Connected to your ${ENGINE_NAME[eng]}. Drop a clip, then press Analyze this video.`);
+    setConn('ok', S.shots.length ? `Connected to your ${ENGINE_NAME[eng]}. Press Analyze under the video.` : `Connected to your ${ENGINE_NAME[eng]}. Upload a clip, then press Analyze under the video.`);
+    anBtn();
   } catch (e) { if (!quiet) setConn('bad', /fetch|network/i.test(e.message) ? 'The bridge is not running. Start it in a terminal and try again.' : e.message); else setConn(null); }
   $('ping').disabled = false;
 }
@@ -159,28 +160,42 @@ const terms = () => [...new Set([...S.labels].sort((a, b) => a.start - b.start).
 const namedTerms = () => terms().filter(id => S.labels.some(l => l.id === id && !l.tick));
 
 // ---------- AI analysis ----------
-$('analyze').onclick = async () => {
-  $('connPop').hidden = true;
-  if (!S.shots.length) return status('Drop a clip first.');
+// Analyze sits under the video once a clip is ready; Connect AI only connects
+function anBtn(state) {
+  const b = $('analyze'), live = $('connBtn').classList.contains('live'), pv = $('provider').value;
+  b.hidden = !S.shots.length || !S.ready;
+  b.disabled = !!state;
+  const done = S.labels.some(l => l.src === 'ai' || l.src === 'manual' || l.src === 'cache');
+  $('anLbl').textContent = state || (pv === 'bridge' ? (live ? `${done ? 'Re-analyze' : 'Analyze'} with ${ENGINE_NAME[$('engine').value]}` : 'Analyze with AI') : done ? 'Re-analyze' : 'Analyze with AI');
+  b.classList.toggle('amber', !done || !!state); b.classList.toggle('busyk', !!state);
+}
+$('analyze').onclick = async e => {
+  e?.stopPropagation();
+  if (!S.shots.length) return status('Upload a clip first.');
   const provider = $('provider').value;
+  if (provider === 'bridge' && !$('connBtn').classList.contains('live')) {
+    $('connPop').hidden = false; setConn('bad', 'Connect your AI first. Type the code the bridge printed and press Connect.'); return;
+  }
+  $('connPop').hidden = true;
   if (provider === 'bridge' && !$('key').value.trim()) return busy({ title: 'Type the pairing code first', line: 'Open Connect AI and type the 6-digit code the bridge printed.', bad: true });
-  busy({ title: 'Getting the clip ready for the AI', line: 'Making one image per shot…', p: 0 });
+  busy({ title: 'Getting the clip ready for the AI', line: 'Making one image per shot…', p: 0 }); anBtn('Preparing…');
   await ensureSheets();
-  if (provider === 'manual') { busy(null); return openManual(); }
+  if (provider === 'manual') { busy(null); anBtn(); return openManual(); }
   const key = $('key').value.trim();
   const keep = () => { S.labels = S.labels.filter(l => l.src === 'local'); };
   if (provider === 'bridge') {
     if (!key) return status('Type the 6-digit pairing code the bridge printed.');
     const eng = ENGINE_NAME[$('engine').value];
     keep(); const results = []; let done = 0, fails = 0, lastErr = '';
-    busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6. Each batch takes 1–3 minutes.`, p: 0 });
+    busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6. Each batch takes 1–3 minutes.`, p: 0 }); anBtn(`Analyzing… 0/${S.shots.length}`);
     await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim() }, S.shots, (batch, shotRes, err) => {
       done += batch.length; if (err) { fails += batch.length; lastErr = err.message; }
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
-      busy({ title: `Your ${eng} is analyzing the clip`, line: `${done} of ${S.shots.length} shots done${fails ? ` · ${fails} failed` : ''}`, p: done / S.shots.length });
+      busy({ title: `Your ${eng} is analyzing the clip`, line: `${done} of ${S.shots.length} shots done${fails ? ` · ${fails} failed` : ''}`, p: done / S.shots.length }); anBtn(`Analyzing… ${done}/${S.shots.length}`);
       status(`Analyzing… ${done}/${S.shots.length} shots${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
       labelsChanged(); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
     });
+    anBtn();
     if (fails === S.shots.length) busy({ title: 'The analysis failed', line: lastErr, bad: true });
     else { busy(null); status(`Analysis finished: ${namedTerms().length} techniques named${fails ? `, ${fails} shots failed` : ''}.`, 1); }
     try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
@@ -368,8 +383,8 @@ function renderList() {
   checkStudied();
   if (!S.shots.length) { list.innerHTML = `<div class="empty"><b>Nothing here yet</b>Drop a clip or try the demo. Every technique the clip uses lands here as the video plays.</div>`; return; }
   if (!total) {
-    list.innerHTML = `<div class="empty"><b>Only cuts and fades so far</b>This browser can find cuts on its own. Naming camera moves, framing and look needs your AI.<br><button class="key amber" id="askAI" style="margin-top:14px">Name the techniques with AI</button></div>`;
-    $('askAI').onclick = e => { e.stopPropagation(); $('connPop').hidden = false; };
+    list.innerHTML = `<div class="empty"><b>Only cuts and fades so far</b>This browser can find cuts on its own. Naming camera moves, framing and look needs your AI.<br><button class="key amber" id="askAI" style="margin-top:14px">Analyze with AI</button></div>`;
+    $('askAI').onclick = e => { e.stopPropagation(); $('analyze').onclick(e); };
     return;
   }
   if (!ids.length) { list.innerHTML = `<div class="empty"><b>${S.tab === 'all' ? 'Press play' : 'None in this tab'}</b>${S.tab === 'all' ? 'Techniques appear here the moment the video reaches them.' : ''}</div>`; return; }

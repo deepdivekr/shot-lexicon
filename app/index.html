@@ -30,7 +30,7 @@
     <label class="chk"><input type="checkbox" id="remember">Remember on this device</label>
     <p id="bridgeHelp">Run <span class="tc">node bridge/shot-lexicon-bridge.mjs</span> in a terminal and type the 6-digit code it prints.</p>
     <p class="connres" id="connRes" role="status" hidden></p>
-    <div class="drow"><button class="key" id="ping">Test connection</button><button class="key amber" id="analyze">Analyze this video</button></div>
+    <div class="drow"><button class="key amber" id="ping">Connect</button></div>
   </div>
 </header>
 
@@ -61,7 +61,8 @@
         <span class="tc"><b id="tNow">00:00.00</b> / <span id="tDur">00:00.00</span></span>
         <span class="sp"></span>
         <button class="key ghost" id="pick">Upload</button>
-        <button class="key amber" id="quizBtn"><i class="ic" style="--i:url(icons/ui-graduation-cap.svg)"></i>Quiz me</button>
+        <button class="key" id="quizBtn"><i class="ic" style="--i:url(icons/ui-graduation-cap.svg)"></i>Quiz me</button>
+        <button class="key amber" id="analyze" hidden><i class="ic" style="--i:url(icons/ui-plug.svg)"></i><span id="anLbl">Analyze with AI</span></button>
       </div>
     </section>
 
