@@ -166,7 +166,7 @@ function progress() {
   $('cMeter').style.background = `linear-gradient(90deg, ${LANE_COLOR[lane]}, var(--amber-2))`;
   $('cText').textContent = `${LANES[lane]}: ${n} of ${list.length} collected`;
   const all = PG.collectedCount();
-  $('collTotal').textContent = `${all} / ${VOCAB.length} collected · level ${PG.level()}`;
+  $('collTotal').textContent = `${all} of ${VOCAB.length} collected · level ${PG.level()}`;
   $('collSub').textContent = all ? 'Every plate you own was learned from one of your clips.' : 'Learn a term in a clip or win it in a quiz to light up its plate.';
 }
 

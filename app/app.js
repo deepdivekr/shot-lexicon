@@ -30,7 +30,7 @@ const syncCfg = () => {
   $('model').hidden = $('key').hidden = $('remember').parentElement.hidden = manual;
   $('engine').hidden = $('ping').hidden = $('bridgeHelp').hidden = !bridge;
   $('key').placeholder = bridge ? 'Pairing code' : 'API key';
-  $('model').placeholder = bridge ? 'Model (blank = default)' : 'Model';
+  $('model').placeholder = bridge ? 'Model (optional)' : 'Model';
   try { localStorage.setItem('sl-cfg', JSON.stringify({ provider: pv, model: $('model').value, engine: $('engine').value })); } catch {}
 };
 $('engine').onchange = $('model').onchange = syncCfg;
@@ -205,7 +205,8 @@ function buildTimeline() {
         el.className = 'bar' + (l.conf < 0.6 ? ' low' : '');
         el.style.top = `${3 + 26 * rowOf.get(l.i)}px`; el.style.height = '23px';
         el.style.setProperty('--c', laneVar(l.id));
-        el.textContent = BY_ID[l.id].en;
+        el.innerHTML = `<span>${esc(BY_ID[l.id].en)}</span>`;
+        if ((l.end - l.start) / S.duration < 0.07) el.classList.add('short', ...(l.start / S.duration > 0.6 ? ['left'] : []));
         el.title = `${BY_ID[l.id].en} · ${fmt(l.start)}–${fmt(l.end)}`;
         el.onclick = ev => { ev.stopPropagation(); select(l.i, true); };
       }
@@ -247,7 +248,7 @@ function spark(el, l) {
   document.body.appendChild(s); setTimeout(() => s.remove(), 1400);
 }
 function movePlayhead(t) {
-  const h = $('playhead'); if (h && S.duration) { h.style.left = `${100 * Math.min(t, S.duration) / S.duration}%`; h.dataset.t = fmtShort(t); }
+  const h = $('playhead'); if (h) h.hidden = !S.duration; if (h && S.duration) { h.style.left = `${100 * Math.min(t, S.duration) / S.duration}%`; h.dataset.t = fmtShort(t); }
   $('tNow').textContent = fmt(t); $('tcBig').textContent = smpte(t);
   const shot = S.shots.find(s => t >= s.start && t < s.end) || S.shots.at(-1);
   $('shotNo').textContent = shot ? `Shot ${String(shot.index).padStart(2, '0')} / ${String(S.shots.length).padStart(2, '0')}` : '';
@@ -294,7 +295,7 @@ function drawScope(force) {
   const now = performance.now();
   if (!force && (player.paused || now - lastScope < 66)) return; lastScope = now;
   if (!player.videoWidth || document.hidden) return;
-  tx.drawImage(player, 0, 0, 96, 54);
+  tx.drawImage(player, 0, 0, 96, 54); sc.classList.add('on');
   const d = tx.getImageData(0, 0, 96, 54).data, W = sc.width, H = sc.height, third = W / 3;
   sx.fillStyle = force ? '#050606' : 'rgba(5,6,6,.55)'; sx.fillRect(0, 0, W, H);
   sx.strokeStyle = 'rgba(255,255,255,.07)'; sx.beginPath();
@@ -409,7 +410,7 @@ let lastStats = null;
 function renderStats(bump) {
   const n = PG.collectedCount(), st = PG.streak(), lv = PG.level();
   $('stCount').textContent = n; $('stMeter').style.width = `${100 * n / VOCAB.length}%`;
-  $('stStreak').textContent = st; $('stLevel').textContent = lv;
+  $('stStreak').textContent = `${st} ${st === 1 ? 'day' : 'days'}`; $('stLevel').textContent = lv;
   if (bump && lastStats) {
     if (n !== lastStats.n) pulse($('stCount'));
     if (st !== lastStats.st) pulse($('stStreak'));
@@ -479,7 +480,7 @@ function ask() {
   const dur = 20;
   $('quiz').innerHTML = `<div class="qtop"><span class="q">${QUESTION[CATS[v.cat].lane]}</span>
     <span class="qmeta"><span>Question ${Q.n + 1} of ${Q.list.length}</span>
-    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,.15)"/><circle id="qring" cx="18" cy="18" r="15" stroke="#5ab0ff" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg>
+    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="rgba(255,255,255,.15)"/><circle id="qring" cx="18" cy="18" r="15" stroke="var(--amber)" stroke-dasharray="94.25" stroke-dashoffset="0" transform="rotate(-90 18 18)"/></svg>
     <span style="color:var(--amber)">${Q.row ? `${Q.row} in a row` : ''}</span><button class="key sm ghost" id="qExit">Exit</button></span></div>
     <div></div><div class="tray" style="--c:${laneVar(id)}"><div class="opts">${opts.map((o, k) => `<button class="opt" data-id="${o.id}"><kbd>${k + 1}</kbd><span>${esc(o.en)}</span></button>`).join('')}</div></div>`;
   $('qExit').onclick = closeQuiz;

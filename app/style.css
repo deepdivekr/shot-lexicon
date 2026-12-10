@@ -104,11 +104,11 @@ button, select, input { font: inherit; color: inherit; }
 
 /* timeline */
 .tl { padding: 10px 14px 14px; }
-.ruler { position: relative; height: 26px; margin-left: 132px; }
+.ruler { position: relative; height: 26px; margin-left: 148px; }
 .ruler span { position: absolute; top: 0; transform: translateX(-50%); color: var(--muted); font-size: 11px; }
 .ruler i { position: absolute; bottom: 2px; width: 1px; height: 6px; background: var(--faint); }
 .ruler i.big { height: 10px; background: var(--muted); }
-.lanes { position: relative; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px 8px; transform: perspective(1400px) rotateX(5deg); transform-origin: 50% 0; }
+.lanes { position: relative; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px 8px; transform: perspective(1400px) rotateX(5deg); transform-origin: 50% 0; }
 .lane-name { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: var(--r1); background: var(--s1); color: var(--ink); font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,.5) inset; }
 .lane-name .sw { width: 8px; height: 8px; border-radius: 2px; }
 .lane { position: relative; height: 30px; border-radius: var(--r1); background: rgba(0,0,0,.28); box-shadow: 0 1px 3px rgba(0,0,0,.6) inset; cursor: pointer; transform-style: preserve-3d; }
@@ -273,7 +273,7 @@ button, select, input { font: inherit; color: inherit; }
 .ctabs button { background: none; border: 0; color: var(--muted); padding: 6px 14px 8px; cursor: pointer; font-size: 15px; font-weight: 500; border-bottom: 2px solid transparent; }
 .ctabs button.on { color: var(--amber); border-color: var(--amber); }
 .cprog { width: min(560px, 80vw); }
-.cprog .meter { width: 100%; height: 5px; }
+.cprog .meter { display: block; width: 100%; height: 5px; }
 .cprog .tc { display: block; text-align: center; margin-top: 8px; color: var(--ink); }
 .coll .arrows { position: absolute; right: 36px; bottom: 30px; z-index: 2; display: flex; gap: 8px; }
 
@@ -301,3 +301,18 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
 
 .stage:has(.quiz:not([hidden])) :is(.tcov, .brk) { display: none; }
 @media (max-width: 720px) { .quiz .opts { grid-template-columns: repeat(2, minmax(0,1fr)); } .opt { height: 48px; font-size: 14px; } }
+
+/* consistency pass */
+.lane-name { white-space: nowrap; }
+.bar span { overflow: hidden; text-overflow: ellipsis; }
+.bar.short { overflow: visible; padding: 0; }
+.bar.short span { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); color: color-mix(in srgb, var(--c) 55%, #fff); font-size: 11.5px; overflow: visible; pointer-events: none; }
+.lanes:not(:has(.bar, .tick))::after { content: "Bars appear on these lanes as the clip plays"; position: absolute; left: 148px; right: 0; top: 50%; transform: translateY(-50%);
+  text-align: center; color: var(--faint); font-size: 13px; pointer-events: none; }
+.tech:has(.list > .empty) { align-self: start; }
+.scope canvas:not(.on) { background: #050606 repeating-linear-gradient(90deg, transparent 0 calc(33.33% - 1px), rgba(255,255,255,.05) calc(33.33% - 1px) 33.33%); }
+.quiz .qtop .key.ghost { height: 28px; }
+.quiz:has(.sum) { background: rgba(8,10,11,.72); backdrop-filter: blur(8px); pointer-events: auto; }
+.quiz .sum { background: linear-gradient(rgba(24,28,30,.95), rgba(14,17,18,.97)); border-radius: var(--r3); }
+.quiz .sum > span:first-child { color: var(--muted); font-size: 13px; }
+.bar.short.left span { left: auto; right: calc(100% + 6px); }
