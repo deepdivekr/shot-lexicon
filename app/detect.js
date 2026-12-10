@@ -58,7 +58,7 @@ export async function sample(video, onProgress) {
 }
 
 export function detect(frames, duration) {
-  const BLACK = 0.06, DIM = 0.1, CUT = 0.3;
+  const BLACK = 0.06, DIM = 0.1, CUT = 0.2;
   const events = [];            // 로컬에서 찾은 전환 라벨
   const bounds = new Set();     // 샷 경계 시각
   const n = frames.length, dt = 1 / LIMITS.fps;
@@ -110,13 +110,21 @@ export function detect(frames, duration) {
     k = j;
   }
 
-  // 하드 컷: 한 프레임에서만 튀는 큰 변화
+  // 하드 컷: 한 프레임에서만 튀는 변화. 색 분포 차이만 보면 비슷한 색의 장면 사이 컷(어두운 홀 → 어두운 얼굴)을 놓치므로
+  // 밝기 그림 차이를 더한 점수로 보고, 앞뒤 프레임보다 2.5배 넘게 튀는 곳만 컷으로 친다(빠른 움직임은 앞뒤도 같이 높다).
+  const sc = frames.map((f, k) => k ? f.d + pix(frames[k - 1].gray, f.gray) : 0);
   for (let k = 1; k < n; k++) {
-    const d = frames[k].d, near = Math.max(frames[k - 1].d, frames[k + 1]?.d ?? 0);
-    if (!busy[k] && !busy[k - 1] && d > CUT && d > 2 * near) {
+    const d = frames[k].d, near = Math.max(sc[k - 1], sc[k + 1] ?? 0);
+    if (!busy[k] && !busy[k - 1] && sc[k] > CUT && sc[k] > 2.5 * near) {
       bounds.add(frames[k].t);
       events.push({ id: 'hard-cut', start: frames[k].t - dt / 2, end: frames[k].t + dt / 2, conf: Math.min(0.99, d + 0.4), why: '색 분포가 한 프레임에 크게 바뀜', src: 'local', tick: true });
     }
+  }
+  // 두 프레임에 걸쳐 일어나는 짧은 전환(빠른 블렌드·휩): 두 프레임 합이 앞뒤보다 크게 튀면 경계로 본다
+  for (let k = 1; k < n - 1; k++) {
+    if (busy[k] || busy[k + 1] || bounds.has(frames[k].t) || bounds.has(frames[k + 1].t)) continue;
+    const two = sc[k] + sc[k + 1], near = Math.max(sc[k - 1], sc[k + 2] ?? 0);
+    if (two > CUT && Math.min(sc[k], sc[k + 1]) > two * 0.25 && two > 4 * near) bounds.add(frames[k + 1].t);
   }
 
   // 샷 만들기
