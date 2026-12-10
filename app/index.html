@@ -19,7 +19,7 @@
     <div class="stat keep"><b class="tc" id="stCount">0</b>/ 695 collected<span class="meter"><i id="stMeter"></i></span></div>
     <div class="stat"><span class="flame">●</span>Streak <b id="stStreak">0</b></div>
     <div class="stat">Level <b id="stLevel">1</b></div>
-    <button class="key conn-btn" id="connBtn"><i class="dot"></i>Connect AI</button>
+    <button class="key conn-btn" id="connBtn"><i class="dot"></i><span id="connLbl">Connect AI</span></button>
   </div>
   <div class="pop" id="connPop" hidden>
     <h3>Connect your AI</h3>
@@ -29,6 +29,7 @@
     <input id="key" type="password" autocomplete="off" placeholder="Pairing code" aria-label="Pairing code or API key">
     <label class="chk"><input type="checkbox" id="remember">Remember on this device</label>
     <p id="bridgeHelp">Run <span class="tc">node bridge/shot-lexicon-bridge.mjs</span> in a terminal and type the 6-digit code it prints.</p>
+    <p class="connres" id="connRes" role="status" hidden></p>
     <div class="drow"><button class="key" id="ping">Test connection</button><button class="key amber" id="analyze">Analyze this video</button></div>
   </div>
 </header>

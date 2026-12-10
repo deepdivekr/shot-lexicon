@@ -146,8 +146,12 @@ export function parseManual(text) {
 export const BRIDGE_URL = 'http://127.0.0.1:8787';
 export async function bridgeHealth(code) {
   const r = await fetch(`${BRIDGE_URL}/health`, { headers: { 'X-Pair-Code': code } });
-  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+  const j = await r.json(); if (!r.ok) throw new Error(bridgeError(r.status, j.error)); return j;
 }
+// the bridge talks to its terminal in Korean; the page speaks English
+const bridgeError = (status, msg) => status === 401 ? "That code doesn't match. Type the 6-digit code the bridge printed."
+  : status === 403 ? `The bridge doesn't allow this page yet. Restart it with --origin ${location.origin}`
+  : msg || `Bridge error ${status}`;
 export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
   const batches = []; for (let i = 0; i < shots.length; i += size) batches.push(shots.slice(i, i + size));
   const worker = async () => {
@@ -159,7 +163,7 @@ export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
           body: JSON.stringify({ engine: cfg.engine, model: cfg.model || undefined, prompt: manualPrompt(b),
             images: b.map(s => ({ name: `shot${String(s.index).padStart(2, '0')}.jpg`, data: s.sheet })) }),
         });
-        const j = await r.json(); if (!r.ok) throw new Error(j.error);
+        const j = await r.json(); if (!r.ok) throw new Error(bridgeError(r.status, j.error));
         onBatch(b, parseManual(j.text));
       } catch (e) { onBatch(b, null, e); }
     }

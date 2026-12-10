@@ -39,20 +39,34 @@ const syncCfg = () => {
   $('model').placeholder = bridge ? 'Model (optional)' : 'Model';
   try { localStorage.setItem('sl-cfg', JSON.stringify({ provider: pv, model: $('model').value, engine: $('engine').value })); } catch {}
 };
-$('engine').onchange = $('model').onchange = syncCfg;
-$('provider').onchange = () => { $('model').value = PROVIDERS[$('provider').value].model; syncCfg(); };
+$('engine').onchange = () => { syncCfg(); if ($('connBtn').classList.contains('live')) ping(false); };
+$('model').onchange = syncCfg;
+$('provider').onchange = () => { $('model').value = PROVIDERS[$('provider').value].model; syncCfg(); setConn(null); };
 $('key').onchange = $('remember').onchange = () => {
   try { sessionStorage.setItem('sl-key', $('key').value);
     if ($('remember').checked) localStorage.setItem('sl-key', $('key').value); else localStorage.removeItem('sl-key'); } catch {}
 };
 $('connBtn').onclick = e => { e.stopPropagation(); $('connPop').hidden = !$('connPop').hidden; };
 document.addEventListener('click', e => { if (!$('connPop').hidden && !$('connPop').contains(e.target) && e.target !== $('connBtn')) $('connPop').hidden = true; });
-$('ping').onclick = async () => {
-  try { const h = await bridgeHealth($('key').value.trim());
-    $('connBtn').classList.add('live');
-    status(`Bridge connected · available: ${Object.keys(h.engines).filter(k => h.engines[k]).join(', ') || 'none'}`); }
-  catch (e) { $('connBtn').classList.remove('live'); status(`Could not reach the bridge (${e.message}). Is it running, and is the code right?`); }
+const ENGINE_NAME = { claude: 'Claude Code', codex: 'Codex' };
+const setConn = (state, msg) => {   // state: 'ok' | 'bad' | 'wait' | null
+  $('connBtn').classList.toggle('live', state === 'ok');
+  $('connLbl').textContent = state === 'ok' ? `${ENGINE_NAME[$('engine').value]} connected` : 'Connect AI';
+  const r = $('connRes'); r.hidden = !state; r.className = `connres ${state || ''}`; r.textContent = msg || '';
 };
+async function ping(quiet) {
+  const code = $('key').value.trim();
+  if (!code) { if (!quiet) setConn('bad', 'Type the 6-digit code the bridge printed.'); return; }
+  if (!quiet) { setConn('wait', 'Checking the bridge…'); $('ping').disabled = true; }
+  try {
+    const h = await bridgeHealth(code), eng = $('engine').value;
+    if (!h.engines[eng]) throw new Error(`${ENGINE_NAME[eng]} is not installed on this computer. Pick ${Object.keys(h.engines).filter(k => h.engines[k]).map(k => ENGINE_NAME[k]).join(' or ') || 'another option'}.`);
+    setConn('ok', S.shots.length ? `Connected to your ${ENGINE_NAME[eng]}. Press Analyze this video.` : `Connected to your ${ENGINE_NAME[eng]}. Drop a clip, then press Analyze this video.`);
+  } catch (e) { if (!quiet) setConn('bad', /fetch|network/i.test(e.message) ? 'The bridge is not running. Start it in a terminal and try again.' : e.message); else setConn(null); }
+  $('ping').disabled = false;
+}
+$('ping').onclick = () => ping(false);
+if ($('provider').value === 'bridge' && $('key').value) ping(true);
 syncCfg();
 
 // ---------- load a clip ----------
