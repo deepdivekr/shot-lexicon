@@ -11,7 +11,13 @@ const S = { src: null, name: '', title: '', size: 0, duration: 0, shots: [], lab
 const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
 const fmtShort = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const smpte = s => { const f = Math.floor((s % 1) * 30); const t = Math.floor(s); return `00:${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}:${String(f).padStart(2, '0')}`; };
-const status = (t, p) => { $('status').textContent = t; if (p != null) $('prog').style.width = `${Math.round(p * 100)}%`; };
+const status = (t, p) => {
+  $('status').textContent = t; if (p == null) return;
+  $('prog').style.width = `${Math.round(p * 100)}%`;
+  if (!$('loading').hidden) { $('loadTxt').textContent = t.replace(/ \d+\/\d+$/, ''); $('loadBar').style.width = `${Math.round(p * 100)}%`; $('loadPct').textContent = `${Math.round(p * 100)}%`; }
+};
+// the clip can't be played until its cuts are found, so bars can reveal from the first frame
+const setLoading = on => { S.ready = !on; $('loading').hidden = !on; $('stage').classList.toggle('busy', on); if (on) { player.pause(); status('Reading the clip…', 0); } };
 const catOf = id => BY_ID[id]?.cat;
 const laneOf = id => CATS[catOf(id)].lane;
 const laneVar = id => `var(--${LANE_KEYS[laneOf(id)]})`;
@@ -57,7 +63,7 @@ stage.ondragover = e => { e.preventDefault(); stage.classList.add('dragover'); }
 stage.ondragleave = () => stage.classList.remove('dragover');
 stage.ondrop = e => { e.preventDefault(); stage.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f) load(f); };
 $('demo').onclick = async e => {
-  e.preventDefault(); e.stopPropagation();
+  e.preventDefault(); e.stopPropagation(); demoLoading = true;
   const blob = await (await fetch('demo/demo.mp4')).blob();
   const demo = await (await fetch('demo/demo.json')).json();
   await load(new File([blob], 'demo.mp4', { type: 'video/mp4' }), demo.title);
@@ -71,31 +77,35 @@ $('demo').onclick = async e => {
   }
   labelsChanged();
   status('Demo: the app found the cuts and fades; the camera and look labels were written in advance.', 1);
+  await makeThumbs(namedTerms()); renderList();
+  demoLoading = false; setLoading(false); seek(0);
+  status('Demo: the app found the cuts and fades; the camera and look labels were written in advance.', 1);
   player.muted = true; player.play().catch(() => {});
 };
 
+let demoLoading = false;
 async function load(file, title) {
   if (file.size > LIMITS.maxBytes) return status('Files over 200 MB are not accepted. Trim it and try again.');
   if (S.src) URL.revokeObjectURL(S.src);
   S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size;
   S.title = title || file.name.replace(/\.[^.]+$/, '');
+  thumbs.clear(); cardCache.clear();
   Object.assign(S, { shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
   closeQuiz();
   player.src = S.src;
-  $('drop').hidden = true;
+  $('drop').hidden = true; setLoading(true);
   await new Promise((res, rej) => { player.onloadedmetadata = res; player.onerror = () => rej(new Error('This browser cannot play that format (MP4 with H.264 works best).')); })
-    .catch(e => { status(e.message); $('drop').hidden = false; throw e; });
+    .catch(e => { setLoading(false); status(e.message); $('drop').hidden = false; throw e; });
   S.duration = Math.min(player.duration, LIMITS.maxSec);
   const work = document.createElement('video');
   work.muted = true; work.src = S.src;
   await new Promise(r => { work.onloadeddata = r; });
   Object.defineProperty(work, 'duration', { value: S.duration });
   status('Finding the cuts…', 0);
-  const frames = await sample(work, p => status('Finding the cuts…', p * 0.7));
+  const frames = await sample(work, p => status('Finding the cuts…', p));
   const { shots, events } = detect(frames, S.duration);
   S.shots = shots;
   S.labels = events.map(e => ({ ...e }));
-  for (const s of shots) { s.sheet = await contactSheet(work, s); status(`Making shot sheets… ${s.index}/${shots.length}`, 0.7 + 0.3 * s.index / shots.length); }
   work.removeAttribute('src'); work.load();
   let cached = null; try { cached = localStorage.getItem(cacheKey(file)); } catch {}
   if (cached) { for (const r of JSON.parse(cached)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'cache'); } }
@@ -104,8 +114,17 @@ async function load(file, title) {
   $('clipMeta').textContent = `${fmtShort(S.duration)} · ${shots.length} shots`;
   $('tDur').textContent = fmt(S.duration);
   labelsChanged();
+  if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); setLoading(false); seek(0); status(`${shots.length} shots found. Press play.`, 1); }
 }
 const cacheKey = f => `sl-res:${f.name}:${f.size}`;
+// shot images are only needed when an AI looks at the clip, so they are made then, not on load
+async function ensureSheets() {
+  if (S.shots.every(s => s.sheet)) return;
+  const work = document.createElement('video'); work.muted = true; work.src = S.src;
+  await new Promise(r => { work.onloadeddata = r; });
+  for (const s of S.shots) { if (!s.sheet) s.sheet = await contactSheet(work, s); status(`Making shot images… ${s.index}/${S.shots.length}`, s.index / S.shots.length); }
+  work.removeAttribute('src'); work.load();
+}
 
 function addLabels(shot, labels, src) {
   for (const l of labels || []) {
@@ -130,6 +149,7 @@ $('analyze').onclick = async () => {
   $('connPop').hidden = true;
   if (!S.shots.length) return status('Drop a clip first.');
   const provider = $('provider').value;
+  await ensureSheets();
   if (provider === 'manual') return openManual();
   const key = $('key').value.trim();
   const keep = () => { S.labels = S.labels.filter(l => l.src === 'local'); };
@@ -141,7 +161,7 @@ $('analyze').onclick = async () => {
       done += batch.length; if (err) fails += batch.length;
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
       status(`Analyzing… ${done}/${S.shots.length} shots${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-      labelsChanged();
+      labelsChanged(); makeThumbs(namedTerms()).then(renderList);
     });
     try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
     return;
@@ -152,7 +172,7 @@ $('analyze').onclick = async () => {
   await analyzeShots({ provider, key, model: $('model').value }, S.shots, (shot, labels, err) => {
     done++; if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
     status(`Analyzing… ${done}/${S.shots.length}${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
-    labelsChanged();
+    labelsChanged(); makeThumbs(namedTerms()).then(renderList);
   });
   try { localStorage.setItem(cacheKey({ name: S.name, size: S.size }), JSON.stringify(results)); } catch {}
 };
@@ -166,7 +186,7 @@ $('applyManual').onclick = () => {
   try {
     S.labels = S.labels.filter(l => l.src === 'local');
     for (const r of parseManual($('answer').value)) { const sh = S.shots[(r.shot ?? r.index) - 1]; if (sh) addLabels(sh, r.labels, 'manual'); }
-    $('manual').close(); labelsChanged(); status('Pasted labels applied.');
+    $('manual').close(); labelsChanged(); status('Pasted labels applied.'); makeThumbs(namedTerms()).then(renderList);
   } catch (e) { $('manualErr').textContent = e.message; }
 };
 $('answer').oninput = () => { $('manualErr').textContent = ''; };
@@ -268,10 +288,10 @@ function frame() {
 requestAnimationFrame(frame);
 player.onplay = player.onpause = () => { $('playBtn').textContent = player.paused ? '▶' : '❚❚'; reveal(true); };
 player.onseeked = () => drawScope(true);
-$('playBtn').onclick = () => { if (!S.src) return; player.paused ? player.play() : player.pause(); };
+$('playBtn').onclick = () => { if (!S.src || !S.ready) return; player.paused ? player.play() : player.pause(); };
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea, select')) return;
-  if (e.code === 'Space' && S.src && location.hash !== '#collection') { e.preventDefault(); player.paused ? player.play() : player.pause(); }
+  if (e.code === 'Space' && S.src && S.ready && location.hash !== '#collection') { e.preventDefault(); player.paused ? player.play() : player.pause(); }
   if (S.quiz && !S.quiz.done && /^[1-4]$/.test(e.key)) document.querySelectorAll('.opt')[+e.key - 1]?.click();
 });
 const shotAt = t => S.shots.findIndex(s => t >= s.start - 0.01 && t < s.end);
@@ -293,7 +313,7 @@ const tx = tiny.getContext('2d', { willReadFrequently: true });
 let lastScope = 0;
 function drawScope(force) {
   const now = performance.now();
-  if (!force && (player.paused || now - lastScope < 66)) return; lastScope = now;
+  if (!force && (player.paused || now - lastScope < 120)) return; lastScope = now;
   if (!player.videoWidth || document.hidden) return;
   tx.drawImage(player, 0, 0, 96, 54); sc.classList.add('on');
   const d = tx.getImageData(0, 0, 96, 54).data, W = sc.width, H = sc.height, third = W / 3;
@@ -330,8 +350,28 @@ function renderList() {
   if (!total) { list.innerHTML = `<div class="empty"><b>${S.labels.length ? 'Only cuts so far' : 'No techniques yet'}</b>Connect AI to name the camera moves, framing and look in each shot.</div>`; return; }
   if (!ids.length) { list.innerHTML = `<div class="empty"><b>${S.tab === 'all' ? 'Press play' : 'None in this tab'}</b>${S.tab === 'all' ? 'Techniques appear here the moment the video reaches them.' : ''}</div>`; return; }
   const selId = S.sel >= 0 ? S.labels[S.sel]?.id : null;
-  list.innerHTML = '';
-  for (const id of ids) list.appendChild(card(id, id === selId));
+  const els = ids.map(id => {
+    const k = `${id}|${id === selId ? S.sel : ''}|${PG.isCollected(id)}|${thumbs.has(id)}`;
+    let el = cardCache.get(id);
+    if (!el || el.dataset.k !== k) { el = card(id, id === selId); el.dataset.k = k; cardCache.set(id, el); }
+    return el;
+  });
+  if (els.length !== list.children.length || els.some((e, i) => list.children[i] !== e)) list.replaceChildren(...els);
+}
+const thumbs = new Map(), cardCache = new Map();
+// one hidden video seeks to each technique once, before playback, so playing never decodes extra copies
+async function makeThumbs(ids) {
+  const todo = ids.filter(id => !thumbs.has(id)); if (!todo.length) return;
+  const v = document.createElement('video'); v.muted = true; v.src = S.src; const src = S.src;
+  await new Promise(r => { v.onloadeddata = r; });
+  const c = Object.assign(document.createElement('canvas'), { width: 300, height: 168 }), g = c.getContext('2d');
+  for (const [k, id] of todo.entries()) {
+    const l = S.labels.find(x => x.id === id && !x.tick); if (!l || S.src !== src) continue;
+    await new Promise(r => { v.onseeked = r; v.currentTime = Math.min((l.start + l.end) / 2, S.duration - 0.05); });
+    g.drawImage(v, 0, 0, 300, 168); thumbs.set(id, c.toDataURL('image/jpeg', 0.7));
+    status('Preparing previews…', (k + 1) / todo.length);
+  }
+  v.removeAttribute('src'); v.load();
 }
 function card(id, open) {
   const v = BY_ID[id], occ = S.labels.filter(l => l.id === id && !l.tick), l = occ[0];
@@ -339,15 +379,17 @@ function card(id, open) {
   el.className = 'card' + (open ? ' sel' : ''); el.dataset.id = id; el.style.setProperty('--c', laneVar(id));
   if (!S.shownCards.has(id)) { el.classList.add('enter'); S.shownCards.add(id); }
   const got = PG.isCollected(id);
-  el.innerHTML = `<div class="thumb"><video muted playsinline preload="metadata"></video><span class="tc"><i class="ic" style="--i:url(icons/ui-repeat.svg)"></i>${fmt(l.start)} – ${fmt(l.end)}</span></div>
+  el.innerHTML = `<div class="thumb"><img alt="" ${thumbs.has(id) ? `src="${thumbs.get(id)}"` : ''}><span class="tc"><i class="ic" style="--i:url(icons/ui-repeat.svg)"></i>${fmt(l.start)} – ${fmt(l.end)}</span></div>
     <div><div class="t"><h3>${esc(v.en)}</h3><span class="chip">${esc(CATS[v.cat].en)}</span>${l.src === 'local' ? '<span class="chip plain">auto</span>' : ''}${l.conf < 0.6 ? '<span class="chip plain">unsure</span>' : ''}
       ${got ? '<span class="learned"><i class="ic" style="--i:url(icons/ui-circle-check.svg)"></i>Learned</span>' : ''}</div>
       <p>${esc(meaning(v))}</p><div class="range tc">${occ.map(o => `${fmt(o.start)}–${fmt(o.end)}`).join('  ·  ')}</div></div>`;
-  const clip = el.querySelector('video');
-  clip.src = `${S.src}#t=${((l.start + l.end) / 2).toFixed(2)}`;
-  clip.onmouseenter = () => { clip.currentTime = l.start; clip.play().catch(() => {}); };
-  clip.onmouseleave = () => clip.pause();
-  clip.ontimeupdate = () => { if (clip.currentTime >= l.end) clip.currentTime = l.start; };
+  const th = el.querySelector('.thumb');
+  th.onmouseenter = () => {
+    const clip = Object.assign(document.createElement('video'), { muted: true, playsInline: true, src: S.src });
+    clip.currentTime = l.start; clip.ontimeupdate = () => { if (clip.currentTime >= l.end) clip.currentTime = l.start; };
+    clip.play().catch(() => {}); th.prepend(clip);
+  };
+  th.onmouseleave = () => th.querySelector('video')?.remove();
   if (open) {
     const sl = S.labels[S.sel] || l;
     const more = document.createElement('div'); more.className = 'more';
