@@ -9,12 +9,12 @@ export const PROVIDERS = {
   manual:    { label: 'Manual (paste into a chat app)', model: '' },
 };
 
-import { CATS, SLOTS, slotOf, CUES, AUDIO_ONLY } from './vocab.js';
+import { CATS, SLOTS, slotOf, CUES, AUDIO_ONLY, AI_SKIP } from './vocab.js';
 const AI_CATS = Object.keys(CATS);
 const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 직접 찾으므로 AI에 묻지 않는다
 // 앱이 직접 찾는 전환(컷·페이드·디졸브)과 같은 뜻의 다른 이름도 AI 후보에서 뺀다
 const LOCAL_LIKE = /\b(dissolve|fade|hard cut|straight cut)\b/i;
-const BASE = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !AUDIO_ONLY.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
+const BASE = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !AUDIO_ONLY.includes(v.id) && !AI_SKIP.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
 
 // shot size and angle each get one fixed answer slot (SLOTS), so a shot can never be both medium and wide
 let ALLOWED = BASE.filter(v => inDomain(v.cat, 'cinema'));

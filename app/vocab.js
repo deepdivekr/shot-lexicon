@@ -38,6 +38,28 @@ export const CUES = {
 };
 // techniques only the sound track shows; the AI sees still frames, so it is never asked for them
 export const AUDIO_ONLY = ['j-cut', 'l-cut'];
+// 2026-12-10 owner: names coined by one source collection that no film or design text uses, so a model can only guess
+// at them from the name. They stay in the dictionary for learning; the AI is not offered them. None was ever chosen
+// in the four-model varkas runs.
+export const AI_SKIP = [
+  // transitions and edits
+  'pov-glance-object-reaction', 'letter-counter-portal', 'letterform-to-graphic', 'three-shot-action-cut',
+  'wide-close-wide-cut', 'wright-quick-cut-montage', 'line-carry-transition', 'motion-relay-transition',
+  'prism-refraction-transition', 'mechanical-aperture-transition', 'live-to-drawn-transition',
+  'panel-expand-transition', 'grid-flash-mosaic',
+  // camera
+  'impossible-camera-move', 'cursor-zoom-tour', 'surface-skim', 'perspective-screen-glide', 'roll-to-level', 'tilt-to-top-down',
+  // composition and staging
+  'halo-framing', 'maximalist-pattern-frame', 'one-vs-many-fight', 'pass-through-strike', 'wall-kick-off', 'skid-stop',
+  'surround-formation', 'back-to-back-stance', 'circular-grappling-choreography', 'foreground-background-swap', 'rising-into-frame',
+  // effects
+  'local-inversion-windows', 'smear-multiples', 'ingredient-orbit',
+  // style
+  'static-mad', 'dossier-classified', 'retro-space-archive', 'palace-glamour', 'tech-particle', 'acid-graphic',
+  'hand-drawn-variety-title', 'dark-pop-glitch', 'hybrid-3d-painted',
+  // motion graphics
+  'type-scale-ladder', 'split-line-type-assembly', '3d-type-corridor', 'echo-clones', 'flyline-arc', 'glow-orbs', 'red-string-connection',
+];
 export const LANES = DOMAINS.cinema.lanes;
 export const LANE_KEYS = ['cam', 'tr', 'frame', 'look', 'mg'];
 export const CATS = {
