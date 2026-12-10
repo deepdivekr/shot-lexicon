@@ -1,0 +1,8 @@
+- Direction: Dark studio — a precise nighttime grading suite with learning inside the studio chrome.
+- Palette: background #141618, panels #1D2023, hairlines #363B40, primary text #E7E8E6, secondary text #969C9F, warm amber #E5AD58.
+- Timeline palette: muted teal, ochre, blue, sage and clay distinguish the five technique lanes.
+- Typefaces: IBM Plex Sans for interface labels; IBM Plex Mono for timecodes, counters and scope labels.
+- Learning: right-hand technique cards teach with clip thumbnails, plain meanings and copyable prompts; Quiz me sits on the transport.
+- Acquisition: Lexicon 48 / 695 in the top bar, Learned ticks on cards, category progress below the timeline and +6 new terms near the clip header.
+- Achievement: the top bar carries a 12-day streak and Level 4; the completion strip shows Clip studied, six terms learned and quiz accuracy.
+- Sharing: Share breakdown sits at the top right beside three learner avatars; the lower right invites exploration, saving and following learner breakdowns.

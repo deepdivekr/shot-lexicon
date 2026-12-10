@@ -14,6 +14,8 @@
 
 - 디자인 다시 잡음(taste-skill 시스템 차용): 무채색 바탕, Plex Sans KR, 편집기식 타임라인(빨간 재생 헤드), 빈 화면 업로드 안내, 모바일 정리. 스크린샷 `screenshot.png`·`screenshot-mobile.png`.
 
+- 12-10 디자인 퇴짜 → Codex 시안 3종 `design/comps/`(A 다크 그레이딩 스위트, B 라이트 필름스쿨 워크북, C 컬렉션 도감). 주인 선택 대기. 선택 후 영어 UI로 구현.
+
 ## 다음
 - 실제 키로 한 번씩 호출해 보기 (Claude는 `output_config.format` + `fallbacks: "default"` 사용).
 - 데모 영상을 진짜 카메라 무브(오르빗·돌리 등)가 보이는 자작 클립으로 교체 — 지금은 ffmpeg 합성 패턴.
