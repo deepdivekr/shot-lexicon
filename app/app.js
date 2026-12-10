@@ -1,4 +1,4 @@
-import { VOCAB, BY_ID, CATS, DOMAINS, inDomain, LANE_KEYS, SRC } from './vocab.js';
+import { VOCAB, BY_ID, CATS, DOMAINS, inDomain, LANE_KEYS, SRC, slotOf } from './vocab.js';
 import { LIMITS, sample, detect, contactSheet } from './detect.js';
 import { PROVIDERS, analyzeShots, manualPrompt, parseManual, analyzeBridge, bridgeHealth } from './providers.js';
 import * as PG from './progress.js';
@@ -183,10 +183,10 @@ function addLabels(shot, labels, src) {
     let a = Math.max(shot.start, Math.min(+l.start || shot.start, shot.end));
     let b = Math.max(a + 0.1, Math.min(+l.end || shot.end, shot.end));
     const conf = Math.max(0, Math.min(1, +l.conf || 0.5));
-    if (['size', 'angle'].includes(catOf(l.id))) {
+    if (slotOf(l.id)) {
       // a shot has exactly one size and one angle: keep the surest answer and drop the rest
       a = shot.start; b = shot.end;
-      const k = S.labels.findIndex(x => x.shot === shot.index && !x.tick && catOf(x.id) === catOf(l.id));
+      const k = S.labels.findIndex(x => x.shot === shot.index && !x.tick && slotOf(x.id) === slotOf(l.id));
       if (k >= 0) { if (S.labels[k].conf >= conf) continue; S.labels.splice(k, 1); }
     }
     S.labels.push({ id: l.id, start: a, end: b, conf, why: String(l.why || ''), src, shot: shot.index });

@@ -9,22 +9,24 @@ export const PROVIDERS = {
   manual:    { label: 'Manual (paste into a chat app)', model: '' },
 };
 
-import { CATS } from './vocab.js';
+import { CATS, SLOTS, slotOf, CUES, AUDIO_ONLY } from './vocab.js';
 const AI_CATS = Object.keys(CATS);
 const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 직접 찾으므로 AI에 묻지 않는다
 // 앱이 직접 찾는 전환(컷·페이드·디졸브)과 같은 뜻의 다른 이름도 AI 후보에서 뺀다
 const LOCAL_LIKE = /\b(dissolve|fade|hard cut|straight cut)\b/i;
-const BASE = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
+const BASE = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !AUDIO_ONLY.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
 
-// shot size and angle each get one fixed answer slot, so a shot can never be both medium and wide
-const ONE = ['size', 'angle'];
+// shot size and angle each get one fixed answer slot (SLOTS), so a shot can never be both medium and wide
 let ALLOWED = BASE.filter(v => inDomain(v.cat, 'cinema'));
 const useDomain = d => { ALLOWED = BASE.filter(v => inDomain(v.cat, d)); };
-const idsOf = cat => BASE.filter(v => v.cat === cat).map(v => v.id);
-const listOf = cat => ALLOWED.filter(v => v.cat === cat).map(v => `${v.id} (${v.en})`).join('; ');
+const idsOf = slot => SLOTS[slot];
+const listOf = slot => SLOTS[slot].map(id => `- ${id}: ${CUES[id]}`).join('\n');
+// names the model may not know (coined by the source collections) carry their one-line meaning
+const KNOWN = ['core', 'mp'];
+const entry = v => KNOWN.includes(v.src) || !v.me ? `${v.id} (${v.en})` : `${v.id} (${v.en}: ${v.me.replace(/\.$/, '')})`;
 function vocabText() {
   const by = {};
-  ALLOWED.filter(v => !ONE.includes(v.cat)).forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en})`));
+  ALLOWED.filter(v => !slotOf(v.id)).forEach(v => (by[v.cat] ??= []).push(entry(v)));
   return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].en}]\n` + l.join('; ')).join('\n\n');
 }
 
@@ -69,14 +71,13 @@ ${cine(d) ? '- "size" and "angle" each hold exactly one id for the whole shot. N
 
 const FORMAT = '{"size":{"id":"ms","conf":0.8,"why":"..."},"angle":{"id":"eye-level","conf":0.8,"why":"..."},"labels":[{"id":"dolly-in","start":0,"end":3.2,"conf":0.8,"why":"..."}]}';
 function slotsText() {
-  return `"size": pick exactly one of: ${listOf('size')}\n"angle": pick exactly one of: ${listOf('angle')}`;
+  return `"size" — how big the main subject is (the person or thing the shot is about). Judge the framing that holds longest; if it changes steadily, judge the middle frames. Pick exactly one:\n${listOf('size')}\n\n"angle" — how high the camera is relative to the subject. Pick exactly one:\n${listOf('angle')}\nWhere the camera looks from (over a shoulder, from behind, from the side) and shot types such as two-shot are labels, not size or angle.`;
 }
-const catOfId = id => ALLOWED.find(v => v.id === id)?.cat;
 // one shot's answer → flat label list: the size and angle slots, then the rest with any stray size/angle dropped
 function flatten(o) {
   if (!o.size && !o.angle) return o.labels ?? [];   // older answers saved before the slots existed
-  const slot = s => s && idsOf(catOfId(s.id)).length && ONE.includes(catOfId(s.id)) ? [{ id: s.id, conf: s.conf, why: s.why }] : [];
-  return [...slot(o.size), ...slot(o.angle), ...(o.labels ?? []).filter(l => !ONE.includes(catOfId(l.id)))];
+  const slot = s => s && slotOf(s.id) ? [{ id: s.id, conf: s.conf, why: s.why }] : [];
+  return [...slot(o.size), ...slot(o.angle), ...(o.labels ?? []).filter(l => !slotOf(l.id))];
 }
 function parseLabels(text) {
   const m = text.match(/\{[\s\S]*\}/);
