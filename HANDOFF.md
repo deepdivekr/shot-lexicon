@@ -29,3 +29,14 @@
 - Demo: `demo.json` now carries authored `cuts` (local detection misses the 4.5 s / 12.2 s cuts on this dark clip — detect.js thresholds still to tune).
 - Test: scratchpad `pw/v2.mjs` (headless, no console errors). Known: Playwright's native click on "Mark as learned" right after selecting a card can miss (smooth scroll); JS click works.
 - Next: Enter deploy, bridge on GitHub, detect.js tuning.
+
+## 2026-12-10 실제 분석 품질 검증 (진행 중)
+- varkas(60s)를 실제 브리지(Claude Code, 코드 453149)로 분석 중. 스크립트: 세션 scratchpad `pw/real.mjs`, 결과: scratchpad `real/`(shotNN.jpg 시트, prompt*.txt, reply-*.json, cache.json, run.log).
+- 다시 돌리기: 브리지 `node bridge/shot-lexicon-bridge.mjs --code 453149` + `python3 -m http.server -d app 8765 --bind 127.0.0.1` 후 `node real.mjs`.
+
+## 모델 비교 (12-10, varkas 32샷, 브리지와 같은 호출)
+- 실제 분석 2차는 Opus 5.5였다(브리지가 `--setting-sources project`라 개인 설정의 Sonnet이 안 먹음).
+- 샷 크기 Opus와 일치: Fable 24/32, Sonnet 22/32, Haiku 13/32. 앵글: 28 / 30 / 20.
+- 어긋난 곳은 Fable·Sonnet은 대부분 경계(FS↔MS, EWS↔WS)였다. Haiku는 명백한 오답(붓는 장면 Insert를 MS로, OTS 홀을 MS로)이 있고 기법을 샷당 2.2개만 붙였다(Opus 4.4).
+- CLI가 보고한 API 환산 금액(영상 1개, Claude Code 기본 지시문 포함): Fable $2.05, Sonnet $0.49, Haiku $0.04.
+- 결론: 공개용 기본은 Sonnet. 결과 파일: scratchpad cmp/ (임시).

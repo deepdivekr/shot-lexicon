@@ -7,6 +7,7 @@ const read = f => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : [];
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const EN = existsSync('vocab-src/en-meanings.json') ? JSON.parse(readFileSync('vocab-src/en-meanings.json', 'utf8')) : {};   // 영문 뜻풀이(id → 문장)
 const out = [], seenName = new Set(), seenId = new Set();
 const add = (v, src, extra = {}) => {
   if (!v.en || !v.ko || !CATS.includes(v.cat)) return;
@@ -22,5 +23,7 @@ for (const v of read('vocab-src/motion-prompt-ko.json')) add({ ...v, id: v.slug 
 for (const v of read('vocab-src/extracted.json')) add(v, v.src?.startsWith('seedance') ? 'seedance' : 'omni');
 
 const by = {}; out.forEach(v => { by[v.cat] = (by[v.cat] || 0) + 1; });
+out.forEach(v => { v.me = EN[v.id] || ''; });
+const miss = out.filter(v => !v.me).length; if (miss) console.log('missing English meaning:', miss);
 writeFileSync('app/vocab-data.js', '// 자동 생성: scripts/build-vocab.mjs. 직접 고치지 말고 vocab-src/를 고친다.\nexport const DATA = ' + JSON.stringify(out) + ';\n');
 console.log('total', out.length, by);
