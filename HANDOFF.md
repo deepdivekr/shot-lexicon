@@ -40,3 +40,6 @@
 - 어긋난 곳은 Fable·Sonnet은 대부분 경계(FS↔MS, EWS↔WS)였다. Haiku는 명백한 오답(붓는 장면 Insert를 MS로, OTS 홀을 MS로)이 있고 기법을 샷당 2.2개만 붙였다(Opus 4.4).
 - CLI가 보고한 API 환산 금액(영상 1개, Claude Code 기본 지시문 포함): Fable $2.05, Sonnet $0.49, Haiku $0.04.
 - 결론: 공개용 기본은 Sonnet. 결과 파일: scratchpad cmp/ (임시).
+- 보강(같은 날): 크기 칸은 크기 8개, 앵글 칸은 카메라 높이 7개만 남기고 판단 기준 문장을 붙였다(투샷·OTS·뒷모습 등은 일반 기법으로). 출처 레포 고유 용어에는 한 줄 뜻을 붙였다. J컷·L컷은 AI에 묻지 않는다.
+  - 모델 간 크기 일치: Opus–Sonnet 22→25, Sonnet–Haiku 14→23, Opus–Haiku 13→19 (32샷 중).
+  - 남은 오답: 무릎에서 잘린 사람을 FS로 보는 경우(#9 Sonnet·Haiku). 지시문이 길어져 Sonnet 영상 1개 $0.49→$0.64.
