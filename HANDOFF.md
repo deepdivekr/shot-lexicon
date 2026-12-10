@@ -48,3 +48,4 @@
 - `docs/SPEC.md`: 최신판 설계서(구조·사전·감지·지시문·브리지·화면·저장·실측·남은 일·Enter 단계 지시).
 - 출처 레포가 지어낸 이름 49개(`AI_SKIP`)를 AI 후보에서 뺌. 사전·컬렉션에는 남음. 지시문 34.0k→30.1k자. 실제 모델 재실행은 안 함.
 - `vocab-src/en-meanings.json`(빌드 입력) 커밋.
+- GitHub 공개 리포: https://github.com/deepdivekr/shot-lexicon (main). 주인이 빈 리포를 만들고 푸시. 이후 커밋은 주인이 말할 때 푸시.

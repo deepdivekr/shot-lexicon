@@ -245,7 +245,7 @@
 | 43.2초 부근 컷 놓침 | 안 고침 |
 | API 키 3사 실제 호출 | 안 함 |
 | 비개발자용 온보딩(AI 선택 → OS 선택 → 설치 명령 → 설치 확인) | 설계만. Claude·Codex는 가능, agy(Gemini)·Grok은 미확인 |
-| 브리지 배포처(GitHub 공개 리포) | 리모트 없음. 공개/비공개 미정 |
+| 브리지 배포처(GitHub 공개 리포) | 공개 리포 github.com/deepdivekr/shot-lexicon (12-10, main) |
 | Enter에서 CSP 메타가 Enter 주입 스크립트를 막는지 | 미확인 |
 | Enter가 빌드 없는 정적 폴더(ES 모듈 그대로)를 서빙하는지, 1.7MB 영상·676KB three.js를 올릴 수 있는지 | 미확인 |
 | GitHub에서 가져온 코드를 Enter에서 조립한 것도 "Enter에서 만든 것"으로 인정되는지 | Henry·Iris에게 물을 것 |
