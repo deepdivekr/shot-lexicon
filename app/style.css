@@ -388,3 +388,25 @@ textarea { width: 100%; min-height: 130px; font: 12px/1.5 var(--mono); backgroun
 .clip-title .seg { margin: 0 0 0 6px; padding: 3px; align-self: center; }
 .clip-title .seg button { padding: 4px 10px; font-size: 12.5px; }
 .drop .seg { margin: 4px 0 2px; }
+
+/* examples of the focused technique from every analyzed clip */
+.uses { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 14px 36px 22px; background: linear-gradient(rgba(11,13,14,0), rgba(11,13,14,.92) 28px, #0b0d0e);
+  animation: usesup .35s var(--spring) both; }
+@keyframes usesup { from { transform: translateY(40px); opacity: 0; } }
+.uses .uh { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 10px; }
+.uses .uh b { font-size: 16px; letter-spacing: -.01em; }
+.uses .uh .tc { color: var(--muted); font-size: 12px; }
+.uses .uh .key { margin-left: auto; }
+.ustrip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.use { margin: 0; flex: none; display: grid; gap: 6px; }
+.use .uv { height: 150px; aspect-ratio: 16/9; border-radius: var(--r1); overflow: hidden; background: #000; box-shadow: var(--raise); display: grid; place-items: center; color: var(--muted); font-size: 12px; text-align: center; padding: 0; }
+.use.tall .uv { aspect-ratio: 9/16; }
+.use.gone .uv { padding: 0 14px; background: repeating-linear-gradient(135deg, #15191b 0 12px, #121516 12px 24px); }
+.use video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.use figcaption { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #c7c4bc; max-width: 100%; }
+.use figcaption span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.use figcaption .tc { color: var(--muted); }
+.unone { color: var(--muted); margin: 8px 0 18px; }
+.coll.with-uses .foot { opacity: 0; pointer-events: none; }
+.coll.with-uses .plate { top: 43%; transform: translate(-90%, -50%) perspective(1200px) rotateY(10deg) scale(.9); }
+.coll .foot { transition: opacity .2s; }

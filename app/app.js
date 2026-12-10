@@ -103,7 +103,7 @@ let demoLoading = false;
 async function load(file, title) {
   if (file.size > LIMITS.maxBytes) return status('Files over 200 MB are not accepted. Trim it and try again.');
   if (S.src) URL.revokeObjectURL(S.src);
-  S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size;
+  S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size; S.file = file;
   S.title = title || file.name.replace(/\.[^.]+$/, '');
   thumbs.clear(); cardCache.clear(); S.newAtLoad = new Set();
   Object.assign(S, { shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
@@ -455,10 +455,11 @@ async function makeThumbs(ids) {
 }
 // every named technique in an analyzed clip joins the collection, with its preview frame as the plate picture
 async function recordFound() {
-  let added = 0;
+  let added = 0; const key = cacheKey({ name: S.name, size: S.size });
+  if (namedTerms().length && S.file) PG.saveClip(key, S.file);
   for (const id of namedTerms()) {
     const l = S.labels.find(x => x.id === id && !x.tick);
-    if (PG.found(id, { clip: S.title, t: l.start, end: l.end })) added++;
+    if (PG.found(id, { clip: S.title, key, t: l.start, end: l.end })) added++;
     if (thumbs.has(id) && (PG.collectedInfo(id)?.clip === S.title || !(await PG.hasPlate(id)))) PG.savePlate(id, thumbs.get(id));
   }
   if (added) { renderStats(true); renderMine(); toast(`+${added} added to your collection`); }

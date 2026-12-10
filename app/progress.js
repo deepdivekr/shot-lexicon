@@ -3,7 +3,7 @@
 // learned: techniques the learner has mastered (quiz answered right, or marked as learned).
 // Plate pictures (a frame from the learner's own video) live in IndexedDB.
 const KEY = 'sl-progress';
-const blank = () => ({ collected: {}, learned: {}, quiz: { right: 0, total: 0, byCat: {} }, days: [], studied: {} });
+const blank = () => ({ collected: {}, learned: {}, uses: {}, quiz: { right: 0, total: 0, byCat: {} }, days: [], studied: {} });
 let P;
 try { P = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { P = blank(); }
 if (!localStorage.getItem(KEY + ':v2')) {   // before v2, "collected" meant learned
@@ -26,9 +26,14 @@ export const quizStats = () => P.quiz;
 // a technique was found in a clip: it joins the collection (first find is kept)
 export function found(id, meta) {
   const fresh = !P.collected[id];
-  if (fresh) { P.collected[id] = { at: Date.now(), how: 'found', ...meta }; touch(); save(); }
+  if (fresh) P.collected[id] = { at: Date.now(), how: 'found', ...meta };
+  // every clip that uses the technique is kept as an example (one per clip)
+  const u = P.uses[id] ??= [];
+  if (meta.key && !u.some(x => x.key === meta.key)) u.push({ key: meta.key, clip: meta.clip, t: meta.t, end: meta.end, at: Date.now() });
+  touch(); save();
   return fresh;
 }
+export const usesOf = id => P.uses[id] || [];
 export function learn(id, how) {
   const fresh = !P.learned[id];
   if (fresh) P.learned[id] = { at: Date.now(), how };
@@ -56,8 +61,8 @@ export function streak() {
 // ---- plate pictures ----
 let dbp;
 const db = () => dbp ??= new Promise((res, rej) => {
-  const r = indexedDB.open('shot-lexicon', 1);
-  r.onupgradeneeded = () => r.result.createObjectStore('plates');
+  const r = indexedDB.open('shot-lexicon', 2);
+  r.onupgradeneeded = () => { for (const s of ['plates', 'clips']) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
 });
 export async function hasPlate(id) {
@@ -75,4 +80,17 @@ export async function loadPlates() {
       c.onerror = () => res(out);
     });
   } catch { return {}; }
+}
+
+// ---- analyzed clips, kept so the collection can replay every example ----
+const reqP = r => new Promise(res => { r.onsuccess = () => res(r.result); r.onerror = () => res(undefined); });
+export async function saveClip(key, blob) {
+  try {
+    const d = await db();
+    if (await reqP(d.transaction('clips').objectStore('clips').count(key))) return;
+    d.transaction('clips', 'readwrite').objectStore('clips').put(blob, key);
+  } catch { /* storage full: examples from this clip just won't play */ }
+}
+export async function getClip(key) {
+  try { const d = await db(); return await reqP(d.transaction('clips').objectStore('clips').get(key)); } catch { return undefined; }
 }

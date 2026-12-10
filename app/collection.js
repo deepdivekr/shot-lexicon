@@ -51,12 +51,15 @@ function setup() {
       m.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(m, camera);
       const hit = ray.intersectObjects(plates.map(p => p.mesh))[0];
-      if (hit) goTo(plates.findIndex(p => p.mesh === hit.object));
+      if (hit) { goTo(plates.findIndex(p => p.mesh === hit.object)); openUses(); }
     } else { target += vel * 8; snap(); }
   });
   addEventListener('resize', size);
   addEventListener('keydown', e => { if (!ctx) return; if (e.key === 'ArrowRight') goTo(focus + 1); if (e.key === 'ArrowLeft') goTo(focus - 1); });
   $('rPrev').onclick = () => goTo(focus - 1); $('rNext').onclick = () => goTo(focus + 1);
+  $('plate').addEventListener('click', e => { if (!e.target.closest('button, a')) openUses(); });
+  $('usesClose').onclick = closeUses;
+  addEventListener('keydown', e => { if (ctx && e.key === 'Escape') closeUses(); });
   built = true;
 }
 
@@ -139,7 +142,7 @@ function build() {
   });
   ring.position.y = 0.1;
   camera.position.set(0, 1.25 + rows * 0.25, radius + 4.6 + rows * 0.4); camera.lookAt(0, 0.1, radius * 0.35);
-  focus = 0; angle = target = 0; vel = 0;
+  focus = 0; angle = target = 0; vel = 0; closeUses();
   $('plate').hidden = !plates.length; $('rPrev').parentElement.hidden = plates.length < 2;
   modes(); tabs(); progress(); detail();
 }
@@ -149,7 +152,7 @@ function turnTo(a) { let d = -a - target; d = ((d + Math.PI) % (Math.PI * 2) + M
 function goTo(i) {
   if (!plates.length) return;
   focus = ((i % plates.length) + plates.length) % plates.length; vel = 0;
-  turnTo(plates[focus].a); detail();
+  turnTo(plates[focus].a); detail(); if (!$('uses').hidden) openUses();
 }
 function snap() {
   if (!plates.length) return;
@@ -249,4 +252,41 @@ export async function open(c) {
   size(); build();
   cancelAnimationFrame(raf); loop();
 }
-export function close() { ctx = null; cancelAnimationFrame(raf); }
+export function close() { ctx = null; cancelAnimationFrame(raf); closeUses(); }
+
+// ---- every clip that used the focused technique, playing in a strip along the bottom ----
+const urls = new Map();   // clip key → object URL, made once per session
+async function urlOf(key) {
+  if (!urls.has(key)) { const b = await PG.getClip(key); urls.set(key, b ? URL.createObjectURL(b) : null); }
+  return urls.get(key);
+}
+let usesFor = null;
+async function openUses() {
+  const p = plates[focus]; if (!p || !PG.isCollected(p.v.id)) return closeUses();
+  const v = p.v; if (usesFor === v.id && !$('uses').hidden) return;
+  usesFor = v.id;
+  const list = PG.usesOf(v.id).slice().sort((a, b) => b.at - a.at).slice(0, 8);
+  $('usesTitle').textContent = v.en;
+  $('usesCount').textContent = list.length ? `${list.length} ${list.length === 1 ? 'clip' : 'clips'} use it` : '';
+  const strip = $('usesStrip'); strip.replaceChildren();
+  $('uses').hidden = false; $('viewColl').classList.add('with-uses');
+  if (!list.length) { strip.innerHTML = '<p class="unone">Analyze a clip that uses this technique and the moment plays here.</p>'; return; }
+  for (const u of list) {
+    const tile = document.createElement('figure'); tile.className = 'use';
+    tile.innerHTML = `<div class="uv"></div><figcaption><span></span><span class="tc">${fmt(u.t || 0)}</span></figcaption>`;
+    tile.querySelector('figcaption span').textContent = u.clip;
+    strip.append(tile);
+    const src = await urlOf(u.key); if (usesFor !== v.id) return;
+    if (!src) { tile.classList.add('gone'); tile.querySelector('.uv').textContent = 'Video not kept in this browser'; continue; }
+    const vid = Object.assign(document.createElement('video'), { muted: true, playsInline: true, src });
+    const end = Math.max(u.end || u.t + 2, (u.t || 0) + 0.8);
+    vid.onloadedmetadata = () => { tile.classList.toggle('tall', vid.videoHeight > vid.videoWidth); vid.currentTime = u.t || 0; vid.play().catch(() => {}); };
+    vid.ontimeupdate = () => { if (vid.currentTime >= end) vid.currentTime = u.t || 0; };
+    tile.querySelector('.uv').append(vid);
+  }
+}
+function closeUses() {
+  usesFor = null; if (!$('uses')) return;
+  $('uses').hidden = true; $('viewColl').classList.remove('with-uses');
+  $('usesStrip').querySelectorAll('video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+}
