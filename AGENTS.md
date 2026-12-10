@@ -8,6 +8,7 @@
 |---|---|
 | `AGENTS.md` | 규칙·작업 순서 |
 | `HANDOFF.md` | 진행 상황 |
+| `docs/SPEC.md` | 최신판 제품 설계서 (이것만 보고 다시 만들 수 있게) |
 | 홈 리포 `wiki/enter-pro-shot-lexicon-design.md` | 설계안 (구조·제약·Enter 배포) |
 
 ## 핵심 결정
