@@ -119,14 +119,14 @@ button, select, input { font: inherit; color: inherit; }
   transform-origin: left center; transition: filter .15s, box-shadow .2s; }
 .bar:hover { filter: brightness(1.15); }
 .bar.sel { box-shadow: 0 0 0 2px var(--ink), 0 8px 22px -4px color-mix(in srgb, var(--c) 70%, transparent); z-index: 2; }
-.bar.pop { animation: barpop .55s var(--spring) both; }
+.bar.popin { animation: barpop .55s var(--spring) both; }
 @keyframes barpop { 0% { transform: translateZ(0) scale(.2, .1); opacity: 0; filter: brightness(2.4); }
   55% { transform: translateZ(40px) scale(1, 1.35); opacity: 1; filter: brightness(1.6); box-shadow: 0 0 24px var(--c); }
   100% { transform: translateZ(0) scale(1); filter: brightness(1); } }
 .bar.growing::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55)); }
 .bar.low { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 4px, transparent 4px 8px), linear-gradient(180deg, color-mix(in srgb, var(--c) 100%, #fff 18%), var(--c) 55%, color-mix(in srgb, var(--c) 82%, #000)); }
 .tick { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); border-radius: 1px; opacity: .8; }
-.tick.pop { animation: tickpop .5s var(--spring) both; }
+.tick.popin { animation: tickpop .5s var(--spring) both; }
 @keyframes tickpop { from { transform: scaleY(0); } }
 .playhead { position: absolute; top: -30px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--amber); box-shadow: 0 0 12px var(--amber); pointer-events: none; z-index: 5; }
 .playhead::before { content: attr(data-t); position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 4px; background: var(--amber); color: #23170a; font: 600 11px var(--mono); }

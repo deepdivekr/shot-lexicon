@@ -241,9 +241,17 @@ function buildTimeline() {
   LANES.forEach((name, li) => {
     // overlapping techniques in one lane stack into sub-rows
     const rowEnd = [], rowOf = new Map();
-    S.labels.filter(l => !l.tick && laneOf(l.id) === li).sort((a, b) => a.start - b.start).forEach(l => {
-      let r = rowEnd.findIndex(e => e <= l.start + 0.01); if (r < 0) r = rowEnd.length;
-      rowEnd[r] = l.end; rowOf.set(l.i, r);
+    // a short bar's name sits beside it, so it takes that room on its row too
+    const secPx = S.duration / Math.max(300, lanes.clientWidth - 148);
+    const span = l => {
+      if ((l.end - l.start) / S.duration >= 0.07) return [l.start, l.end];
+      const w = (BY_ID[l.id].en.length * 7 + 16) * secPx;
+      return l.start / S.duration > 0.6 ? [l.start - w, l.end] : [l.start, l.end + w];
+    };
+    S.labels.filter(l => !l.tick && laneOf(l.id) === li).sort((a, b) => span(a)[0] - span(b)[0]).forEach(l => {
+      const [s, e] = span(l);
+      let r = rowEnd.findIndex(x => x <= s + 0.01); if (r < 0) r = rowEnd.length;
+      rowEnd[r] = e; rowOf.set(l.i, r);
     });
     const h = 6 + 26 * Math.max(1, rowEnd.length);
     lanes.insertAdjacentHTML('beforeend', `<div class="lane-name" style="height:${h}px"><i class="sw" style="background:var(--${LANE_KEYS[li]})"></i>${name}</div>`);
@@ -281,7 +289,7 @@ function reveal(quiet) {
     if (l.start <= t + 0.02) {
       if (!S.revealed.has(l.i)) {
         S.revealed.add(l.i); el.hidden = false; added = true;
-        if (!quiet && S.live) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); if (!l.tick) spark(el, l); }
+        if (!quiet && S.live) { el.classList.remove('popin'); void el.offsetWidth; el.classList.add('popin'); if (!l.tick) spark(el, l); }
       }
       el.hidden = false;
       if (!l.tick) {
