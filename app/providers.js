@@ -16,15 +16,21 @@ const LOCAL_TR = ['hard-cut', 'fade-in', 'fade-out', 'dissolve'];   // 앱이 �
 const LOCAL_LIKE = /\b(dissolve|fade|hard cut|straight cut)\b/i;
 const ALLOWED = VOCAB.filter(v => AI_CATS.includes(v.cat) && !LOCAL_TR.includes(v.id) && !(v.cat === 'tr' && LOCAL_LIKE.test(v.en)));
 
+// shot size and angle each get one fixed answer slot, so a shot can never be both medium and wide
+const ONE = ['size', 'angle'];
+const idsOf = cat => ALLOWED.filter(v => v.cat === cat).map(v => v.id);
+const listOf = cat => ALLOWED.filter(v => v.cat === cat).map(v => `${v.id} (${v.en})`).join('; ');
 function vocabText() {
   const by = {};
-  ALLOWED.forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en})`));
+  ALLOWED.filter(v => !ONE.includes(v.cat)).forEach(v => (by[v.cat] ??= []).push(`${v.id} (${v.en})`));
   return Object.entries(by).map(([c, l]) => `[${c}: ${CATS[c].en}]\n` + l.join('; ')).join('\n\n');
 }
 
+const pick = cat => ({ type: 'object', additionalProperties: false, required: ['id', 'conf', 'why'],
+  properties: { id: { type: 'string', enum: idsOf(cat) }, conf: { type: 'number' }, why: { type: 'string' } } });
 const LABEL_SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['labels'],
-  properties: { labels: { type: 'array', items: {
+  type: 'object', additionalProperties: false, required: ['size', 'angle', 'labels'],
+  properties: { size: pick('size'), angle: pick('angle'), labels: { type: 'array', items: {
     type: 'object', additionalProperties: false, required: ['id', 'start', 'end', 'conf', 'why'],
     properties: {
       id: { type: 'string' },
@@ -39,22 +45,34 @@ The image is a 3x2 contact sheet of 6 frames from this shot in time order (left 
 Shot ${shot.index}: ${shot.start.toFixed(2)}s to ${shot.end.toFixed(2)}s.
 Measured global image motion (positive dx = content moves right, positive dy = content moves down, px per second at 64 px width): dx=${shot.motion.dx}, dy=${shot.motion.dy}. Use it to tell pan/truck/tilt apart; it cannot see zoom or orbit.
 
-Use only these ids:
+${slotsText()}
+
+Other ids, for "labels" only:
 ${vocabText()}
 
 Rules:
-- Give exactly one shot size (size) and one angle (angle) for the whole shot, start=${shot.start.toFixed(2)}, end=${shot.end.toFixed(2)}.
+- "size" and "angle" each hold exactly one id for the whole shot. Never put a size or angle id in "labels".
 - Add any other ids (camera moves, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when the frames clearly show them. Prefer the most specific id. Give each its own start/end inside the shot, read from the frame times.
 - tr only for match-cut, jump-cut, whip-transition, wipe or flash at the very start of this shot.
 - conf is 0 to 1. why is one short English sentence naming what in the frames shows it.
 - Never guess motion you cannot see across frames; if nothing moves, use static.`;
 }
 
+const FORMAT = '{"size":{"id":"ms","conf":0.8,"why":"..."},"angle":{"id":"eye-level","conf":0.8,"why":"..."},"labels":[{"id":"dolly-in","start":0,"end":3.2,"conf":0.8,"why":"..."}]}';
+function slotsText() {
+  return `"size": pick exactly one of: ${listOf('size')}\n"angle": pick exactly one of: ${listOf('angle')}`;
+}
+const catOfId = id => ALLOWED.find(v => v.id === id)?.cat;
+// one shot's answer → flat label list: the size and angle slots, then the rest with any stray size/angle dropped
+function flatten(o) {
+  if (!o.size && !o.angle) return o.labels ?? [];   // older answers saved before the slots existed
+  const slot = s => s && idsOf(catOfId(s.id)).length && ONE.includes(catOfId(s.id)) ? [{ id: s.id, conf: s.conf, why: s.why }] : [];
+  return [...slot(o.size), ...slot(o.angle), ...(o.labels ?? []).filter(l => !ONE.includes(catOfId(l.id)))];
+}
 function parseLabels(text) {
   const m = text.match(/\{[\s\S]*\}/);
   if (!m) throw new Error('No JSON found in the reply');
-  const j = JSON.parse(m[0]);
-  return j.labels ?? j.shots ?? [];
+  return flatten(JSON.parse(m[0]));
 }
 
 let anthropicMod;
@@ -79,7 +97,7 @@ async function callOpenAI({ key, model }, img, text) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
     body: JSON.stringify({ model, response_format: { type: 'json_object' }, messages: [{ role: 'user', content: [
-      { type: 'text', text: text + '\nReturn JSON: {"labels":[{"id","start","end","conf","why"}]}' },
+      { type: 'text', text: text + '\nReturn only JSON: ' + FORMAT },
       { type: 'image_url', image_url: { url: img } },
     ] }] }),
   });
@@ -93,7 +111,7 @@ async function callGemini({ key, model }, img, text) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ parts: [{ inline_data: { mime_type: 'image/jpeg', data: img.split(',')[1] } },
-        { text: text + '\nReturn JSON: {"labels":[{"id","start","end","conf","why"}]}' }] }],
+        { text: text + '\nReturn only JSON: ' + FORMAT }] }],
       generationConfig: { responseMimeType: 'application/json' },
     }),
   });
@@ -124,11 +142,13 @@ export async function analyzeShots(cfg, shots, onShot) {
 export function manualPrompt(shots) {
   const head = `You label film technique. I attached ${shots.length} contact-sheet images named shot01.jpg, shot02.jpg, ... Each is a 3x2 grid of 6 frames from one shot in time order, with frame times printed in each cell.
 
-Use only these ids:
+${slotsText()}
+
+Other ids, for "labels" only:
 ${vocabText()}
 
-For every shot give exactly one size id and one angle id for the whole shot, plus any other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
-Return only JSON: {"shots":[{"shot":1,"labels":[{"id":"ms","start":0,"end":3.2,"conf":0.8,"why":"..."}]}]}
+For every shot fill "size" and "angle" with exactly one id each for the whole shot; never put a size or angle id in "labels". Add other ids (camera move, composition, staging, lens, lighting, color/look, style, motion graphics, effects, web/UI motion) to "labels" only when clearly visible — prefer the most specific id, each with start/end seconds read from the frame times. conf 0..1, why = one short English sentence.
+Return only JSON: {"shots":[{"shot":1,${FORMAT.slice(1)}]}
 
 Shots:`;
   return head + '\n' + shots.map(s => `shot${String(s.index).padStart(2, '0')}.jpg = shot ${s.index}, ${s.start.toFixed(2)}s–${s.end.toFixed(2)}s, frame times ${s.sheetTimes.join(', ')}, motion dx=${s.motion.dx} dy=${s.motion.dy}`).join('\n');
@@ -139,7 +159,7 @@ export function parseManual(text) {
   if (!m) throw new Error('No JSON found in the pasted text');
   const j = JSON.parse(m[0]);
   if (!Array.isArray(j.shots)) throw new Error('The JSON has no "shots" list');
-  return j.shots;
+  return j.shots.map(s => ({ shot: s.shot ?? s.index, labels: flatten(s) }));
 }
 
 // 로컬 브리지: 내 PC의 claude / codex CLI가 분석한다(내 구독 한도 사용). 샷 6개씩 한 번에 보낸다.
