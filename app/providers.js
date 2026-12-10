@@ -137,6 +137,7 @@ export async function analyzeShots(cfg, shots, onShot) {
     while (queue.length) {
       const s = queue.shift();
       let err;
+      await cfg.prepare?.([s]);
       for (let a = 0; a < 3; a++) {
         try { onShot(s, await CALL[cfg.provider](cfg, s.sheet, shotPrompt(s, cfg.domain))); err = null; break; }
         catch (e) { err = e; await new Promise(r => setTimeout(r, 1500 * (a + 1))); }
@@ -185,6 +186,7 @@ export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
     while (batches.length) {
       const b = batches.shift();
       try {
+        await cfg.prepare?.(b);
         const r = await fetch(`${BRIDGE_URL}/analyze`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Pair-Code': cfg.key },
           body: JSON.stringify({ engine: cfg.engine, model: cfg.model || undefined, prompt: manualPrompt(b, cfg.domain),
@@ -195,5 +197,5 @@ export async function analyzeBridge(cfg, shots, onBatch, size = 6) {
       } catch (e) { onBatch(b, null, e); }
     }
   };
-  await Promise.all([worker(), worker()]);
+  await Promise.all([worker(), worker(), worker()]);   // three batches at once: images arrive faster than one or two CLIs can answer
 }

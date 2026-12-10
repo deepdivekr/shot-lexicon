@@ -106,7 +106,7 @@ async function load(file, title) {
   S.src = URL.createObjectURL(file); S.name = file.name; S.size = file.size; S.file = file;
   S.title = title || file.name.replace(/\.[^.]+$/, '');
   thumbs.clear(); cardCache.clear(); S.newAtLoad = new Set();
-  Object.assign(S, { shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
+  Object.assign(S, { sheetsDone: null, shots: [], labels: [], sel: -1, loop: false, maxT: 0, revealed: new Set(), shownCards: new Set(), studiedShown: false });
   closeQuiz();
   player.src = S.src;
   $('drop').hidden = true; setLoading(true);
@@ -158,13 +158,24 @@ for (const id of ['domPick', 'domClip']) $(id).addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation(); setDomain(b.dataset.d);
 });
 // shot images are only needed when an AI looks at the clip, so they are made then, not on load
-async function ensureSheets() {
-  if (S.shots.every(s => s.sheet)) return;
-  const work = document.createElement('video'); work.muted = true; work.src = S.src;
-  await new Promise(r => { work.onloadeddata = r; });
-  for (const s of S.shots) { if (!s.sheet) s.sheet = await contactSheet(work, s); status(`Making shot images… ${s.index}/${S.shots.length}`, s.index / S.shots.length); if (S.busy) busy({ ...S.busy, line: `Making one image per shot… ${s.index} of ${S.shots.length}`, p: s.index / S.shots.length }); }
-  work.removeAttribute('src'); work.load();
+// Shot images are made in order in the background; the AI gets each batch as soon as its images exist,
+// so making images and analyzing overlap instead of one waiting for the other.
+function startSheets() {
+  if (S.sheetsDone) return S.sheetsDone;
+  for (const s of S.shots) if (!s.sheet) s.sheetReady = new Promise(r => { s.sheetDone = r; });
+  S.sheetsDone = (async () => {
+    const todo = S.shots.filter(s => !s.sheet); if (!todo.length) return;
+    const work = document.createElement('video'); work.muted = true; work.src = S.src;
+    await new Promise(r => { work.onloadeddata = r; });
+    for (const s of todo) {
+      s.sheet = await contactSheet(work, s); s.sheetDone();
+      if (S.busy?.prep) busy({ ...S.busy, line: `Making one image per shot… ${s.index} of ${S.shots.length}`, p: s.index / S.shots.length });
+    }
+    work.removeAttribute('src'); work.load();
+  })();
+  return S.sheetsDone;
 }
+const sheetsFor = shots => Promise.all(shots.map(s => s.sheet || s.sheetReady));
 
 function addLabels(shot, labels, src) {
   for (const l of labels || []) {
@@ -209,17 +220,19 @@ $('analyze').onclick = async e => {
   }
   $('connPop').hidden = true;
   if (provider === 'bridge' && !$('key').value.trim()) return busy({ title: 'Type the pairing code first', line: 'Open Connect AI and type the 6-digit code the bridge printed.', bad: true });
-  busy({ title: 'Getting the clip ready for the AI', line: 'Making one image per shot…', p: 0 }); anBtn('Preparing…');
-  await ensureSheets();
-  if (provider === 'manual') { busy(null); anBtn(); return openManual(); }
+  startSheets();
+  if (provider === 'manual') {
+    busy({ title: 'Getting the clip ready', line: 'Making one image per shot…', p: 0, prep: true }); anBtn('Preparing…');
+    await S.sheetsDone; busy(null); anBtn(); return openManual();
+  }
   const key = $('key').value.trim();
   const keep = () => { S.labels = S.labels.filter(l => l.src === 'local'); };
   if (provider === 'bridge') {
     if (!key) return status('Type the 6-digit pairing code the bridge printed.');
     const eng = ENGINE_NAME[$('engine').value];
     keep(); const results = []; let done = 0, fails = 0, lastErr = '';
-    busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6. Each batch takes 1–3 minutes.`, p: 0 }); anBtn(`Analyzing… 0/${S.shots.length}`);
-    await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim(), domain: S.domain }, S.shots, (batch, shotRes, err) => {
+    busy({ title: `Your ${eng} is analyzing the clip`, line: `Sending ${S.shots.length} shots in batches of 6 as their images are made. Each batch takes about 25 seconds.`, p: 0 }); anBtn(`Analyzing… 0/${S.shots.length}`);
+    await analyzeBridge({ key, engine: $('engine').value, model: $('model').value.trim(), domain: S.domain, prepare: sheetsFor }, S.shots, (batch, shotRes, err) => {
       done += batch.length; if (err) { fails += batch.length; lastErr = err.message; }
       else for (const r of shotRes) { const sh = S.shots[r.shot - 1]; if (sh) { addLabels(sh, r.labels, 'ai'); results.push(r); } }
       busy({ title: `Your ${eng} is analyzing the clip`, line: `${done} of ${S.shots.length} shots done${fails ? ` · ${fails} failed` : ''}`, p: done / S.shots.length }); anBtn(`Analyzing… ${done}/${S.shots.length}`);
@@ -235,7 +248,7 @@ $('analyze').onclick = async e => {
   if (!key) return status('Add your API key. It is stored only in this browser.');
   if (!confirm(`This sends ${S.shots.length} requests (${S.shots.length} images) to ${PROVIDERS[provider].label}. The key owner is billed. Continue?`)) return;
   keep(); const results = []; let done = 0, fails = 0;
-  await analyzeShots({ provider, key, model: $('model').value, domain: S.domain }, S.shots, (shot, labels, err) => {
+  await analyzeShots({ provider, key, model: $('model').value, domain: S.domain, prepare: sheetsFor }, S.shots, (shot, labels, err) => {
     done++; if (err) fails++; else { addLabels(shot, labels, 'ai'); results.push({ shot: shot.index, labels }); }
     status(`Analyzing… ${done}/${S.shots.length}${fails ? ` (${fails} failed)` : ''}${err ? ' · ' + err.message : ''}`, done / S.shots.length);
     labelsChanged(); makeThumbs(namedTerms()).then(() => { renderList(); recordFound(); });
