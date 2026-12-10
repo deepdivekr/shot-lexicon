@@ -114,7 +114,7 @@ async function load(file, title) {
   $('clipMeta').textContent = `${fmtShort(S.duration)} · ${shots.length} shots`;
   $('tDur').textContent = fmt(S.duration);
   labelsChanged();
-  if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); setLoading(false); seek(0); status(`${shots.length} shots found. Press play.`, 1); }
+  if (!demoLoading) { await makeThumbs(namedTerms()); renderList(); setLoading(false); seek(0); status(namedTerms().length ? `${shots.length} shots found. Press play.` : `${shots.length} shots found. Connect AI to name the techniques in them.`, 1); }
 }
 const cacheKey = f => `sl-res:${f.name}:${f.size}`;
 // shot images are only needed when an AI looks at the clip, so they are made then, not on load
@@ -347,7 +347,11 @@ function renderList() {
   const list = $('list');
   checkStudied();
   if (!S.shots.length) { list.innerHTML = `<div class="empty"><b>Nothing here yet</b>Drop a clip or try the demo. Every technique the clip uses lands here as the video plays.</div>`; return; }
-  if (!total) { list.innerHTML = `<div class="empty"><b>${S.labels.length ? 'Only cuts so far' : 'No techniques yet'}</b>Connect AI to name the camera moves, framing and look in each shot.</div>`; return; }
+  if (!total) {
+    list.innerHTML = `<div class="empty"><b>Only cuts and fades so far</b>This browser can find cuts on its own. Naming camera moves, framing and look needs your AI.<br><button class="key amber" id="askAI" style="margin-top:14px">Name the techniques with AI</button></div>`;
+    $('askAI').onclick = e => { e.stopPropagation(); $('connPop').hidden = false; };
+    return;
+  }
   if (!ids.length) { list.innerHTML = `<div class="empty"><b>${S.tab === 'all' ? 'Press play' : 'None in this tab'}</b>${S.tab === 'all' ? 'Techniques appear here the moment the video reaches them.' : ''}</div>`; return; }
   const selId = S.sel >= 0 ? S.labels[S.sel]?.id : null;
   const els = ids.map(id => {
