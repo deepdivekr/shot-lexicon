@@ -38,7 +38,7 @@
 - 영상 60초 이하(넘으면 앞 60초만), 200MB 이하, 샷 40개 이하, 최소 샷 0.3초.
 - 키·개인 이름·개인 경로·채널명을 코드나 데모에 넣지 않는다.
 - 라이선스 미확인 사전(Melies, scene.p10node)의 글·영상은 복사하지 않는다. 링크만 건다.
-- 데모 영상은 직접 만든 것만 쓴다(`app/demo/demo.mp4`, 1.7MB, "Night walk").
+- 데모 영상은 주인 것만 쓴다(`app/demo/demo.mp4`: 주인의 AI 예고편 VARKAS 워터마크 없는 판, 앞 60초, 960px, 4.4MB). `demo.json`의 컷 31개와 라벨 202개는 Opus 분석 한 번의 결과이고 사람이 검수하지 않았다.
 - 빌드 도구 없음. ES 모듈을 그대로 서빙한다. 외부 런타임 의존은 three.js(로컬 vendor), Geist 폰트(Google Fonts), Anthropic SDK(esm.sh, API 키 모드에서만 동적 import)뿐이다.
 
 ## 4. 파일 구조

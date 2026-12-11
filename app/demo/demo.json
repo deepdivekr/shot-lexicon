@@ -1,95 +1,1453 @@
 {
- "note": "Pre-written AI labels for the demo clip (made in this project from generated stills). Cuts, fades and dissolves are found by the app itself.",
- "title": "Night walk",
+ "note": "Pre-written labels for the demo clip (the owner's own AI-made trailer). Labels came from one model run over the clip's 32 shots and were not checked by hand. Cuts are the shot starts from that run.",
+ "title": "VARKAS",
+ "cuts": [
+  2.63,
+  3.63,
+  4.5,
+  5.75,
+  7.88,
+  9.38,
+  10.63,
+  11.75,
+  14.0,
+  14.88,
+  16.0,
+  18.13,
+  20.25,
+  21.75,
+  25.5,
+  26.88,
+  29.63,
+  30.0,
+  30.88,
+  33.25,
+  34.63,
+  36.88,
+  39.0,
+  40.13,
+  41.38,
+  42.5,
+  44.63,
+  46.63,
+  50.63,
+  55.5,
+  57.75
+ ],
  "labels": [
   {
-   "id": "ews",
+   "id": "ws",
    "start": 0.0,
-   "end": 4.5,
-   "conf": 0.84,
-   "why": "The walker is a tiny figure inside the whole intersection."
+   "end": 2.38,
+   "conf": 0.75,
+   "why": "The rider and rearing horse are seen whole on a cliff edge, with lots of sky and landscape around them."
   },
   {
-   "id": "high-angle",
+   "id": "low-angle",
    "start": 0.0,
-   "end": 4.5,
-   "conf": 0.9,
-   "why": "We look straight down on the street from above."
+   "end": 2.38,
+   "conf": 0.7,
+   "why": "The camera sits below the cliff top and looks up at the horse against the sky."
   },
   {
-   "id": "zoom-in",
-   "start": 0.3,
-   "end": 4.5,
+   "id": "static",
+   "start": 0,
+   "end": 2.38,
    "conf": 0.8,
-   "why": "The frame tightens evenly with no change in perspective."
+   "why": "The framing stays locked while the horse rears."
   },
   {
-   "id": "teal-and-orange",
-   "start": 0.0,
-   "end": 16.2,
-   "conf": 0.86,
-   "why": "Teal neon and amber lamps split the palette all the way through."
+   "id": "silhouette",
+   "start": 0,
+   "end": 2.38,
+   "conf": 0.75,
+   "why": "The horse and rider are dark shapes against a bright, cold sky."
+  },
+  {
+   "id": "low-horizon",
+   "start": 0,
+   "end": 2.38,
+   "conf": 0.5,
+   "why": "The clifftop sits low, so the sky fills most of the frame."
+  },
+  {
+   "id": "blowing-dust",
+   "start": 0,
+   "end": 2.38,
+   "conf": 0.4,
+   "why": "Snow and mist blow across the cliff edge."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 0,
+   "end": 2.38,
+   "conf": 0.55,
+   "why": "The image is a cold, pale blue-gray."
+  },
+  {
+   "id": "insert",
+   "start": 2.63,
+   "end": 3.38,
+   "conf": 0.5,
+   "why": "The frame shows only title text on black, with no person."
+  },
+  {
+   "id": "eye-level",
+   "start": 2.63,
+   "end": 3.38,
+   "conf": 0.4,
+   "why": "This is a flat graphic card with no camera height."
+  },
+  {
+   "id": "title-card",
+   "start": 2.63,
+   "end": 3.38,
+   "conf": 0.9,
+   "why": "The title VARKAS appears alone on a black screen between scenes."
+  },
+  {
+   "id": "mcu",
+   "start": 3.63,
+   "end": 4.5,
+   "conf": 0.6,
+   "why": "A seated man is seen from behind, framed around his head and shoulders, with the hall in front of him."
+  },
+  {
+   "id": "eye-level",
+   "start": 3.63,
+   "end": 4.5,
+   "conf": 0.55,
+   "why": "The camera is at about head height behind the seated man."
+  },
+  {
+   "id": "back-shot",
+   "start": 3.63,
+   "end": 4.4,
+   "conf": 0.7,
+   "why": "We see the man from behind as he faces the candlelit hall."
+  },
+  {
+   "id": "one-point-perspective",
+   "start": 3.63,
+   "end": 4.4,
+   "conf": 0.6,
+   "why": "The aisle and rows of seats lead to a central door far ahead."
+  },
+  {
+   "id": "static",
+   "start": 3.63,
+   "end": 4.4,
+   "conf": 0.7,
+   "why": "The camera does not move."
+  },
+  {
+   "id": "low-key",
+   "start": 3.63,
+   "end": 4.4,
+   "conf": 0.6,
+   "why": "The dark hall is lit only by small flames."
   },
   {
    "id": "ms",
    "start": 4.5,
-   "end": 9.0,
-   "conf": 0.82,
-   "why": "The man fills the frame from the waist up."
+   "end": 5.75,
+   "conf": 0.7,
+   "why": "The angry seated man is framed from the waist up."
+  },
+  {
+   "id": "eye-level",
+   "start": 4.5,
+   "end": 5.75,
+   "conf": 0.7,
+   "why": "The camera is level with his face."
+  },
+  {
+   "id": "candlelight",
+   "start": 4.5,
+   "end": 5.75,
+   "conf": 0.75,
+   "why": "Warm candle flames light the scene and fill the dark space."
+  },
+  {
+   "id": "dirty-frame",
+   "start": 4.5,
+   "end": 5.75,
+   "conf": 0.6,
+   "why": "A blurred candle in the foreground partly blocks the right side of the frame."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 4.5,
+   "end": 5.75,
+   "conf": 0.55,
+   "why": "The foreground candle is soft while the man is sharp."
+  },
+  {
+   "id": "static",
+   "start": 4.5,
+   "end": 5.75,
+   "conf": 0.7,
+   "why": "The framing stays fixed."
+  },
+  {
+   "id": "mcu",
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.6,
+   "why": "The man in the foreground is framed from behind at his head and shoulders."
+  },
+  {
+   "id": "eye-level",
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.55,
+   "why": "The camera is at about seated head height."
   },
   {
    "id": "back-shot",
-   "start": 4.5,
-   "end": 9.0,
-   "conf": 0.78,
-   "why": "We follow him from behind and never see his face."
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.7,
+   "why": "He faces away from the camera, toward the hall."
   },
   {
-   "id": "truck",
-   "start": 4.6,
-   "end": 8.6,
-   "conf": 0.76,
-   "why": "The camera slides sideways along the shop window."
+   "id": "one-point-perspective",
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.65,
+   "why": "The aisle lines meet at the far central doorway."
+  },
+  {
+   "id": "static",
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.75,
+   "why": "The camera is locked off."
+  },
+  {
+   "id": "low-key",
+   "start": 5.75,
+   "end": 7.88,
+   "conf": 0.6,
+   "why": "The hall is mostly dark, with only small flames for light."
   },
   {
    "id": "cu",
-   "start": 9.0,
-   "end": 12.2,
+   "start": 7.88,
+   "end": 9.38,
+   "conf": 0.75,
+   "why": "The scarred man's face and shoulders fill much of the frame."
+  },
+  {
+   "id": "eye-level",
+   "start": 7.88,
+   "end": 9.38,
+   "conf": 0.7,
+   "why": "The camera looks level at his face."
+  },
+  {
+   "id": "candlelight",
+   "start": 7.88,
+   "end": 9.38,
    "conf": 0.8,
-   "why": "His head and shoulders fill the frame."
+   "why": "Warm candlelight lights his face against a dark background."
   },
   {
-   "id": "bokeh",
-   "start": 9.0,
-   "end": 12.2,
-   "conf": 0.74,
-   "why": "Street lamps melt into soft round discs behind him."
+   "id": "dirty-frame",
+   "start": 7.88,
+   "end": 9.38,
+   "conf": 0.6,
+   "why": "Out-of-focus candles in the foreground cover the left side of the frame."
   },
   {
-   "id": "pop-in",
-   "start": 9.2,
-   "end": 9.7,
-   "conf": 0.88,
-   "why": "The title scales up past full size and settles."
+   "id": "shallow-dof",
+   "start": 7.88,
+   "end": 9.38,
+   "conf": 0.6,
+   "why": "The foreground candles and background are soft while his face is sharp."
+  },
+  {
+   "id": "static",
+   "start": 7.88,
+   "end": 9.38,
+   "conf": 0.7,
+   "why": "The framing does not change."
+  },
+  {
+   "id": "insert",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.85,
+   "why": "A gloved hand drives a dagger into a parchment map, and no face is the subject."
   },
   {
    "id": "high-angle",
-   "start": 12.2,
-   "end": 16.2,
-   "conf": 0.88,
-   "why": "Back above the intersection, looking down."
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.75,
+   "why": "The camera looks down at a slant onto the tabletop map."
   },
   {
-   "id": "zoom-out",
-   "start": 12.3,
-   "end": 15.6,
-   "conf": 0.82,
-   "why": "The frame widens to reveal more of the street."
+   "id": "static",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.7,
+   "why": "The framing stays fixed and only the hand moves slightly."
+  },
+  {
+   "id": "candlelight",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.8,
+   "why": "Lit candles give warm light to the map while the surroundings stay dark."
+  },
+  {
+   "id": "dirty-frame",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.7,
+   "why": "A blurred dark shoulder blocks the left foreground."
+  },
+  {
+   "id": "low-key",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.65,
+   "why": "Most of the frame is dark with small warm highlights."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 9.38,
+   "end": 10.63,
+   "conf": 0.6,
+   "why": "The foreground figure and the background are soft."
+  },
+  {
+   "id": "ms",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.5,
+   "why": "The nearest horse and soldiers are cut around leg and torso height as they march."
+  },
+  {
+   "id": "low-angle",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.7,
+   "why": "The camera sits low in the snow and looks up at the passing horses and elephants."
+  },
+  {
+   "id": "tracking-shot",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.65,
+   "why": "The camera moves alongside the marching column."
+  },
+  {
+   "id": "layered-depth",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.7,
+   "why": "The horse in front, the soldiers in the middle and the elephants behind create depth."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.6,
+   "why": "Snow haze softens the distant troops."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 10.63,
+   "end": 11.75,
+   "conf": 0.55,
+   "why": "Cold, pale blue-grey tones dominate."
+  },
+  {
+   "id": "ms",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.6,
+   "why": "The caped figure is seen from behind, cut around the waist and hips against the mountains."
+  },
+  {
+   "id": "eye-level",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.6,
+   "why": "The camera is near shoulder height and looks level past the man."
+  },
+  {
+   "id": "back-shot",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.85,
+   "why": "The man faces away toward the valley."
+  },
+  {
+   "id": "rueckenfigur",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.8,
+   "why": "A figure with his back to the camera looks out over a vast landscape."
+  },
+  {
+   "id": "dolly-in",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.55,
+   "why": "The figure grows slightly larger across the frames."
+  },
+  {
+   "id": "symmetry",
+   "start": 11.75,
+   "end": 14.0,
+   "conf": 0.5,
+   "why": "The figure is centred between mountain slopes."
+  },
+  {
+   "id": "ms",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.7,
+   "why": "The bearded man pulling the rope is cut around the waist, with others and an elephant behind."
+  },
+  {
+   "id": "eye-level",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.65,
+   "why": "The camera is roughly at the man's eye height."
+  },
+  {
+   "id": "dirty-frame",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.8,
+   "why": "A blurred dark cloak blocks the left foreground."
+  },
+  {
+   "id": "layered-depth",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.65,
+   "why": "The foreground cloak, the rope-pullers and the elephant with its cart form layers."
+  },
+  {
+   "id": "static",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.5,
+   "why": "The framing barely changes."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 14.0,
+   "end": 14.88,
+   "conf": 0.55,
+   "why": "Cold, muted blue-white tones."
+  },
+  {
+   "id": "ews",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.85,
+   "why": "A line of small elephants walks along a distant ridge in a vast snowy landscape."
+  },
+  {
+   "id": "eye-level",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.55,
+   "why": "The camera looks level across at the ridge line."
+  },
+  {
+   "id": "silhouette",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.8,
+   "why": "The elephants appear as dark shapes against the bright mist."
+  },
+  {
+   "id": "procession-staging",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.7,
+   "why": "The elephants cross the frame in a single-file line."
+  },
+  {
+   "id": "atmospheric-perspective",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.7,
+   "why": "Elephants farther along the line fade into the haze."
+  },
+  {
+   "id": "static",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.6,
+   "why": "The camera holds still."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 14.88,
+   "end": 16.0,
+   "conf": 0.6,
+   "why": "Fog and blowing snow fill the background."
+  },
+  {
+   "id": "mcu",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.7,
+   "why": "The frost-covered man pulling the rope is framed from the chest up."
+  },
+  {
+   "id": "eye-level",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.65,
+   "why": "The camera is level with his face."
+  },
+  {
+   "id": "dolly-in",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.55,
+   "why": "The man grows slightly larger in frame over time."
+  },
+  {
+   "id": "layered-depth",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.65,
+   "why": "The man in front, the haulers in the middle and the elephant behind create depth."
+  },
+  {
+   "id": "rule-of-thirds",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.5,
+   "why": "The man sits on the left third with the elephant on the right."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 16.0,
+   "end": 18.13,
+   "conf": 0.55,
+   "why": "Cold, pale snowy palette."
+  },
+  {
+   "id": "ms",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.65,
+   "why": "The caped man is seen from behind, cut around the thighs, and fills most of the frame height."
+  },
+  {
+   "id": "eye-level",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.6,
+   "why": "The camera sits about at shoulder height behind him and looks level out over the valley."
+  },
+  {
+   "id": "back-shot",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.85,
+   "why": "We see only his back as he faces the mountains."
+  },
+  {
+   "id": "rueckenfigur",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.8,
+   "why": "A lone figure faces away from the camera and looks out at a vast landscape."
+  },
+  {
+   "id": "symmetry",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.5,
+   "why": "The figure is centered between mountain slopes on both sides."
+  },
+  {
+   "id": "cyan-green-grade",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.55,
+   "why": "The whole image leans cool blue-green, with only the red cape standing out."
+  },
+  {
+   "id": "atmospheric-perspective",
+   "start": 18.13,
+   "end": 20.25,
+   "conf": 0.55,
+   "why": "The distant peaks fade into misty haze."
+  },
+  {
+   "id": "fs",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.5,
+   "why": "The lead horse and rider fill the frame height, with only the top cut off."
+  },
+  {
+   "id": "ground-level-shot",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.8,
+   "why": "The lens sits just above the mud and looks level at the charging cavalry."
+  },
+  {
+   "id": "depth-staging",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.75,
+   "why": "The cavalry charges straight toward the camera."
+  },
+  {
+   "id": "slow-motion",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.5,
+   "why": "The horses' strides and flying mud move slowly."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.6,
+   "why": "Smoke and haze soften the riders behind."
+  },
+  {
+   "id": "layered-depth",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.55,
+   "why": "The lead rider, the line of horsemen and the smoky sky form separate layers."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 20.25,
+   "end": 21.75,
+   "conf": 0.5,
+   "why": "Colors are muted to cold grays, apart from the red cape."
+  },
+  {
+   "id": "ms",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.6,
+   "why": "In the middle frames the seated senator is framed from the waist up as the camera pushes from a wide view to a near close-up."
+  },
+  {
+   "id": "eye-level",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.7,
+   "why": "The camera is about at the seated man's eye height."
+  },
+  {
+   "id": "dolly-in",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.8,
+   "why": "The camera steadily pushes toward the man on the throne."
+  },
+  {
+   "id": "ots",
+   "start": 21.75,
+   "end": 24.6,
+   "conf": 0.55,
+   "why": "The messenger's shoulder and scroll sit in the foreground facing the senator."
+  },
+  {
+   "id": "candlelight",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.6,
+   "why": "Candelabras give warm light in a dark hall."
+  },
+  {
+   "id": "practical-lighting",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.6,
+   "why": "The visible candles act as the room's light sources."
+  },
+  {
+   "id": "low-key",
+   "start": 21.75,
+   "end": 25.5,
+   "conf": 0.55,
+   "why": "The hall is mostly dark, with only pools of warm light."
+  },
+  {
+   "id": "symmetry",
+   "start": 23.9,
+   "end": 25.5,
+   "conf": 0.5,
+   "why": "The throne sits centered between matching candelabras."
+  },
+  {
+   "id": "fs",
+   "start": 25.5,
+   "end": 26.88,
+   "conf": 0.45,
+   "why": "The lead horse's body and legs fill the frame height as it reaches the camera."
+  },
+  {
+   "id": "ground-level-shot",
+   "start": 25.5,
+   "end": 26.88,
+   "conf": 0.8,
+   "why": "The camera sits at mud level and looks across the ground."
+  },
+  {
+   "id": "depth-staging",
+   "start": 25.5,
+   "end": 26.88,
+   "conf": 0.7,
+   "why": "The horse charges right up to the lens."
+  },
+  {
+   "id": "exit-past-camera",
+   "start": 26.07,
+   "end": 26.88,
+   "conf": 0.55,
+   "why": "The lead horse moves past the camera, its cape filling one side of the frame."
+  },
+  {
+   "id": "slow-motion",
+   "start": 25.5,
+   "end": 26.88,
+   "conf": 0.5,
+   "why": "The hooves and mud splashes move slowly."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 25.5,
+   "end": 26.88,
+   "conf": 0.55,
+   "why": "Smoke and haze hang behind the line of riders."
+  },
+  {
+   "id": "ws",
+   "start": 26.88,
+   "end": 29.63,
+   "conf": 0.6,
+   "why": "For most of the shot, many soldiers and horsemen are seen full-body within a wide battlefield."
+  },
+  {
+   "id": "eye-level",
+   "start": 26.88,
+   "end": 29.63,
+   "conf": 0.55,
+   "why": "The camera is at about head height among the charging infantry."
+  },
+  {
+   "id": "pan",
+   "start": 26.88,
+   "end": 28.7,
+   "conf": 0.45,
+   "why": "The view drifts sideways across the battle line."
+  },
+  {
+   "id": "handheld",
+   "start": 26.88,
+   "end": 28.7,
+   "conf": 0.4,
+   "why": "The framing jostles slightly among the soldiers."
+  },
+  {
+   "id": "layered-depth",
+   "start": 26.88,
+   "end": 28.7,
+   "conf": 0.6,
+   "why": "Shields in front, fighters in the middle and the army and smoke behind make clear layers."
+  },
+  {
+   "id": "natural-wipe",
+   "start": 28.94,
+   "end": 29.63,
+   "conf": 0.6,
+   "why": "A horse's red cape sweeps across and covers the frame."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 26.88,
+   "end": 29.63,
+   "conf": 0.5,
+   "why": "Dark smoke plumes and haze fill the background."
+  },
+  {
+   "id": "insert",
+   "start": 29.63,
+   "end": 30.0,
+   "conf": 0.3,
+   "why": "The frame shows only dark red cloth fading out, with no face."
+  },
+  {
+   "id": "eye-level",
+   "start": 29.63,
+   "end": 30.0,
+   "conf": 0.3,
+   "why": "No clear camera height can be read, so level is the default."
+  },
+  {
+   "id": "natural-wipe",
+   "start": 29.63,
+   "end": 29.88,
+   "conf": 0.45,
+   "why": "The dark red cape still fills the frame from the previous wipe."
+  },
+  {
+   "id": "crushed-blacks",
+   "start": 29.63,
+   "end": 30.0,
+   "conf": 0.5,
+   "why": "The image sinks to complete black with no detail."
+  },
+  {
+   "id": "mcu",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.75,
+   "why": "The camera pushes in from a waist-level framing to a chest-cut framing of the seated man, so the middle frames read as a medium close-up."
+  },
+  {
+   "id": "eye-level",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.8,
+   "why": "The camera sits at about the seated man's eye height and looks level at him."
+  },
+  {
+   "id": "dolly-in",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.8,
+   "why": "The frame steadily tightens on the man while the candelabras grow larger and spread outward, so the camera is moving forward."
+  },
+  {
+   "id": "symmetry",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.7,
+   "why": "The man sits centered on the throne with candelabras balanced on both sides."
+  },
+  {
+   "id": "practical-lighting",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.6,
+   "why": "Visible candelabras appear to be the scene's light sources."
+  },
+  {
+   "id": "low-key",
+   "start": 55.5,
+   "end": 57.75,
+   "conf": 0.65,
+   "why": "The dark robe and shadowy hall make the frame mostly dark, with few bright areas."
+  },
+  {
+   "id": "direct-address",
+   "start": 56.44,
+   "end": 57.75,
+   "conf": 0.55,
+   "why": "After looking down, the man raises his eyes and stares straight into the lens."
+  },
+  {
+   "id": "ws",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.7,
+   "why": "The lone figure is shown full-body and takes up only about a third of the frame height, with lots of battlefield around him."
+  },
+  {
+   "id": "eye-level",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.65,
+   "why": "The camera looks level across the field at about standing height."
+  },
+  {
+   "id": "static",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.75,
+   "why": "The framing stays fixed while only the cape and atmosphere move."
+  },
+  {
+   "id": "rueckenfigur",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.75,
+   "why": "The figure faces away from the camera, looking out over the battlefield."
+  },
+  {
+   "id": "wind-blown-costume",
+   "start": 59.06,
+   "end": 60.0,
+   "conf": 0.7,
+   "why": "The red cape flares out strongly in the wind while the figure stands still."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.7,
+   "why": "Cold gray-teal tones dominate, with the red cape as the only strong color."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.6,
+   "why": "Mist makes the distant field look hazy and faded."
+  },
+  {
+   "id": "overcast-soft-light",
+   "start": 57.75,
+   "end": 60.0,
+   "conf": 0.6,
+   "why": "A heavy cloudy sky gives flat light with almost no shadows."
+  },
+  {
+   "id": "insert",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.85,
+   "why": "A detail of a jug pouring dark liquid into a candle-ringed basin, with no person in frame."
+  },
+  {
+   "id": "high-angle",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.65,
+   "why": "The camera looks down at a slant onto the basin."
+  },
+  {
+   "id": "static",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.75,
+   "why": "The framing stays fixed while the liquid pours."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.7,
+   "why": "The foreground candles are soft while the stream is sharp."
+  },
+  {
+   "id": "bokeh",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.6,
+   "why": "Out-of-focus candle flames blur into glowing discs."
+  },
+  {
+   "id": "candlelight",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.8,
+   "why": "Many candles are the warm light source in a dark room."
+  },
+  {
+   "id": "low-key",
+   "start": 40.13,
+   "end": 41.38,
+   "conf": 0.6,
+   "why": "Dark surroundings with only small warm highlights."
+  },
+  {
+   "id": "ms",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.7,
+   "why": "The warrior is framed from about the thighs up as he kicks the shield."
+  },
+  {
+   "id": "eye-level",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.65,
+   "why": "The camera is level with the fighters."
+  },
+  {
+   "id": "pan",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.55,
+   "why": "The frame drifts sideways with the kick and the falling soldier."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.65,
+   "why": "Smoke and haze soften the battlefield behind them."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.55,
+   "why": "The background soldiers are blurred."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 41.38,
+   "end": 42.5,
+   "conf": 0.5,
+   "why": "Cool, muted tones apart from the red cloak."
+  },
+  {
+   "id": "insert",
+   "start": 42.5,
+   "end": 44.63,
+   "conf": 0.6,
+   "why": "Most of the shot holds on a close detail of the blood-filled basin after a short battlefield fall."
+  },
+  {
+   "id": "high-angle",
+   "start": 42.5,
+   "end": 44.63,
+   "conf": 0.55,
+   "why": "The camera looks down at a slant into the basin."
+  },
+  {
+   "id": "match-cut",
+   "start": 43.03,
+   "end": 43.39,
+   "conf": 0.5,
+   "why": "Mud splashing on the battlefield cuts to dark liquid in the ritual basin."
+  },
+  {
+   "id": "candlelight",
+   "start": 43.39,
+   "end": 44.63,
+   "conf": 0.75,
+   "why": "Candles ring the basin and light it warmly."
+  },
+  {
+   "id": "low-key",
+   "start": 43.39,
+   "end": 44.63,
+   "conf": 0.55,
+   "why": "Dark liquid and surroundings with small warm highlights."
+  },
+  {
+   "id": "insert",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.85,
+   "why": "A single candle fills the frame as an object detail."
+  },
+  {
+   "id": "eye-level",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.7,
+   "why": "The camera is level with the candle flame."
+  },
+  {
+   "id": "static",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.7,
+   "why": "The framing holds steady on the candle."
+  },
+  {
+   "id": "firelight-flicker",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.6,
+   "why": "The flame gutters and bends, changing the light."
+  },
+  {
+   "id": "lens-flare",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.6,
+   "why": "A horizontal flare streak runs out from the flame."
+  },
+  {
+   "id": "low-key",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.7,
+   "why": "A black background with one warm light source."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 44.63,
+   "end": 46.63,
+   "conf": 0.55,
+   "why": "The background falls away into blur."
+  },
+  {
+   "id": "cu",
+   "start": 46.63,
+   "end": 50.63,
+   "conf": 0.65,
+   "why": "The middle frames tighten to the shouting face and shoulders."
+  },
+  {
+   "id": "eye-level",
+   "start": 46.63,
+   "end": 50.63,
+   "conf": 0.65,
+   "why": "The camera is level with his face."
+  },
+  {
+   "id": "dolly-in",
+   "start": 46.63,
+   "end": 50.63,
+   "conf": 0.75,
+   "why": "The framing pushes steadily from a medium shot into a close-up of the face."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 47.63,
+   "end": 50.63,
+   "conf": 0.6,
+   "why": "The soldiers behind are soft."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 46.63,
+   "end": 50.63,
+   "conf": 0.5,
+   "why": "Smoky haze fills the battlefield background."
+  },
+  {
+   "id": "ws",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.75,
+   "why": "A small full-body figure walks away between ranks of kneeling soldiers."
+  },
+  {
+   "id": "eye-level",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.55,
+   "why": "The camera looks level down the path."
+  },
+  {
+   "id": "static",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.6,
+   "why": "The camera holds still as the figure walks away."
+  },
+  {
+   "id": "one-point-perspective",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.65,
+   "why": "The kneeling ranks and the path converge at the center."
+  },
+  {
+   "id": "symmetry",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.6,
+   "why": "Matching rows of soldiers frame the central path."
+  },
+  {
+   "id": "back-shot",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.7,
+   "why": "The figure is seen from behind."
+  },
+  {
+   "id": "depth-staging",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.65,
+   "why": "The figure walks away into the depth of the frame."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.6,
+   "why": "Smoke makes the distant ranks hazier."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 50.63,
+   "end": 55.5,
+   "conf": 0.5,
+   "why": "Muted gray tones with a red accent on the cloak."
+  },
+  {
+   "id": "ews",
+   "start": 30.0,
+   "end": 30.88,
+   "conf": 0.1,
+   "why": "Every frame is fully black, so there is no subject to measure; this size is a placeholder."
+  },
+  {
+   "id": "eye-level",
+   "start": 30.0,
+   "end": 30.88,
+   "conf": 0.1,
+   "why": "The frames are black, so no camera angle can be seen; this angle is a placeholder."
+  },
+  {
+   "id": "blackout-beat",
+   "start": 30.0,
+   "end": 30.88,
+   "conf": 0.7,
+   "why": "A short fully black pause comes right before a striking battle shot appears."
+  },
+  {
+   "id": "static",
+   "start": 30.0,
+   "end": 30.88,
+   "conf": 0.4,
+   "why": "Nothing in the black frames changes."
+  },
+  {
+   "id": "ms",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.55,
+   "why": "In the middle frames the elephant has come so close that its body is cut by the frame and its head is off the top."
+  },
+  {
+   "id": "ground-level-shot",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.65,
+   "why": "The lens sits just above the rubble-strewn ground and looks across it at the elephant's legs."
+  },
+  {
+   "id": "static",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.7,
+   "why": "The framing stays fixed while the elephant walks toward the camera."
+  },
+  {
+   "id": "depth-staging",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.75,
+   "why": "The elephant comes straight toward the lens until it fills the frame."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.7,
+   "why": "Thick dark smoke fills the background behind the fires."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 30.88,
+   "end": 33.25,
+   "conf": 0.5,
+   "why": "Cold, muted gray-green tones fill the frame, broken only by the orange fire."
+  },
+  {
+   "id": "fs",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.55,
+   "why": "The whole elephant and its rider fill most of the frame height."
+  },
+  {
+   "id": "low-angle",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.55,
+   "why": "The camera sits low among the fallen soldiers and looks slightly up at the elephant."
+  },
+  {
+   "id": "lateral-staging",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.6,
+   "why": "The elephant charges across the frame from left to right through the soldiers."
+  },
+  {
+   "id": "wire-work",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.6,
+   "why": "Soldiers fly high through the air after the elephant hits them."
+  },
+  {
+   "id": "atmospheric-haze",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.6,
+   "why": "Smoke and haze make the background fade."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 33.25,
+   "end": 34.63,
+   "conf": 0.5,
+   "why": "The palette is cold and muted gray-teal."
+  },
+  {
+   "id": "ws",
+   "start": 34.63,
+   "end": 36.88,
+   "conf": 0.45,
+   "why": "The shot shows the wide battle and a mounted rider with plenty of space around them, while soldiers in front are cut off."
+  },
+  {
+   "id": "eye-level",
+   "start": 34.63,
+   "end": 36.88,
+   "conf": 0.6,
+   "why": "The camera is at the height of the soldiers' heads and looks level."
+  },
+  {
+   "id": "truck",
+   "start": 34.63,
+   "end": 36.88,
+   "conf": 0.45,
+   "why": "The view moves sideways along the front line as the soldiers slide past."
+  },
+  {
+   "id": "layered-depth",
+   "start": 34.63,
+   "end": 36.88,
+   "conf": 0.65,
+   "why": "Soldiers in front, riders in the middle and the army stretching to the horizon overlap in layers."
+  },
+  {
+   "id": "motion-blur",
+   "start": 35.94,
+   "end": 36.88,
+   "conf": 0.5,
+   "why": "The soldiers in front smear as they move fast."
+  },
+  {
+   "id": "desaturated-grade",
+   "start": 34.63,
+   "end": 36.88,
+   "conf": 0.5,
+   "why": "Muted cold colors under a gray sky."
+  },
+  {
+   "id": "ws",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.6,
+   "why": "Both kneeling figures appear whole, with lots of temple space around them."
+  },
+  {
+   "id": "eye-level",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.55,
+   "why": "The camera is about at the height of the kneeling figures and looks level."
+  },
+  {
+   "id": "two-shot",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.8,
+   "why": "A man and a child kneel facing each other across the brazier."
+  },
+  {
+   "id": "profile-shot",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.55,
+   "why": "Both figures are seen side-on facing each other."
+  },
+  {
+   "id": "symmetry",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.5,
+   "why": "The brazier and the statue line up in the center, with one figure on each side."
+  },
+  {
+   "id": "candlelight",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.6,
+   "why": "Candles and the fire in the brazier light the dark temple warmly."
+  },
+  {
+   "id": "low-key",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.6,
+   "why": "Most of the frame is dark, with small pools of warm light."
+  },
+  {
+   "id": "static",
+   "start": 36.88,
+   "end": 39.0,
+   "conf": 0.5,
+   "why": "The framing stays almost unchanged."
+  },
+  {
+   "id": "insert",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.55,
+   "why": "The detail shows hands held over the fire, and the child's face is only partly visible behind them."
+  },
+  {
+   "id": "eye-level",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.45,
+   "why": "The camera is roughly level with the hands and the child's eyes, perhaps slightly above."
+  },
+  {
+   "id": "firelight-flicker",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.75,
+   "why": "The flames flare and flicker, changing the warm light on the hands and face."
+  },
+  {
+   "id": "shallow-dof",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.6,
+   "why": "The hands are sharp while the candles behind are blurred."
+  },
+  {
+   "id": "bokeh",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.6,
+   "why": "The background candles blur into soft glowing shapes."
+  },
+  {
+   "id": "low-key",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.55,
+   "why": "The surroundings are dark, and only the fire lights the subject."
+  },
+  {
+   "id": "static",
+   "start": 39.0,
+   "end": 40.13,
+   "conf": 0.5,
+   "why": "The framing stays fixed."
   }
- ],
- "cuts": [
-  4.5,
-  9.0,
-  12.2
  ]
 }
