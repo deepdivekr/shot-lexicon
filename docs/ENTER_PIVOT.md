@@ -32,14 +32,38 @@ Enter Pro 에이전트에 붙여 넣는 지시문이다. 첫 메시지(0단계)�
 
 ---
 
-## 1단계 — 분석 기능 걷어내기
+## 1단계 — 분석 기능 걷어내기 (12-12 Enter 0단계 보고를 반영해 고침)
+
+Enter 쪽 실제 구조: Next 앱(`/`·`/ko` 두 빌드), `studio-app.tsx`가 중심, Supabase 함수 `analyze-shots-*`와 테이블 `shot_ai_usage`·`shot_ai_budget`가 있다. 아래 지시문은 그 보고의 파일 이름을 그대로 쓴다.
 
 ```
-보고해 주신 내용 기준으로 [빠지는 것]을 걷어 내 주세요.
-- 업로드, 컷 감지, AI 연결, 분석 버튼, 연결 팝업과 그 코드·파일을 지웁니다.
-- 퀴즈·컬렉션·진행도·학습 표시는 그대로 동작해야 합니다. 저장된 진행도(localStorage)는 지우거나 키 이름을 바꾸지 마세요. 기존 사용자의 기록이 남아야 합니다.
-- 상단 내비게이션은 "Dictionary / Study / Collection" 세 개로 바꿉니다. 아직 Dictionary와 Study 화면 내용은 비워 두고 자리만 만듭니다.
-끝나면 미리보기에서 Collection과 진행도가 예전처럼 보이는지 확인하고, 지운 파일 목록을 알려 주세요.
+보고 고맙습니다. 그대로 1단계를 진행해 주세요. 분석 기능을 걷어 냅니다.
+
+[지울 것]
+- 업로드: viewer-panel.tsx의 드래그·파일 선택(onDrop, accept)과 뷰어 자체
+- 컷 감지: lib/shot-lexicon/detect.ts
+- AI 연결: providers.ts, keys.ts, connect-popover.tsx, manual-dialog.tsx, 상단 바의 AI 연결 버튼
+- studio-app.tsx의 load / updateConn / ping / analyze / applyManual / loadDemo / startSheets와 분석 결과 캐시(42-61행)
+- 클립에 묶인 화면: 타임라인, 기법 패널(All/New/Learned 탭), RGB 퍼레이드, use-playback.ts
+- public/bridge/, public/demo/ (예전 데모 라벨은 사람이 확인하지 않은 AI 결과라 쓰지 않습니다)
+- Supabase 함수 analyze-shots-…는 코드와 배포에서 뺍니다. 테이블 shot_ai_usage·shot_ai_budget과 함수 shot_ai_spend는 지우지 말고 그대로 두세요. 지울지는 나중에 제가 정합니다.
+
+[깨지지 않게 할 것]
+- Label 타입: labels.ts를 통째로 지우지 말고, 아직 쓰는 타입만 남기거나 별도 types 파일로 옮겨 주세요. 컬렉션의 clipLabels는 걷어 내고, 선택한 용어 상세는 클립 구간 대신 지금 있는 텍스트·썸네일 표시로 그립니다.
+- 퀴즈: 지금 퀴즈는 클립 라벨과 영상 구간에 묶여 있어서 이번에는 들어가는 버튼만 숨깁니다. 5단계에서 예시 기반으로 다시 만들 때 PG.answer()의 시그니처는 그대로 둬서 정답률 기록이 이어지게 합니다. QuizOverlay 파일은 이번에 지우지 않아도 됩니다.
+- 수집(found()): 업로드가 사라지면 새 수집이 멈추는 것은 알고 있습니다. 5·6단계에서 Study의 "알았음"과 Mark as learned에 연결합니다. 이번에는 그대로 두세요.
+- localStorage: sl-progress(+:v2), sl-cfg, sl-key, sl-domain, sl-res:*, sl-shots:v1:* 모두 지우지도 이름을 바꾸지도 마세요. 안 쓰게 되는 키도 그대로 둡니다.
+- 카테고리별 수집 현황과 퀴즈 정답률 패널은 남겨서 Study 자리에 둡니다.
+
+[내비게이션]
+- 상단 내비를 Dictionary / Study / Collection 세 개로 바꿉니다. Dictionary는 지금처럼 해시(#dictionary)로 붙이고 별도 라우트는 만들지 않습니다(SEO 항목 추가는 나중에).
+- copy.ts의 en/ko와 public/locales/*.json 양쪽 키를 함께 고쳐 주세요. 한국어 이름은 사전 / 학습 / 컬렉션입니다.
+- Dictionary와 Study 화면은 아직 자리만 만들고, "준비 중" 한 줄을 둡니다.
+
+[끝나면 확인]
+- /와 /ko 두 빌드 모두 오류 없이 뜨는지, Collection 3D 링과 상단의 수집 수·연속 일수·레벨이 예전 기록 그대로 보이는지 미리보기로 확인해 주세요.
+- 지운 파일 목록, 남긴 파일 중 이제 안 쓰는 것, 콘솔 오류 유무를 알려 주세요.
+- 코드에 외부 AI 호출(anthropic, openai, generativelanguage, supabase functions invoke 등)이 남았는지 검색 결과도 같이 주세요.
 ```
 
 ## 2단계 — 예시 데이터 구조
@@ -73,6 +97,7 @@ Motion design 갈래 용어(사전 데이터에서 src가 "mp"인 항목 231개,
 - 먼저 이 구조를 읽고, 우리 사전의 mp 번호와 데모가 어떻게 연결되는지 알려 주세요. 연결 방법이 확인되면 필요한 파일을 프로젝트 안으로 복사해 와서(외부에서 실시간으로 불러오지 않음) 용어 화면에서 해당 데모를 반복 재생하게 해 주세요. examples.json에는 kind "demo"로 적습니다.
 - 라이선스 표시: 복사한 파일 머리와 사이트 하단 "Credits"에 "motion-prompt © 2026 Shohei Ohtaki, MIT License"와 레포 링크를 넣습니다.
 - 데모가 없는 mp 용어는 예시 없이 둡니다. 몇 개가 연결되고 몇 개가 비는지 숫자로 알려 주세요.
+- (0단계 보고 반영) 연결식은 전역 번호 = (pack 순서 − 1) × 24 + 로컬 번호로 확인됐습니다. artstyle 팩은 이미지 경로가 document.currentScript.src 기준이라, 복사할 때 로컬 경로로 고정해 주세요. 우리 사전에 없는 데모 33개는 가져오지 않습니다.
 ```
 
 ## 4단계 — Dictionary 화면
