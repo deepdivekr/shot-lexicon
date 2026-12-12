@@ -8,6 +8,7 @@
 |---|---|
 | `AGENTS.md` | 규칙·작업 순서 |
 | `HANDOFF.md` | 진행 상황 |
+| `docs/ENTER_PIVOT.md` | 12-12 방향 전환(사전 중심) Enter 지시문 0~6단계 |
 | `docs/SPEC.md` | 최신판 제품 설계서 (이것만 보고 다시 만들 수 있게) |
 | 홈 리포 `wiki/enter-pro-shot-lexicon-design.md` | 첫 설계안(12-09, React SPA 가정). `docs/SPEC.md`가 대신한다 |
 
