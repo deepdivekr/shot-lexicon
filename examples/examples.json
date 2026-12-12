@@ -1,0 +1,290 @@
+{
+ "atmospheric-haze": [
+  {
+   "kind": "video",
+   "src": "examples/video/atmospheric-haze.mp4",
+   "look": "Far ridges and the last animals fade into the mist.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "back-shot": [
+  {
+   "kind": "video",
+   "src": "examples/video/back-shot.mp4",
+   "look": "We see the figure only from behind, looking where he looks.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "candlelight": [
+  {
+   "kind": "video",
+   "src": "examples/video/candlelight.mp4",
+   "look": "The candles in frame light the face warm and let the rest fall to black.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "crash-zoom": [
+  {
+   "kind": "video",
+   "src": "examples/video/crash-zoom.mp4",
+   "look": "A fast push lands hard on the token in the hand.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "crushed-blacks": [
+  {
+   "kind": "video",
+   "src": "examples/video/crushed-blacks.mp4",
+   "look": "Shadows go fully black with no detail left in them.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "depth-staging": [
+  {
+   "kind": "video",
+   "src": "examples/video/depth-staging.mp4",
+   "look": "One man near the lens, one further back, the camp deep behind them.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "desaturated-grade": [
+  {
+   "kind": "video",
+   "src": "examples/video/desaturated-grade.mp4",
+   "look": "Colour is pulled down to cold teal and grey.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "dolly-in": [
+  {
+   "kind": "video",
+   "src": "examples/video/dolly-in.mp4",
+   "look": "The camera slowly moves closer to the eye.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "dolly-out": [
+  {
+   "kind": "video",
+   "src": "examples/video/dolly-out.mp4",
+   "look": "The camera backs away and the flooded land opens up around the rider.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "ground-level-shot": [
+  {
+   "kind": "video",
+   "src": "examples/video/ground-level-shot.mp4",
+   "look": "The lens sits at snow level, so hooves and feet loom over it.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "handheld": [
+  {
+   "kind": "video",
+   "src": "examples/video/handheld.mp4",
+   "look": "The frame bobs and drifts with the operator's steps.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "high-angle": [
+  {
+   "kind": "video",
+   "src": "examples/video/high-angle.mp4",
+   "look": "We look down on the table from above the shoulder.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "lateral-staging": [
+  {
+   "kind": "video",
+   "src": "examples/video/lateral-staging.mp4",
+   "look": "The column moves across the frame, side to side, one behind another.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "low-angle": [
+  {
+   "kind": "video",
+   "src": "examples/video/low-angle.mp4",
+   "look": "The camera looks up, so the rider stands against the sky.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "ms": [
+  {
+   "kind": "video",
+   "src": "examples/video/ms.mp4",
+   "look": "The fighter is framed from about the waist up.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "natural-wipe": [
+  {
+   "kind": "video",
+   "src": "examples/video/natural-wipe.mp4",
+   "look": "The robe sweeps over the lens and blacks out the frame, ready for the next cut.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "ots": [
+  {
+   "kind": "video",
+   "src": "examples/video/ots.mp4",
+   "look": "We look past one man's shoulder into the hall he faces.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "pan": [
+  {
+   "kind": "video",
+   "src": "examples/video/pan.mp4",
+   "look": "The camera stays put and turns to follow the column.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "practical-lighting": [
+  {
+   "kind": "video",
+   "src": "examples/video/practical-lighting.mp4",
+   "look": "The lights you see in the shot are the lights doing the work.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "procession-staging": [
+  {
+   "kind": "video",
+   "src": "examples/video/procession-staging.mp4",
+   "look": "A long line of soldiers files along the ridge.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "profile-shot": [
+  {
+   "kind": "video",
+   "src": "examples/video/profile-shot.mp4",
+   "look": "The near face is seen from the side, nose pointing across the frame.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "shallow-dof": [
+  {
+   "kind": "video",
+   "src": "examples/video/shallow-dof.mp4",
+   "look": "Only a thin slice is sharp; the rest melts into blur.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "silhouette": [
+  {
+   "kind": "video",
+   "src": "examples/video/silhouette.mp4",
+   "look": "The rider is a dark shape against the bright sky.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "static": [
+  {
+   "kind": "video",
+   "src": "examples/video/static.mp4",
+   "look": "The camera never moves; the riders move through the frame.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "symmetry": [
+  {
+   "kind": "video",
+   "src": "examples/video/symmetry.mp4",
+   "look": "The figure stands dead centre, the mountains balanced on both sides.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "three-quarter-angle": [
+  {
+   "kind": "video",
+   "src": "examples/video/three-quarter-angle.mp4",
+   "look": "The face is turned partway, between front and profile.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "tilt": [
+  {
+   "kind": "video",
+   "src": "examples/video/tilt.mp4",
+   "look": "The camera tilts up as the man stands.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "truck": [
+  {
+   "kind": "video",
+   "src": "examples/video/truck.mp4",
+   "look": "The camera travels sideways alongside the elephant.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "whip-pan": [
+  {
+   "kind": "video",
+   "src": "examples/video/whip-pan.mp4",
+   "look": "A fast swing of the camera blurs the frame before it lands.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "wind-blown-costume": [
+  {
+   "kind": "video",
+   "src": "examples/video/wind-blown-costume.mp4",
+   "look": "The cloak snaps and streams in the wind.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "ws": [
+  {
+   "kind": "video",
+   "src": "examples/video/ws.mp4",
+   "look": "The whole ridge and the column fit in frame; people are small.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "cu": [
+  {
+   "kind": "video",
+   "src": "examples/video/cu.mp4",
+   "look": "The hand and the fire fill the frame.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "ecu": [
+  {
+   "kind": "video",
+   "src": "examples/video/ecu.mp4",
+   "look": "One small detail, a single flame, fills the screen.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "mcu": [
+  {
+   "kind": "video",
+   "src": "examples/video/mcu.mp4",
+   "look": "Framed from the chest up.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "heavy-rain": [
+  {
+   "kind": "video",
+   "src": "examples/video/heavy-rain.mp4",
+   "look": "Dense, driven rain streaks across the whole frame.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "overcast-soft-light": [
+  {
+   "kind": "video",
+   "src": "examples/video/overcast-soft-light.mp4",
+   "look": "Grey sky light with soft, barely-there shadows.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ]
+}

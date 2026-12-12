@@ -49,3 +49,9 @@
 - 출처 레포가 지어낸 이름 49개(`AI_SKIP`)를 AI 후보에서 뺌. 사전·컬렉션에는 남음. 지시문 34.0k→30.1k자. 실제 모델 재실행은 안 함.
 - `vocab-src/en-meanings.json`(빌드 입력) 커밋.
 - GitHub 공개 리포: https://github.com/deepdivekr/shot-lexicon (main). 주인이 빈 리포를 만들고 푸시. 이후 커밋은 주인이 말할 때 푸시.
+
+## 12-12 예시 채우기 (우리가 만들어 Enter로 넘김)
+- 주인 제작 영상 36개: `examples/video/<용어id>.mp4` + `examples/examples.json` (Enter 2단계 형식). 검토 페이지 `examples/review.html`. 주인 확인 전.
+- 다시 만들기: `STUDIO_DELIVERABLES=/home/deepdive/projects/studio/deliverables python3 scripts/examples/pairs.py /tmp/pairs.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/pairs.json /tmp/hits.json`(후보) → 눈으로 확인 후 `scripts/examples/picks.json` 수정 → `python3 scripts/examples/cut.py /tmp/pairs.json`.
+- 후보 44개 중 8개는 화면이 프롬프트와 달라 뺐다(birds-eye, chiaroscuro, crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur).
+- 남은 428개(모션 갈래 mp 231개 제외): 코드 데모로 채울 계획. 감독 스타일 74·필름 스톡 18은 주인 결정 대기.
