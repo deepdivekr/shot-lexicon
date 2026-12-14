@@ -286,5 +286,109 @@
    "look": "Grey sky light with soft, barely-there shadows.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
+ ],
+ "follow": [
+  {
+   "kind": "video",
+   "src": "examples/video/follow.mp4",
+   "look": "The camera tracks forward behind a man as he charges up the alley.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "leading-shot": [
+  {
+   "kind": "video",
+   "src": "examples/video/leading-shot.mp4",
+   "look": "The camera tracks backward ahead of a man walking toward it.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "insert": [
+  {
+   "kind": "video",
+   "src": "examples/video/insert.mp4",
+   "look": "A ground-level insert: a smoking cigarette butt on wet asphalt.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "birds-eye": [
+  {
+   "kind": "video",
+   "src": "examples/video/birds-eye.mp4",
+   "look": "The camera looks almost straight down on the fight in the alley.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "dirty-frame": [
+  {
+   "kind": "video",
+   "src": "examples/video/dirty-frame.mp4",
+   "look": "Two men's backs, soft in the foreground, frame a figure walking toward the camera.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "hit-stop": [
+  {
+   "kind": "video",
+   "src": "examples/video/hit-stop.mp4",
+   "look": "On the knee strike the picture holds for a few frames, then snaps back to speed.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "fluorescent-overhead-lighting": [
+  {
+   "kind": "video",
+   "src": "examples/video/fluorescent-overhead-lighting.mp4",
+   "look": "A cold fluorescent tube over a side door lights the wet alley.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "wet-street-reflections": [
+  {
+   "kind": "video",
+   "src": "examples/video/wet-street-reflections.mp4",
+   "look": "The wet asphalt shines with the alley light.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "chiaroscuro-lighting": [
+  {
+   "kind": "video",
+   "src": "examples/video/chiaroscuro-lighting.mp4",
+   "look": "One hard light from above; the face is half-lit against deep shadow.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "rising-into-frame": [
+  {
+   "kind": "video",
+   "src": "examples/video/rising-into-frame.mp4",
+   "look": "A figure rises into frame from the bottom edge as the camera comes down.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "fs": [
+  {
+   "kind": "video",
+   "src": "examples/video/fs.mp4",
+   "look": "Full shot: the whole body, head to boots, on a wide lens.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "eye-level": [
+  {
+   "kind": "video",
+   "src": "examples/video/eye-level.mp4",
+   "look": "The camera sits at eye level behind a shoulder.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "hard-cut": [
+  {
+   "kind": "video",
+   "src": "examples/video/hard-cut.mp4",
+   "look": "Hard cuts jump between angles inside one fight.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
  ]
 }
