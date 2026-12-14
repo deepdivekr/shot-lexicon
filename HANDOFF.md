@@ -53,7 +53,7 @@
 ## 12-12 예시 채우기 (우리가 만들어 Enter로 넘김)
 - 12-14 주인: "hannibal·sino 등 제작 프롬프트로 촬영 기법을 2초씩 클리핑해 깃헙에 올려" → 경계의 이방인(Sino) S01·S02 테이크 27개를 짝에 넣고, 예시를 모두 2초 클립(가로 640 / 세로 360x640)으로 다시 잘랐다. 49개, 4.3MB. picks.json 셋째 값이 시작 초.
 - 주인 제작 영상 예시: `examples/video/<용어id>.mp4` + `examples/examples.json` (Enter 2단계 형식). 검토 페이지 `examples/review.html`. 주인 확인 전.
-- 다시 만들기: `STUDIO_DELIVERABLES=/home/deepdive/projects/studio/deliverables SINO_EPISODES=/home/deepdive/projects/Sino/영국 python3 scripts/examples/pairs.py /tmp/pairs.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/pairs.json /tmp/hits.json`(후보) → 눈으로 확인 후 `scripts/examples/picks.json` 수정 → `python3 scripts/examples/cut.py /tmp/pairs.json`.
+- 다시 만들기: `python3 scripts/examples/pairs.py /tmp/pairs.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/pairs.json /tmp/hits.json`(후보; 영상 폴더 기본값은 ../studio/deliverables, ../Sino/영국) → 눈으로 확인 후 `scripts/examples/picks.json` 수정 → `python3 scripts/examples/cut.py /tmp/pairs.json`.
 - 후보 44개 중 8개는 화면이 프롬프트와 달라 뺐다(birds-eye, chiaroscuro, crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur).
 - Sino에서 후보였으나 화면에서 안 보여 뺀 것: crane(S1_1 하강이 거의 없음), zoom-out(S1_4b)·zoom-in(S1_6)(줌이 아니라 한 프레임 점프), top-lighting.
 - 남은 415개(모션 갈래 mp 231개 제외): 코드 데모로 채울 계획. 감독 스타일 74·필름 스톡 18은 글 카드로 둔다(12-12 주인). 코드 데모 대상 323개.
