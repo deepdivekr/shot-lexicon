@@ -2,247 +2,235 @@
 "atmospheric-haze": [
 "TK_11",
 "Far ridges and the last animals fade into the mist.",
-1.0
+0.5,
+1.12
 ],
 "back-shot": [
 "H06_gy_dam_back",
 "We see the figure only from behind, looking where he looks.",
-1.0
+0.0,
+1.42
 ],
 "candlelight": [
 "TK_03",
 "The candles in frame light the face warm and let the rest fall to black.",
-1.5
+0.41,
+1.42
 ],
 "crash-zoom": [
 "H04_token",
 "A fast push lands hard on the token in the hand.",
-0.62
+0.0,
+1.67
 ],
 "crushed-blacks": [
 "TK_03",
 "Shadows go fully black with no detail left in them.",
-1.5
+0.41,
+1.42
 ],
 "depth-staging": [
 "TA2_walk",
 "One man near the lens, one further back, the camp deep behind them.",
-1.5
+1.5,
+2.0
 ],
 "desaturated-grade": [
 "TK_01",
 "Colour is pulled down to cold teal and grey.",
-1.5
+0.17,
+2.0
 ],
 "dolly-in": [
 "TK_03",
 "The camera slowly moves closer to the eye.",
-2.75
+0.41,
+1.42
 ],
 "dolly-out": [
 "H24_lone_rider",
 "The camera backs away and the flooded land opens up around the rider.",
+0.83,
 2.0
 ],
 "ground-level-shot": [
 "TK_05",
 "The lens sits at snow level, so hooves and feet loom over it.",
-2.0
+2.9,
+1.13
 ],
 "handheld": [
 "TK_07",
 "The frame bobs and drifts with the operator's steps.",
-2.88
+2.83,
+2.0
 ],
 "high-angle": [
 "TK_36",
 "We look down on the table from above the shoulder.",
-1.0
+0.17,
+2.0
 ],
 "lateral-staging": [
 "TK_11",
 "The column moves across the frame, side to side, one behind another.",
-1.0
+0.5,
+1.12
 ],
 "low-angle": [
 "TK_01",
 "The camera looks up, so the rider stands against the sky.",
-1.5
+0.17,
+2.0
 ],
 "ms": [
 "TK_25",
 "The fighter is framed from about the waist up.",
-1.0
-],
-"natural-wipe": [
-"H12_gy_deck_charge",
-"The robe sweeps over the lens and blacks out the frame, ready for the next cut.",
-0.62
+0.67,
+2.0
 ],
 "ots": [
 "TK_34",
 "We look past one man's shoulder into the hall he faces.",
-1.5
+1.67,
+2.0
 ],
 "pan": [
 "TK_11",
 "The camera stays put and turns to follow the column.",
-0.5
+0.5,
+1.12
 ],
 "practical-lighting": [
 "TK_03",
 "The lights you see in the shot are the lights doing the work.",
-1.5
+0.41,
+1.42
 ],
 "procession-staging": [
 "H01a_march",
 "A long line of soldiers files along the ridge.",
-0.5
+0.5,
+2.0
 ],
 "profile-shot": [
 "TA2_walk",
 "The near face is seen from the side, nose pointing across the frame.",
-1.5
-],
-"shallow-dof": [
-"W_water",
-"Only a thin slice is sharp; the rest melts into blur.",
-1.0
+1.5,
+2.0
 ],
 "silhouette": [
 "TK_01",
 "The rider is a dark shape against the bright sky.",
-1.5
+0.17,
+2.0
 ],
 "static": [
 "H05_hooves",
 "The camera never moves; the riders move through the frame.",
-0.25
+0.0,
+2.0
 ],
 "symmetry": [
 "TK_06",
 "The figure stands dead centre, the mountains balanced on both sides.",
-1.5
+1.75,
+2.0
 ],
 "three-quarter-angle": [
 "H16_yj_kneel",
 "The face is turned partway, between front and profile.",
-1.0
-],
-"tilt": [
-"U2a_yujin_rises",
-"The camera tilts up as the man stands.",
-4.0
+1.5,
+2.0
 ],
 "truck": [
 "TK_27",
 "The camera travels sideways alongside the elephant.",
-2.0
-],
-"whip-pan": [
-"TK_18",
-"A fast swing of the camera blurs the frame before it lands.",
-0.5
+0.1,
+1.38
 ],
 "wind-blown-costume": [
 "TK_01",
 "The cloak snaps and streams in the wind.",
-1.5
+0.17,
+2.0
 ],
 "ws": [
 "TK_11",
 "The whole ridge and the column fit in frame; people are small.",
-1.0
+0.5,
+1.12
 ],
 "cu": [
 "TK_17",
 "The hand and the fire fill the frame.",
-1.0
+0.0,
+1.15
 ],
 "ecu": [
 "TK_19",
 "One small detail, a single flame, fills the screen.",
-1.0
-],
-"mcu": [
-"H25_gy_lines",
-"Framed from the chest up.",
-6.5
+0.8,
+1.95
 ],
 "heavy-rain": [
 "H12_gy_deck_charge",
 "Dense, driven rain streaks across the whole frame.",
-0.0
+0.75,
+1.0
 ],
 "overcast-soft-light": [
 "TK_07",
 "Grey sky light with soft, barely-there shadows.",
-1.5
-],
-"follow": [
-"S1_4c2",
-"The camera tracks forward behind a man as he charges up the alley.",
-1.75
+2.83,
+2.0
 ],
 "leading-shot": [
 "S1_3b",
 "The camera tracks backward ahead of a man walking toward it.",
-0.4
+0.4,
+2.0
 ],
 "insert": [
 "S1_2i",
 "A ground-level insert: a smoking cigarette butt on wet asphalt.",
-0.75
-],
-"birds-eye": [
-"S1_4c1",
-"The camera looks almost straight down on the fight in the alley.",
-1.0
+0.0,
+2.0
 ],
 "dirty-frame": [
 "S1_3a",
 "Two men's backs, soft in the foreground, frame a figure walking toward the camera.",
-1.0
-],
-"hit-stop": [
-"S1_4c",
-"On the knee strike the picture holds for a few frames, then snaps back to speed.",
-1.6,
-"_take01_hitstop3f"
+1.0,
+2.0
 ],
 "fluorescent-overhead-lighting": [
 "S1_2",
 "A cold fluorescent tube over a side door lights the wet alley.",
+2.0,
 2.0
 ],
 "wet-street-reflections": [
 "S1_2i",
 "The wet asphalt shines with the alley light.",
-0.0
+0.0,
+2.0
 ],
 "chiaroscuro-lighting": [
 "S1_4d",
 "One hard light from above; the face is half-lit against deep shadow.",
-1.0
-],
-"rising-into-frame": [
-"S1_1",
-"A figure rises into frame from the bottom edge as the camera comes down.",
-1.6
-],
-"fs": [
-"S1_4c3",
-"Full shot: the whole body, head to boots, on a wide lens.",
-1.0
-],
-"eye-level": [
-"S1_5i",
-"The camera sits at eye level behind a shoulder.",
-1.0
+1.0,
+2.0
 ],
 "hard-cut": [
 "S1_4A",
 "Hard cuts jump between angles inside one fight.",
+2.75,
+2.0
+],
+"tilt": [
+"S1_5",
+"The camera tilts up with the woman as she rises.",
+1.75,
 2.0
 ]
 }
