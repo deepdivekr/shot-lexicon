@@ -59,3 +59,6 @@
 - 다시 만들기(리포 루트에서, 영상 폴더 기본값 ../studio/deliverables, ../Sino/영국): `python3 scripts/examples/finals.py /tmp/used.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/used.json /tmp/hits.json`(후보) → 눈으로 확인 후 `scripts/examples/picks.json`([테이크, 설명, 시작 초, 길이]) → `python3 scripts/examples/cut.py /tmp/used.json`.
 - 완성본 기준으로 뺀 것: whip-pan·natural-wipe(그 순간을 완성본이 건너뜀), hit-stop(완성본 1-4c는 멈춤 없는 take02), follow·fs·rising-into-frame(1-4c2·1-4c3·1-1은 완성본에 없음), eye-level(1-5i는 완성본에서 잘라 냄), shallow-dof(물 테이크 미사용), birds-eye·mcu(완성본 컷에서 화면이 맞지 않음). 예전에 화면과 달라 뺀 것: chiaroscuro(삼국), crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur, zoom-in/out.
 - 남은 빈 용어 425개(모션 갈래 mp 231개 제외): 감독 스타일 74·필름 스톡 18은 글 카드(12-12 주인), 코드 데모 대상 333개.
+
+## 12-15 도메인
+- shotguide.pickdive.app: Cloudflare(pickdive.app)에 CNAME `shotguide` → `8ecc7fa8db0549eb961947d4d3b1b011.pages.dev`, DNS only(Enter 안내대로 프록시 끔). 전파 확인(1.1.1.1·8.8.8.8). Enter 도메인 설정 ⋯ → Refresh로 확인해야 연결·HTTPS 인증서가 붙는다(확인 전에는 403).
