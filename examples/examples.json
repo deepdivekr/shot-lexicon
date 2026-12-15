@@ -119,14 +119,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "natural-wipe": [
-  {
-   "kind": "video",
-   "src": "examples/video/natural-wipe.mp4",
-   "look": "The robe sweeps over the lens and blacks out the frame, ready for the next cut.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "ots": [
   {
    "kind": "video",
@@ -167,14 +159,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "shallow-dof": [
-  {
-   "kind": "video",
-   "src": "examples/video/shallow-dof.mp4",
-   "look": "Only a thin slice is sharp; the rest melts into blur.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "silhouette": [
   {
    "kind": "video",
@@ -207,27 +191,11 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "tilt": [
-  {
-   "kind": "video",
-   "src": "examples/video/tilt.mp4",
-   "look": "The camera tilts up as the man stands.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "truck": [
   {
    "kind": "video",
    "src": "examples/video/truck.mp4",
    "look": "The camera travels sideways alongside the elephant.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "whip-pan": [
-  {
-   "kind": "video",
-   "src": "examples/video/whip-pan.mp4",
-   "look": "A fast swing of the camera blurs the frame before it lands.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -263,14 +231,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "mcu": [
-  {
-   "kind": "video",
-   "src": "examples/video/mcu.mp4",
-   "look": "Framed from the chest up.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "heavy-rain": [
   {
    "kind": "video",
@@ -284,14 +244,6 @@
    "kind": "video",
    "src": "examples/video/overcast-soft-light.mp4",
    "look": "Grey sky light with soft, barely-there shadows.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "follow": [
-  {
-   "kind": "video",
-   "src": "examples/video/follow.mp4",
-   "look": "The camera tracks forward behind a man as he charges up the alley.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -311,27 +263,11 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "birds-eye": [
-  {
-   "kind": "video",
-   "src": "examples/video/birds-eye.mp4",
-   "look": "The camera looks almost straight down on the fight in the alley.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "dirty-frame": [
   {
    "kind": "video",
    "src": "examples/video/dirty-frame.mp4",
    "look": "Two men's backs, soft in the foreground, frame a figure walking toward the camera.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "hit-stop": [
-  {
-   "kind": "video",
-   "src": "examples/video/hit-stop.mp4",
-   "look": "On the knee strike the picture holds for a few frames, then snaps back to speed.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -359,35 +295,19 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "rising-into-frame": [
-  {
-   "kind": "video",
-   "src": "examples/video/rising-into-frame.mp4",
-   "look": "A figure rises into frame from the bottom edge as the camera comes down.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "fs": [
-  {
-   "kind": "video",
-   "src": "examples/video/fs.mp4",
-   "look": "Full shot: the whole body, head to boots, on a wide lens.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "eye-level": [
-  {
-   "kind": "video",
-   "src": "examples/video/eye-level.mp4",
-   "look": "The camera sits at eye level behind a shoulder.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "hard-cut": [
   {
    "kind": "video",
    "src": "examples/video/hard-cut.mp4",
    "look": "Hard cuts jump between angles inside one fight.",
+   "credit": "Shot Lexicon original footage (AI-generated)"
+  }
+ ],
+ "tilt": [
+  {
+   "kind": "video",
+   "src": "examples/video/tilt.mp4",
+   "look": "The camera tilts up with the woman as she rises.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ]

@@ -51,9 +51,11 @@
 - GitHub 공개 리포: https://github.com/deepdivekr/shot-lexicon (main). 주인이 빈 리포를 만들고 푸시. 이후 커밋은 주인이 말할 때 푸시.
 
 ## 12-12 예시 채우기 (우리가 만들어 Enter로 넘김)
-- 12-14 주인: "hannibal·sino 등 제작 프롬프트로 촬영 기법을 2초씩 클리핑해 깃헙에 올려" → 경계의 이방인(Sino) S01·S02 테이크 27개를 짝에 넣고, 예시를 모두 2초 클립(가로 640 / 세로 360x640)으로 다시 잘랐다. 49개, 4.3MB. picks.json 셋째 값이 시작 초.
-- 주인 제작 영상 예시: `examples/video/<용어id>.mp4` + `examples/examples.json` (Enter 2단계 형식). 검토 페이지 `examples/review.html`. 주인 확인 전.
-- 다시 만들기: `python3 scripts/examples/pairs.py /tmp/pairs.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/pairs.json /tmp/hits.json`(후보; 영상 폴더 기본값은 ../studio/deliverables, ../Sino/영국) → 눈으로 확인 후 `scripts/examples/picks.json` 수정 → `python3 scripts/examples/cut.py /tmp/pairs.json`.
-- 후보 44개 중 8개는 화면이 프롬프트와 달라 뺐다(birds-eye, chiaroscuro, crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur).
-- Sino에서 후보였으나 화면에서 안 보여 뺀 것: crane(S1_1 하강이 거의 없음), zoom-out(S1_4b)·zoom-in(S1_6)(줌이 아니라 한 프레임 점프), top-lighting.
-- 남은 415개(모션 갈래 mp 231개 제외): 코드 데모로 채울 계획. 감독 스타일 74·필름 스톡 18은 글 카드로 둔다(12-12 주인). 코드 데모 대상 323개.
+- 12-15 주인: "깃헙에 올린 것 중에 미완성 테이크라서 버린 것들이 잔뜩 … 최종버전 기준으로 깔끔한 컷만 다시" → 예시는 **완성본에 실제로 들어간 구간만** 쓴다.
+  - 완성본: VARKAS `edit/varkas_v71_60s_nowm.mp4`(구간은 cuts.json timeline trim 그대로), 관우 트레일러 업로드본 v15, 수엄칠군 `video_s1/씬1_관_최종_1204.mp4`, 경계의 이방인 `S01/final/S01.mp4`·`S02/final/SHOT_2_1.mp4`.
+  - `scripts/examples/finals.py`가 테이크 파일들을 완성본과 프레임 대조(상관 0.9 넘는 초)해 쓰인 구간을 `used.json`에 적는다. `cut.py`는 그 구간 밖이면 멈춘다.
+  - 클립은 2초, 완성본이 더 짧게 썼으면 그 길이(최소 1초). 가로 폭 640 / 세로 360x640.
+- 결과 39개 `examples/video/<용어id>.mp4` + `examples/examples.json`(Enter 형식) + `examples/review.html`.
+- 다시 만들기(리포 루트에서, 영상 폴더 기본값 ../studio/deliverables, ../Sino/영국): `python3 scripts/examples/finals.py /tmp/used.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/used.json /tmp/hits.json`(후보) → 눈으로 확인 후 `scripts/examples/picks.json`([테이크, 설명, 시작 초, 길이]) → `python3 scripts/examples/cut.py /tmp/used.json`.
+- 완성본 기준으로 뺀 것: whip-pan·natural-wipe(그 순간을 완성본이 건너뜀), hit-stop(완성본 1-4c는 멈춤 없는 take02), follow·fs·rising-into-frame(1-4c2·1-4c3·1-1은 완성본에 없음), eye-level(1-5i는 완성본에서 잘라 냄), shallow-dof(물 테이크 미사용), birds-eye·mcu(완성본 컷에서 화면이 맞지 않음). 예전에 화면과 달라 뺀 것: chiaroscuro(삼국), crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur, zoom-in/out.
+- 남은 빈 용어 425개(모션 갈래 mp 231개 제외): 감독 스타일 74·필름 스톡 18은 글 카드(12-12 주인), 코드 데모 대상 333개.
