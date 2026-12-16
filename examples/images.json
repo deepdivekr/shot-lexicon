@@ -1,24 +1,4 @@
 {
- "100-stacked-bar-chart": {
-  "kind": "image",
-  "src": "examples/image/100-stacked-bar-chart.jpg",
-  "w": 619,
-  "h": 435,
-  "look": "Diagram of equal-length horizontal bars, each split into colored segments.",
-  "credit": "Kaffe42, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Folketinget, end of 2005-2007 term.png"
- },
- "2x2-matrix": {
-  "kind": "image",
-  "src": "examples/image/2x2-matrix.jpg",
-  "w": 960,
-  "h": 591,
-  "look": "A square grid split by two axes into four quadrants with dots plotted in each.",
-  "credit": "Subcalcaires, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Schema dissimiliratité.png"
- },
  "3d-extruded-type": {
   "kind": "image",
   "src": "examples/image/3d-extruded-type.jpg",
@@ -28,16 +8,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/the-word-infinito-in-3d-lettering-PGjIbVErQqE"
- },
- "academy-ratio": {
-  "kind": "image",
-  "src": "examples/image/academy-ratio.jpg",
-  "w": 960,
-  "h": 797,
-  "look": "Diagram of a film frame marked with the 1.375:1 Academy ratio and its dimensions.",
-  "credit": "Mliu92, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:35_mm_film_(4-perf_Academy_Ratio).svg"
  },
  "accordion": {
   "kind": "image",
@@ -79,16 +49,6 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Oregon Route 569.svg"
  },
- "arcs-principle": {
-  "kind": "image",
-  "src": "examples/image/arcs-principle.jpg",
-  "w": 960,
-  "h": 540,
-  "look": "Diagram of a figure throwing objects along several curved arc trajectories.",
-  "credit": "MikeRun, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ball-projectile-motion-different-angles.svg"
- },
  "atmospheric-haze": {
   "kind": "image",
   "src": "examples/image/atmospheric-haze.jpg",
@@ -98,26 +58,6 @@
   "credit": "Stiller Beobachter from Ansbach, Germany, CC BY 2.0, via Wikimedia Commons",
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Morning haze - Flickr - Stiller Beobachter.jpg"
- },
- "atmospheric-perspective": {
-  "kind": "image",
-  "src": "examples/image/atmospheric-perspective.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Layered green hills grow paler and fainter as they recede.",
-  "credit": "Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Atmospheric perspective (step 5).svg"
- },
- "audio-spectrum-bars": {
-  "kind": "image",
-  "src": "examples/image/audio-spectrum-bars.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Rows of glowing vertical equalizer bars at different heights.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/s/photos/music-abstract"
  },
  "audio-waveform-visualizer": {
   "kind": "image",
@@ -139,16 +79,6 @@
   "license": "Pexels License",
   "source": "https://www.pexels.com/photo/two-men-standing-back-to-back-8874671/"
  },
- "back-to-top-button": {
-  "kind": "image",
-  "src": "examples/image/back-to-top-button.jpg",
-  "w": 719,
-  "h": 378,
-  "look": "A page with a round up-arrow button floating at the lower right corner.",
-  "credit": "Overandoutnerd, CC0, via Wikimedia Commons",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:GoToTop script light mode.jpg"
- },
  "backlighting": {
   "kind": "image",
   "src": "examples/image/backlighting.jpg",
@@ -158,16 +88,6 @@
   "credit": "Pexels License, via Pexels",
   "license": "Pexels License",
   "source": "https://www.pexels.com/photo/silhouette-of-woman-with-radiant-light-38451335/"
- },
- "barrel-distortion": {
-  "kind": "image",
-  "src": "examples/image/barrel-distortion.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "A square grid whose lines bow outward toward the edges.",
-  "credit": "WolfWings, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Barrel_distortion.svg"
  },
  "beauty-lighting": {
   "kind": "image",
@@ -218,16 +138,6 @@
   "credit": "NPS, Public domain, via Wikimedia Commons",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:A photo of sand blowing off a sand dune (e5f88eaf-f5de-4e65-b6d0-54767038decb).jpeg"
- },
- "blown-highlights": {
-  "kind": "image",
-  "src": "examples/image/blown-highlights.jpg",
-  "w": 960,
-  "h": 436,
-  "look": "Graph showing pixel values clipping flat at pure white as light increases.",
-  "credit": "JeanBizHertzberg, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Sensor sensitivity and saturation.png"
  },
  "blue-hour": {
   "kind": "image",
@@ -329,16 +239,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Chromatic Aberration.JPG"
  },
- "circular-grappling-choreography": {
-  "kind": "image",
-  "src": "examples/image/circular-grappling-choreography.jpg",
-  "w": 935,
-  "h": 960,
-  "look": "Diagram of two fighters where one grabs and twists the other's arm, with motion arrows.",
-  "credit": "KVDP, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Generic fighting style GrabTechnique 3.JPG"
- },
  "combo-chart": {
   "kind": "image",
   "src": "examples/image/combo-chart.jpg",
@@ -348,16 +248,6 @@
   "credit": "Pietrasagh, CC0, via Wikimedia Commons",
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Graph-bar-line-fallback-illustration.svg"
- },
- "comic-panel-split": {
-  "kind": "image",
-  "src": "examples/image/comic-panel-split.jpg",
-  "w": 960,
-  "h": 717,
-  "look": "A hand-drawn comic page divided into panels with different framings.",
-  "credit": "Manuel Bartual, CC BY-SA 2.0, via Wikimedia Commons",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Pagina de comic..jpg"
  },
  "condensed-impact-type": {
   "kind": "image",
@@ -428,26 +318,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/close-up-of-a-mans-face-with-one-eye-closed-qm_uN1LvVD8"
- },
- "customer-journey-map": {
-  "kind": "image",
-  "src": "examples/image/customer-journey-map.jpg",
-  "w": 960,
-  "h": 497,
-  "look": "A journey diagram from awareness to advocacy with touchpoints listed under each stage.",
-  "credit": "Nick Nijhuis, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Customer_journey_with_touchpoints_English.png"
- },
- "cutout-sticker-outline": {
-  "kind": "image",
-  "src": "examples/image/cutout-sticker-outline.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "Colored shapes each wrapped in a thick white sticker border over a background.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/illustrations/icons-stickers-shapes-badge-label-2030255/"
  },
  "cycle-diagram": {
   "kind": "image",
@@ -539,16 +409,6 @@
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Slide-menu-actions-combined.png"
  },
- "dropdown-menu": {
-  "kind": "image",
-  "src": "examples/image/dropdown-menu.jpg",
-  "w": 744,
-  "h": 180,
-  "look": "A select field opened to show a list of options below it.",
-  "credit": "Wikimedia Foundation, MIT, via Wikimedia Commons",
-  "license": "MIT",
-  "source": "https://commons.wikimedia.org/wiki/File:WidgetsSelectsAndOptionsDropdown2.png"
- },
  "dutch": {
   "kind": "image",
   "src": "examples/image/dutch.jpg",
@@ -568,26 +428,6 @@
   "credit": "Mikko Saarinen - Ultimatum0, CC BY-SA 3.0, via Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Silmä - jotain - B-cropped.jpg"
- },
- "empty-state": {
-  "kind": "image",
-  "src": "examples/image/empty-state.jpg",
-  "w": 444,
-  "h": 960,
-  "look": "A phone screen with an empty watchlist illustration and a sign-up prompt.",
-  "credit": "RWambua-WMF, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Empty State for Logged Out Users.png"
- },
- "ensemble-group-shot": {
-  "kind": "image",
-  "src": "examples/image/ensemble-group-shot.jpg",
-  "w": 960,
-  "h": 641,
-  "look": "A wide view of a room with several people seated watching a presentation.",
-  "credit": "Pexels License, via Pexels",
-  "license": "Pexels License",
-  "source": "https://www.pexels.com/photo/a-man-speaking-in-front-of-the-people-sitting-inside-the-conference-room-8761330/"
  },
  "environmental-portrait": {
   "kind": "image",
@@ -629,16 +469,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/eye-level"
  },
- "face-profile-two-shot": {
-  "kind": "image",
-  "src": "examples/image/face-profile-two-shot.jpg",
-  "w": 960,
-  "h": 708,
-  "look": "A sepia frame with a woman in profile in front and a man facing forward just behind her.",
-  "credit": "Rudolf Dührkoop, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:The American annual of photography (1914) (14777639771).jpg"
- },
  "film-burn": {
   "kind": "image",
   "src": "examples/image/film-burn.jpg",
@@ -648,16 +478,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/a-close-up-of-a-film-strip-with-blue-and-yellow-squares-XoIj3u_8mXI"
- },
- "film-noir-lighting": {
-  "kind": "image",
-  "src": "examples/image/film-noir-lighting.jpg",
-  "w": 960,
-  "h": 538,
-  "look": "Hard light through blinds casting striped shadows on a dark wall.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/photos/light-and-shadow-window-light-10014132/"
  },
  "film-scratches-dust": {
   "kind": "image",
@@ -769,16 +589,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Sales-funnel.svg"
  },
- "gantt-chart": {
-  "kind": "image",
-  "src": "examples/image/gantt-chart.jpg",
-  "w": 960,
-  "h": 540,
-  "look": "A Gantt chart of production tasks with colored bars along a timeline.",
-  "credit": "HarryTruinkers, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Gantt_Chart_Template_for_Film_Production.png"
- },
  "gauge-chart": {
   "kind": "image",
   "src": "examples/image/gauge-chart.jpg",
@@ -849,16 +659,6 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Heavy Rain.jpg"
  },
- "high-angle": {
-  "kind": "image",
-  "src": "examples/image/high-angle.jpg",
-  "w": 960,
-  "h": 873,
-  "look": "A diagram showing a camera looking down from above at a subject versus looking up from below.",
-  "credit": "Paligui, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:High_%26_low_angle_shot.svg"
- },
  "high-key": {
   "kind": "image",
   "src": "examples/image/high-key.jpg",
@@ -888,16 +688,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/text-editor"
- },
- "hip-level-shot": {
-  "kind": "image",
-  "src": "examples/image/hip-level-shot.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "A holstered pistol and hand at the belt fill the center of the frame from hip height.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%AB%E9%8A%83%E3%82%92%E6%8C%81%E3%81%A3%E3%81%9F%E7%94%B7-0UZ87N7br8M"
  },
  "hud-overlay": {
   "kind": "image",
@@ -929,16 +719,6 @@
   "license": "Pixabay Content License",
   "source": "https://pixabay.com/photos/neck-black-and-white-beauty-girl-1211231/"
  },
- "layered-depth": {
-  "kind": "image",
-  "src": "examples/image/layered-depth.jpg",
-  "w": 960,
-  "h": 599,
-  "look": "Canyon ridges stacked one behind another from foreground to distant background.",
-  "credit": "Stephen Edmonds, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Layered depth - panoramio.jpg"
- },
  "leading-lines": {
   "kind": "image",
   "src": "examples/image/leading-lines.jpg",
@@ -959,26 +739,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/lens-flare"
  },
- "letterbox-widescreen": {
-  "kind": "image",
-  "src": "examples/image/letterbox-widescreen.jpg",
-  "w": 960,
-  "h": 540,
-  "look": "A diagram of a wide frame with thick black bars above and below.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/illustrations/youtube-banner-7050885/"
- },
- "levitating-product": {
-  "kind": "image",
-  "src": "examples/image/levitating-product.jpg",
-  "w": 960,
-  "h": 540,
-  "look": "A small stone floating unsupported above a metal disc.",
-  "credit": "Julian Litzel (Jullit31), CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Levitating_superconductor.jpg"
- },
  "light-leak": {
   "kind": "image",
   "src": "examples/image/light-leak.jpg",
@@ -988,16 +748,6 @@
   "credit": "Sgroey, CC BY-SA 4.0, via Wikimedia Commons",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Light leak 2.jpg"
- },
- "light-shaft": {
-  "kind": "image",
-  "src": "examples/image/light-shaft.jpg",
-  "w": 960,
-  "h": 639,
-  "look": "A single narrow beam of light enters a dark space through a thin gap.",
-  "credit": "Pexels License, via Pexels",
-  "license": "Pexels License",
-  "source": "https://www.pexels.com/photo/light-through-hole-in-dark-room-11555845/"
  },
  "lightbox": {
   "kind": "image",
@@ -1038,16 +788,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/abstract-shiny-fluid-art-splashes-on-a-blue-background-vPz9EtqlB9g"
- },
- "logic-tree": {
-  "kind": "image",
-  "src": "examples/image/logic-tree.jpg",
-  "w": 960,
-  "h": 720,
-  "look": "A tree-shaped problem diagram whose central problem branches into causes and effects.",
-  "credit": "Onyinyeonuoha, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Problem_tree_graphical.jpg"
  },
  "long-exposure": {
   "kind": "image",
@@ -1129,16 +869,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/photographer-takes-a-picture-in-a-car-mirror-667Uni8v2Ok"
  },
- "misregistration": {
-  "kind": "image",
-  "src": "examples/image/misregistration.jpg",
-  "w": 339,
-  "h": 440,
-  "look": "Printed letters with colour layers slightly offset from each other.",
-  "credit": "Jazzjohnn, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Registration Misalignment.jpg"
- },
  "mixed-color-temperature": {
   "kind": "image",
   "src": "examples/image/mixed-color-temperature.jpg",
@@ -1169,16 +899,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Motion Blur Example while driving.jpg"
  },
- "motion-path": {
-  "kind": "image",
-  "src": "examples/image/motion-path.jpg",
-  "w": 343,
-  "h": 148,
-  "look": "A diagram of an object shown at successive positions along a curved dashed path.",
-  "credit": "Raymond A. Serway, John W. Jewett, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Aceleracion radial y tangencial.png"
- },
  "moving-cloud-shadows": {
   "kind": "image",
   "src": "examples/image/moving-cloud-shadows.jpg",
@@ -1198,16 +918,6 @@
   "credit": "Chrystian Guy, CC BY 3.0, via Wikimedia Commons",
   "license": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Self Portrait (55614544).jpeg"
- },
- "negative-flash": {
-  "kind": "image",
-  "src": "examples/image/negative-flash.jpg",
-  "w": 960,
-  "h": 405,
-  "look": "A film strip showing the same scene as an inverted negative beside the normal positive.",
-  "credit": "Michael Schletz, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Negativfilm.jpg"
  },
  "negative-space": {
   "kind": "image",
@@ -1269,26 +979,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/messy-desk"
  },
- "oversized-bleed-type": {
-  "kind": "image",
-  "src": "examples/image/oversized-bleed-type.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Huge black letters cropped by the edges of a blue frame.",
-  "credit": "CdnMCG, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Military Symbol - Friendly Unit (Solid Light 1.5x1 Frame)- Special Operations Force - Tactical Exploitation (NATO APP-6C).svg"
- },
- "ozu-tatami-shot": {
-  "kind": "image",
-  "src": "examples/image/ozu-tatami-shot.jpg",
-  "w": 960,
-  "h": 720,
-  "look": "A low, level view straight across an empty tatami room toward its doorway.",
-  "credit": "Jorge Cortell, CC BY 3.0, via Wikimedia Commons",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:500px photo (199994619).jpeg"
- },
  "packshot": {
   "kind": "image",
   "src": "examples/image/packshot.jpg",
@@ -1319,26 +1009,6 @@
   "license": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Panning (9785357175).jpg"
  },
- "parallax": {
-  "kind": "image",
-  "src": "examples/image/parallax.jpg",
-  "w": 598,
-  "h": 304,
-  "look": "A diagram of a scene split into separate depth layers from foreground to sky.",
-  "credit": "derivative work: Bbeckford (talk)\nParallax-scroll-example.gif: Jens Ayton, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Parallax-scroll-example-2.png"
- },
- "parallax-scrolling": {
-  "kind": "image",
-  "src": "examples/image/parallax-scrolling.jpg",
-  "w": 598,
-  "h": 304,
-  "look": "A diagram of a side-scrolling scene separated into stacked background layers.",
-  "credit": "derivative work: Bbeckford (talk)\nParallax-scroll-example.gif: Jens Ayton, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Parallax-scroll-example-2.png"
- },
  "parallel-posing": {
   "kind": "image",
   "src": "examples/image/parallel-posing.jpg",
@@ -1358,16 +1028,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/burst-of-light"
- },
- "pastel-palette": {
-  "kind": "image",
-  "src": "examples/image/pastel-palette.jpg",
-  "w": 908,
-  "h": 606,
-  "look": "A grid of pale blue, pink, yellow, mint and lilac colour swatches.",
-  "credit": "Pink Sherbet Photography from Utah, USA, CC BY 2.0, via Wikimedia Commons",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Nursery Collection Pastel Overlays 2013 (9762631613).jpg"
  },
  "perspective-ui-mockup": {
   "kind": "image",
@@ -1529,16 +1189,6 @@
   "license": "Pixabay Content License",
   "source": "https://pixabay.com/illustrations/circular-shape-pattern-wallpaper-7121578/"
  },
- "reticle-lock-on": {
-  "kind": "image",
-  "src": "examples/image/reticle-lock-on.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "Four corner brackets framing a target in the middle.",
-  "credit": "Fabián Alexis, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Antu edit-select-all.svg"
- },
  "rim-light": {
   "kind": "image",
   "src": "examples/image/rim-light.jpg",
@@ -1548,26 +1198,6 @@
   "credit": "Balise42, CC BY-SA 4.0, via Wikimedia Commons",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Hair seen from behind, back-lit.jpg"
- },
- "ripple-effect": {
-  "kind": "image",
-  "src": "examples/image/ripple-effect.jpg",
-  "w": 960,
-  "h": 636,
-  "look": "Circular ripples spread outward from a drop on a water surface.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/photos/water-ripple-effect-rrfdqjJWwmU"
- },
- "rueckenfigur": {
-  "kind": "image",
-  "src": "examples/image/rueckenfigur.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "A person seen from behind looking out over a mountain valley.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/photos/man-looking-at-mountains-during-daytime-m_gnOLr6GAA"
  },
  "rule-of-thirds": {
   "kind": "image",
@@ -1579,16 +1209,6 @@
   "license": "CC BY-SA 2.5",
   "source": "https://commons.wikimedia.org/wiki/File:Rule_of_thirds_photo.jpg"
  },
- "scale-reveal": {
-  "kind": "image",
-  "src": "examples/image/scale-reveal.jpg",
-  "w": 960,
-  "h": 528,
-  "look": "An old engraving of a giant face looming over a tiny human figure.",
-  "credit": "Jonathan Swift, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Gulliverovy cesty 1 (page 68 crop).jpg"
- },
  "scatter-plot": {
   "kind": "image",
   "src": "examples/image/scatter-plot.jpg",
@@ -1598,16 +1218,6 @@
   "credit": "Dcbmariano, CC BY-SA 4.0, via Wikimedia Commons",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Example_of_Scatter_Plot.jpg"
- },
- "scrapbook-tape-on": {
-  "kind": "image",
-  "src": "examples/image/scrapbook-tape-on.jpg",
-  "w": 564,
-  "h": 720,
-  "look": "A sheet of lined paper stuck down with strips of masking tape.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/photos/paper-memo-scripture-feint-lines-3322317/"
  },
  "screen-glow": {
   "kind": "image",
@@ -1649,26 +1259,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/shallow-focus-photography-of-person-hand-reaching-h2Azzp2O440"
  },
- "shape-morph": {
-  "kind": "image",
-  "src": "examples/image/shape-morph.jpg",
-  "w": 800,
-  "h": 275,
-  "look": "A diagram of a square turning into a circle, joined by an arrow.",
-  "credit": "Niki, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Skupienie uwagi.png"
- },
- "short-lighting": {
-  "kind": "image",
-  "src": "examples/image/short-lighting.jpg",
-  "w": 407,
-  "h": 336,
-  "look": "A diagram of a lamp and head showing which side of the face gets light.",
-  "credit": "Avenafatua (talk · contribs), Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:グレア(背景との輝度差).png"
- },
  "silhouette": {
   "kind": "image",
   "src": "examples/image/silhouette.jpg",
@@ -1682,12 +1272,12 @@
  "single-accent-color": {
   "kind": "image",
   "src": "examples/image/single-accent-color.jpg",
-  "w": 542,
-  "h": 414,
-  "look": "A bright red armchair stands out in an otherwise muted beige room.",
-  "credit": "HDRI_Sample_Scene_Window_(JPEG-HDR).jpg: Axel Jacobs (Photographer)\nderivative w, CC BY-SA 2.0, via Wikimedia Commons",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tone_Mapping_Methods.jpg"
+  "w": 960,
+  "h": 640,
+  "look": "A black-and-white ring of pencils with only the tips in vivid color.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/color-pencil-bnw-black-and-white-5097854/"
  },
  "skid-stop": {
   "kind": "image",
@@ -1708,16 +1298,6 @@
   "credit": "Pixabay Content License, via Pixabay",
   "license": "Pixabay Content License",
   "source": "https://pixabay.com/illustrations/light-rays-art-sparklet-color-lines-7978094/"
- },
- "smear-frame": {
-  "kind": "image",
-  "src": "examples/image/smear-frame.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "A sketched figure whose moving limbs stretch into long smeared shapes.",
-  "credit": "2030279aditikhandelwal, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Yoga and Ayush.png"
  },
  "sodium-vapor-light": {
   "kind": "image",
@@ -1759,26 +1339,6 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Split-flap_display.jpg"
  },
- "split-lighting": {
-  "kind": "image",
-  "src": "examples/image/split-lighting.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "A top-down lighting diagram with a single light placed directly to the side of the subject.",
-  "credit": "El Mono Español, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Split_Lighting_Setup_-_ESP.svg"
- },
- "spot-color-monochrome": {
-  "kind": "image",
-  "src": "examples/image/spot-color-monochrome.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "A black-and-white ring of pencils with only the tips in vivid color.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/photos/color-pencil-bnw-black-and-white-5097854/"
- },
  "spotlight-sweep-reveal": {
   "kind": "image",
   "src": "examples/image/spotlight-sweep-reveal.jpg",
@@ -1788,16 +1348,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/spotlight"
- },
- "stagger": {
-  "kind": "image",
-  "src": "examples/image/stagger.jpg",
-  "w": 423,
-  "h": 164,
-  "look": "A timing diagram showing a delay between two element animations on a timeline.",
-  "credit": "Volobuev Ilya, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:PyDelay.jpg"
  },
  "star-glint": {
   "kind": "image",
@@ -1859,16 +1409,6 @@
   "license": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Perspectives Scott Klemmer 2m45s.jpg"
  },
- "telephoto-compression": {
-  "kind": "image",
-  "src": "examples/image/telephoto-compression.jpg",
-  "w": 960,
-  "h": 540,
-  "look": "A diagram comparing a far telephoto view with a close wide-angle view and how background size changes.",
-  "credit": "JeanBizHertzberg, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Lens compression diagram.png"
- },
  "text-on-a-path": {
   "kind": "image",
   "src": "examples/image/text-on-a-path.jpg",
@@ -1878,26 +1418,6 @@
   "credit": "User:RazrFalcon, MIT, via Wikimedia Commons",
   "license": "MIT",
   "source": "https://commons.wikimedia.org/wiki/File:Test suite resvg e-textPath-009 rendersvg.png"
- },
- "text-scramble": {
-  "kind": "image",
-  "src": "examples/image/text-scramble.jpg",
-  "w": 960,
-  "h": 720,
-  "look": "A diagram of letters swapping step by step until they spell a word.",
-  "credit": "Cmglee, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Durstenfeld shuffle.svg"
- },
- "three-point-lighting": {
-  "kind": "image",
-  "src": "examples/image/three-point-lighting.jpg",
-  "w": 960,
-  "h": 735,
-  "look": "A diagram of key, fill, and back lights placed around a central subject.",
-  "credit": "Theonlysilentbob, converted to SVG by tiZom, edited by Belbury, CC0, via Wikimedia Commons",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Three-point lighting diagram.svg"
  },
  "tilt-shift": {
   "kind": "image",
@@ -2029,16 +1549,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:3-set_Venn_diagram.svg"
  },
- "vertical-type-layout": {
-  "kind": "image",
-  "src": "examples/image/vertical-type-layout.jpg",
-  "w": 266,
-  "h": 191,
-  "look": "A diagram of letters stacked top to bottom in a column.",
-  "credit": "Richard Stambaugh, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Stacked letters.jpg"
- },
  "vignette": {
   "kind": "image",
   "src": "examples/image/vignette.jpg",
@@ -2069,16 +1579,6 @@
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:WLANL - Cybergabi - Through the curtain.jpg"
  },
- "warm-cool-contrast": {
-  "kind": "image",
-  "src": "examples/image/warm-cool-contrast.jpg",
-  "w": 960,
-  "h": 720,
-  "look": "A building at blue dusk with warm yellow light in its windows.",
-  "credit": "James Ryen, CC BY 3.0, via Wikimedia Commons",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Light in the windows - panoramio.jpg"
- },
  "wet-street-reflections": {
   "kind": "image",
   "src": "examples/image/wet-street-reflections.jpg",
@@ -2098,16 +1598,6 @@
   "credit": "Sekcja spadochronowa Aeroklubu Gliwickiego, Public domain, via Wikimedia Commons",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Jan Palak po wylądowaniu na płycie lotniska, Gliwice 1968 (03).jpg"
- },
- "wire-work": {
-  "kind": "image",
-  "src": "examples/image/wire-work.jpg",
-  "w": 640,
-  "h": 363,
-  "look": "A man floats horizontally in mid-air above a road.",
-  "credit": "Sueño conciente, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Volar en un sueño lucido.jpg"
  },
  "worms-eye": {
   "kind": "image",

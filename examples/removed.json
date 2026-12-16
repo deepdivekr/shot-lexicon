@@ -1,0 +1,211 @@
+{
+ "removed_terms": [
+  {
+   "id": "dolly-zoom-vertigo",
+   "ko": "돌리 줌 (버티고 효과)",
+   "merged_into": "dolly-zoom"
+  },
+  {
+   "id": "orbit-arc-shot",
+   "ko": "오빗 (아크 샷)",
+   "merged_into": "orbit"
+  },
+  {
+   "id": "crane-up",
+   "ko": "크레인 업",
+   "merged_into": "crane"
+  },
+  {
+   "id": "cross-dissolve",
+   "ko": "크로스 디졸브",
+   "merged_into": "dissolve"
+  },
+  {
+   "id": "fade-to-black",
+   "ko": "페이드 투 블랙",
+   "merged_into": "fade-out"
+  },
+  {
+   "id": "count-up",
+   "ko": "카운트업",
+   "merged_into": "counter"
+  },
+  {
+   "id": "highlighter-animation",
+   "ko": "형광펜 애니메이션",
+   "merged_into": "highlight"
+  },
+  {
+   "id": "hou-hsiao-hsien-long-take",
+   "ko": "원거리 고정 롱테이크",
+   "merged_into": "hou-hsiao-hsien-look"
+  },
+  {
+   "id": "spot-color-monochrome",
+   "ko": "스폿 컬러",
+   "merged_into": "single-accent-color"
+  },
+  {
+   "id": "warm-cool-contrast",
+   "ko": "웜쿨 대비",
+   "merged_into": "mixed-color-temperature"
+  },
+  {
+   "id": "rueckenfigur",
+   "ko": "뒷모습 샷",
+   "merged_into": "back-shot"
+  },
+  {
+   "id": "natural-wipe",
+   "ko": "내추럴 와이프",
+   "merged_into": "invisible-cut"
+  },
+  {
+   "id": "audio-spectrum-bars",
+   "ko": "오디오 스펙트럼",
+   "merged_into": "audio-waveform-visualizer"
+  },
+  {
+   "id": "side-lighting",
+   "ko": "사이드 라이트",
+   "merged_into": "raking-light"
+  },
+  {
+   "id": "film-noir-lighting",
+   "ko": "필름 누아르 조명",
+   "merged_into": "chiaroscuro-lighting"
+  },
+  {
+   "id": "eastmancolor-look",
+   "ko": "이스트만컬러 룩",
+   "merged_into": "seventies-film-look"
+  },
+  {
+   "id": "quad-split",
+   "ko": "4분할 화면",
+   "merged_into": "split-screen"
+  },
+  {
+   "id": "card-flip-reveal",
+   "ko": "카드 플립 리빌",
+   "merged_into": "flip"
+  },
+  {
+   "id": "cursor-zoom-tour",
+   "ko": "스크린 줌 투어",
+   "merged_into": "cursor-driven-demo"
+  },
+  {
+   "id": "perspective-screen-glide",
+   "ko": "원근 스크린 글라이드",
+   "merged_into": "perspective-ui-mockup"
+  },
+  {
+   "id": "shaky-cam",
+   "ko": "셰이키 캠",
+   "merged_into": "handheld"
+  },
+  {
+   "id": "drone-descent",
+   "ko": "드론 디센트",
+   "merged_into": "drone-dive"
+  },
+  {
+   "id": "kodak-vision3-50d",
+   "ko": "코닥 비전3 50D",
+   "merged_into": null
+  },
+  {
+   "id": "kodak-vision3-200t",
+   "ko": "코닥 비전3 200T",
+   "merged_into": null
+  },
+  {
+   "id": "kodak-portra-160",
+   "ko": "코닥 포트라 160",
+   "merged_into": null
+  },
+  {
+   "id": "kodak-portra-800",
+   "ko": "코닥 포트라 800",
+   "merged_into": null
+  },
+  {
+   "id": "fujicolor-3513-print",
+   "ko": "후지 3513 프린트 룩",
+   "merged_into": null
+  },
+  {
+   "id": "fuji-eterna-500t",
+   "ko": "후지 이터나 500T",
+   "merged_into": null
+  },
+  {
+   "id": "kodak-ektar-100",
+   "ko": "코닥 엑타 100",
+   "merged_into": null
+  },
+  {
+   "id": "kodak-gold-200",
+   "ko": "코닥 골드 200",
+   "merged_into": null
+  },
+  {
+   "id": "fuji-pro-400h",
+   "ko": "후지 프로 400H",
+   "merged_into": null
+  }
+ ],
+ "removed_images": [
+  "100-stacked-bar-chart",
+  "2x2-matrix",
+  "academy-ratio",
+  "arcs-principle",
+  "atmospheric-perspective",
+  "audio-spectrum-bars",
+  "back-to-top-button",
+  "barrel-distortion",
+  "blown-highlights",
+  "circular-grappling-choreography",
+  "comic-panel-split",
+  "customer-journey-map",
+  "cutout-sticker-outline",
+  "dropdown-menu",
+  "empty-state",
+  "ensemble-group-shot",
+  "face-profile-two-shot",
+  "film-noir-lighting",
+  "gantt-chart",
+  "high-angle",
+  "hip-level-shot",
+  "layered-depth",
+  "letterbox-widescreen",
+  "levitating-product",
+  "light-shaft",
+  "logic-tree",
+  "misregistration",
+  "motion-path",
+  "negative-flash",
+  "oversized-bleed-type",
+  "ozu-tatami-shot",
+  "parallax",
+  "parallax-scrolling",
+  "pastel-palette",
+  "reticle-lock-on",
+  "ripple-effect",
+  "rueckenfigur",
+  "scale-reveal",
+  "scrapbook-tape-on",
+  "shape-morph",
+  "short-lighting",
+  "smear-frame",
+  "split-lighting",
+  "stagger",
+  "telephoto-compression",
+  "text-scramble",
+  "three-point-lighting",
+  "vertical-type-layout",
+  "warm-cool-contrast",
+  "wire-work"
+ ]
+}

@@ -73,3 +73,8 @@
 - 다시 돌리기(리포 루트, 키는 `~/.config/octen/key`, 원본 응답은 gitignore된 `octen-raw/`):
   `python3 scripts/octen/octen.py web` → `octen.py img <ids>` → `octen.py img2 <ids>` → (후보판 검토, `octen-raw/review/picks*_*.json`) → `python3 scripts/octen/finalize.py`
 - Commons는 연속 요청에 429를 준다. finalize는 4초 간격·1개씩, 이미 받은 것은 건너뛴다.
+
+## 12-16 중복 용어·이상한 이미지 정리
+- 중복 용어 A(22개, 남는 짝으로 합침)+필름 스톡 C(9개) 삭제 목록: `examples/removed.json`. B(31개, 비슷한 짝)는 주인 보류.
+- 이미지 212 → 161장: 도해·그래프·용어와 안 맞는 사진 47장 + 지운 용어 이미지 제거, spot-color 이미지는 single-accent-color로 옮김.
+- Enter 반영: `docs/ENTER_PRUNE.md` 지시문 붙여넣기 필요(726 → 695 용어, 영상 39·이미지만 148).
