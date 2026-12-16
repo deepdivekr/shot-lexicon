@@ -1,0 +1,606 @@
+{
+ "3d-animated-feature-style": {
+  "v": "unclear",
+  "src": null
+ },
+ "3d-type-corridor": {
+  "v": "unclear",
+  "src": null
+ },
+ "3d-word-flythrough": {
+  "v": "unclear",
+  "src": null
+ },
+ "back-to-back-stance": {
+  "v": "unclear",
+  "src": null
+ },
+ "bento-grid-reveal": {
+  "v": "unclear",
+  "src": null
+ },
+ "bergman-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "blackout-beat": {
+  "v": "unclear",
+  "src": null
+ },
+ "bleached-desert-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "blueprint": {
+  "v": "unclear",
+  "src": null
+ },
+ "bounce": {
+  "v": "unclear",
+  "src": null
+ },
+ "card-deal": {
+  "v": "unclear",
+  "src": null
+ },
+ "circular-grappling-choreography": {
+  "v": "unclear",
+  "src": null
+ },
+ "clay-animation-style": {
+  "v": "unclear",
+  "src": null
+ },
+ "coen-brothers-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "cross-section-view": {
+  "v": "unclear",
+  "src": null
+ },
+ "cyan-green-grade": {
+  "v": "unclear",
+  "src": null
+ },
+ "dark-pop-glitch": {
+  "v": "unclear",
+  "src": null
+ },
+ "deakins-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "diagonal-color-slash": {
+  "v": "unclear",
+  "src": null
+ },
+ "divided-frame": {
+  "v": "unclear",
+  "src": null
+ },
+ "domino-cascade": {
+  "v": "unclear",
+  "src": null
+ },
+ "doodle-over-live-action": {
+  "v": "unclear",
+  "src": null
+ },
+ "doorway-threshold": {
+  "v": "unclear",
+  "src": null
+ },
+ "dossier-classified": {
+  "v": "unclear",
+  "src": null
+ },
+ "eastmancolor-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "editorial-collage": {
+  "v": "unclear",
+  "src": null
+ },
+ "editorial-serif-title": {
+  "v": "unclear",
+  "src": null
+ },
+ "edward-yang-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "empty-frame-hold": {
+  "v": "unclear",
+  "src": null
+ },
+ "exit-past-camera": {
+  "v": "unclear",
+  "src": null
+ },
+ "falling-letters": {
+  "v": "unclear",
+  "src": null
+ },
+ "fassbinder-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "fellini-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "fincher-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "flyline-arc": {
+  "v": "unclear",
+  "src": null
+ },
+ "foggy-practical-halos": {
+  "v": "unclear",
+  "src": null
+ },
+ "follow-through": {
+  "v": "unclear",
+  "src": null
+ },
+ "foreground-background-swap": {
+  "v": "unclear",
+  "src": null
+ },
+ "french-new-wave-titles": {
+  "v": "unclear",
+  "src": null
+ },
+ "fuji-eterna-500t": {
+  "v": "unclear",
+  "src": null
+ },
+ "fujicolor-3513-print": {
+  "v": "unclear",
+  "src": null
+ },
+ "full-frame-type-takeover": {
+  "v": "unclear",
+  "src": null
+ },
+ "game-engine-render": {
+  "v": "unclear",
+  "src": null
+ },
+ "grid-flash-mosaic": {
+  "v": "unclear",
+  "src": null
+ },
+ "ground-level-shot": {
+  "v": "unclear",
+  "src": null
+ },
+ "hand-drawn-variety-title": {
+  "v": "unclear",
+  "src": null
+ },
+ "hip-level-shot": {
+  "v": "unclear",
+  "src": null
+ },
+ "hitchcock-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "hong-kong-neon-noir": {
+  "v": "unclear",
+  "src": null
+ },
+ "hou-hsiao-hsien-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "hybrid-3d-painted": {
+  "v": "unclear",
+  "src": null
+ },
+ "impact-powder": {
+  "v": "unclear",
+  "src": null
+ },
+ "john-woo-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "king-hu-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "kubrick-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "kurosawa-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "large-format-70mm": {
+  "v": "unclear",
+  "src": null
+ },
+ "layered-paper-art": {
+  "v": "unclear",
+  "src": null
+ },
+ "letter-counter-portal": {
+  "v": "unclear",
+  "src": null
+ },
+ "letterform-to-graphic": {
+  "v": "unclear",
+  "src": null
+ },
+ "light-shaft": {
+  "v": "unclear",
+  "src": null
+ },
+ "live-to-drawn-transition": {
+  "v": "unclear",
+  "src": null
+ },
+ "local-inversion-windows": {
+  "v": "unclear",
+  "src": null
+ },
+ "marquee": {
+  "v": "unclear",
+  "src": null
+ },
+ "mass-ornament": {
+  "v": "unclear",
+  "src": null
+ },
+ "michael-mann-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "minimal-product-still-life": {
+  "v": "unclear",
+  "src": null
+ },
+ "moonlight": {
+  "v": "unclear",
+  "src": null
+ },
+ "motion-relay-transition": {
+  "v": "unclear",
+  "src": null
+ },
+ "nature-documentary-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "negative-flash": {
+  "v": "unclear",
+  "src": null
+ },
+ "outline-to-solid-type": {
+  "v": "unclear",
+  "src": null
+ },
+ "oversized-bleed-type": {
+  "v": "unclear",
+  "src": null
+ },
+ "palace-glamour": {
+  "v": "unclear",
+  "src": null
+ },
+ "panel-expand-transition": {
+  "v": "unclear",
+  "src": null
+ },
+ "paparazzi-flash-cuts": {
+  "v": "unclear",
+  "src": null
+ },
+ "parallel-posing": {
+  "v": "unclear",
+  "src": null
+ },
+ "park-chan-wook-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "pass-through-strike": {
+  "v": "unclear",
+  "src": null
+ },
+ "passing-light": {
+  "v": "unclear",
+  "src": null
+ },
+ "pawlikowski-academy-bw": {
+  "v": "unclear",
+  "src": null
+ },
+ "perspective-screen-glide": {
+  "v": "unclear",
+  "src": null
+ },
+ "pop-in": {
+  "v": "unclear",
+  "src": null
+ },
+ "poster-type-collage": {
+  "v": "unclear",
+  "src": null
+ },
+ "power-walk": {
+  "v": "unclear",
+  "src": 1
+ },
+ "procession-staging": {
+  "v": "unclear",
+  "src": null
+ },
+ "projector-light-transition": {
+  "v": "unclear",
+  "src": null
+ },
+ "red-string-connection": {
+  "v": "unclear",
+  "src": null
+ },
+ "reflection-transition": {
+  "v": "unclear",
+  "src": null
+ },
+ "refn-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "reticle-lock-on": {
+  "v": "unclear",
+  "src": null
+ },
+ "retro-space-archive": {
+  "v": "unclear",
+  "src": null
+ },
+ "rising-into-frame": {
+  "v": "unclear",
+  "src": null
+ },
+ "scale-reveal": {
+  "v": "unclear",
+  "src": null
+ },
+ "scan-line-reveal": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-alleyfight": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-carcrashbarrier": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-cranetofollowwhip": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-divetoshutter": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-dronedivechase": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-falldrop": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-fightcoverage": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-forestclearing": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-heistapproach": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-interiordialogue": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-leapoffaith": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-orbitpushrack": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-peterpanflight": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-standoffdebris": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-streetwalktalk": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-thegap": {
+  "v": "unclear",
+  "src": null
+ },
+ "scene-thehandoff": {
+  "v": "unclear",
+  "src": null
+ },
+ "scorsese-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "screen-glow": {
+  "v": "unclear",
+  "src": null
+ },
+ "screenshot-wall": {
+  "v": "unclear",
+  "src": null
+ },
+ "seventies-film-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "shaw-brothers-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "short-sided-framing": {
+  "v": "unclear",
+  "src": null
+ },
+ "skid-stop": {
+  "v": "unclear",
+  "src": null
+ },
+ "slam-in": {
+  "v": "unclear",
+  "src": null
+ },
+ "sofia-coppola-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "spatial-ui-panels": {
+  "v": "unclear",
+  "src": null
+ },
+ "split-line-type-assembly": {
+  "v": "unclear",
+  "src": null
+ },
+ "sports-broadcast-coverage": {
+  "v": "unclear",
+  "src": null
+ },
+ "spotlight-sweep-reveal": {
+  "v": "unclear",
+  "src": null
+ },
+ "stained-glass": {
+  "v": "unclear",
+  "src": null
+ },
+ "static-mad": {
+  "v": "unclear",
+  "src": null
+ },
+ "stepped-block-wipe": {
+  "v": "unclear",
+  "src": null
+ },
+ "surface-skim": {
+  "v": "unclear",
+  "src": null
+ },
+ "surround-formation": {
+  "v": "unclear",
+  "src": null
+ },
+ "tarkovsky-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "tech-particle": {
+  "v": "unclear",
+  "src": null
+ },
+ "three-shot-action-cut": {
+  "v": "unclear",
+  "src": null
+ },
+ "tilt-to-top-down": {
+  "v": "unclear",
+  "src": null
+ },
+ "tilt-up-reveal": {
+  "v": "unclear",
+  "src": null
+ },
+ "title-lockup": {
+  "v": "unclear",
+  "src": null
+ },
+ "toon-outline-3d": {
+  "v": "unclear",
+  "src": null
+ },
+ "tracking-box-overlay": {
+  "v": "unclear",
+  "src": null
+ },
+ "trailer-cutting": {
+  "v": "unclear",
+  "src": null
+ },
+ "tsui-hark-wuxia-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "type-scale-ladder": {
+  "v": "unclear",
+  "src": null
+ },
+ "versus-screen": {
+  "v": "unclear",
+  "src": null
+ },
+ "vignette": {
+  "v": "unclear",
+  "src": null
+ },
+ "villeneuve-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "wall-kick-off": {
+  "v": "unclear",
+  "src": null
+ },
+ "wide-close-wide-cut": {
+  "v": "unclear",
+  "src": null
+ },
+ "wind-blown-costume": {
+  "v": "unclear",
+  "src": null
+ },
+ "wong-kar-wai-look": {
+  "v": "unclear",
+  "src": null
+ },
+ "wright-quick-cut-montage": {
+  "v": "unclear",
+  "src": null
+ },
+ "x-ray-wireframe": {
+  "v": "unclear",
+  "src": null
+ },
+ "zhang-yimou-look": {
+  "v": "unclear",
+  "src": null
+ }
+}

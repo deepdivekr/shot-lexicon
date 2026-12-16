@@ -59,3 +59,17 @@
 - 다시 만들기(리포 루트에서, 영상 폴더 기본값 ../studio/deliverables, ../Sino/영국): `python3 scripts/examples/finals.py /tmp/used.json` → `python3 scripts/examples/match.py <vocab.json> /tmp/used.json /tmp/hits.json`(후보) → 눈으로 확인 후 `scripts/examples/picks.json`([테이크, 설명, 시작 초, 길이]) → `python3 scripts/examples/cut.py /tmp/used.json`.
 - 완성본 기준으로 뺀 것: whip-pan·natural-wipe(그 순간을 완성본이 건너뜀), hit-stop(완성본 1-4c는 멈춤 없는 take02), follow·fs·rising-into-frame(1-4c2·1-4c3·1-1은 완성본에 없음), eye-level(1-5i는 완성본에서 잘라 냄), shallow-dof(물 테이크 미사용), birds-eye·mcu(완성본 컷에서 화면이 맞지 않음). 예전에 화면과 달라 뺀 것: chiaroscuro(삼국), crane, firelight-flicker, flickering-light, top-lighting, blowing-dust, motion-blur, zoom-in/out.
 - 남은 빈 용어 425개(모션 갈래 mp 231개 제외): 감독 스타일 74·필름 스톡 18은 글 카드(12-12 주인), 코드 데모 대상 333개.
+
+## 12-15 도메인
+- shotguide.pickdive.app: Cloudflare(pickdive.app)에 CNAME `shotguide` → `8ecc7fa8db0549eb961947d4d3b1b011.pages.dev`, DNS only(Enter 안내대로 프록시 끔). 전파 확인(1.1.1.1·8.8.8.8). Enter 도메인 설정 ⋯ → Refresh로 확인해야 연결·HTTPS 인증서가 붙는다(확인 전에는 403).
+
+## 12-16 Octen 검색으로 예시·출처 채우기
+- 주인: "octen.ai의 웹서치 및 이미지 서치를 적극적으로 활용해서 빼곡하게 … 이미 채워져있는 샘플도 틀렸는지 확인" (Octen 파트너십 캠페인, X 포스트 초안 마감 12-16 13:00 CET).
+- 용어 목록은 배포 사이트 JS에서 뽑은 726개(`scripts/octen/terms.json`; 로컬 vocab-data.js는 695개라 다름).
+- 웹 검색 726개: 뜻이 틀린 용어 0, 확인 불가 151(감독 스타일·장면 레시피처럼 웹 정의가 없는 것 위주) → `examples/def-check.json`. 출처 572개 → `examples/sources.json`.
+- 이미지 검색: 정지 화면 갈래 478개 → 1차(용어 이름) 136개 선택, 2차(뜻 문장으로 검색) 82개 선택 → 라이선스 확인 후 212장 `examples/image/`, `examples/images.json`(credit·license·source). 필름 스톡 3장은 규칙대로 뺐다. 갤러리 `examples/images.html`.
+- 집계: 영상 39 + 이미지만 198 = 실제 예시 237개, 나머지 489개는 데모/글(카메라 무브·전환·모션그래픽 움직임·감독 스타일·장면).
+- 사이트 반영: Enter 코드는 이 리포가 아니다. 머지 후 `docs/ENTER_OCTEN.md` 지시문을 Enter 채팅에 붙여 넣어야 들어간다.
+- 다시 돌리기(리포 루트, 키는 `~/.config/octen/key`, 원본 응답은 gitignore된 `octen-raw/`):
+  `python3 scripts/octen/octen.py web` → `octen.py img <ids>` → `octen.py img2 <ids>` → (후보판 검토, `octen-raw/review/picks*_*.json`) → `python3 scripts/octen/finalize.py`
+- Commons는 연속 요청에 429를 준다. finalize는 4초 간격·1개씩, 이미 받은 것은 건너뛴다.
