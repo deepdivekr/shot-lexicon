@@ -1,0 +1,2122 @@
+{
+ "100-stacked-bar-chart": {
+  "kind": "image",
+  "src": "examples/image/100-stacked-bar-chart.jpg",
+  "w": 619,
+  "h": 435,
+  "look": "Diagram of equal-length horizontal bars, each split into colored segments.",
+  "credit": "Kaffe42, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Folketinget, end of 2005-2007 term.png"
+ },
+ "2x2-matrix": {
+  "kind": "image",
+  "src": "examples/image/2x2-matrix.jpg",
+  "w": 960,
+  "h": 591,
+  "look": "A square grid split by two axes into four quadrants with dots plotted in each.",
+  "credit": "Subcalcaires, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Schema dissimiliratité.png"
+ },
+ "3d-extruded-type": {
+  "kind": "image",
+  "src": "examples/image/3d-extruded-type.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Thick 3D letters stand on a floor with a soft reflection.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/the-word-infinito-in-3d-lettering-PGjIbVErQqE"
+ },
+ "academy-ratio": {
+  "kind": "image",
+  "src": "examples/image/academy-ratio.jpg",
+  "w": 960,
+  "h": 797,
+  "look": "Diagram of a film frame marked with the 1.375:1 Academy ratio and its dimensions.",
+  "credit": "Mliu92, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:35_mm_film_(4-perf_Academy_Ratio).svg"
+ },
+ "accordion": {
+  "kind": "image",
+  "src": "examples/image/accordion.jpg",
+  "w": 640,
+  "h": 420,
+  "look": "Web page sections with collapsible headings, one expanded to show its text.",
+  "credit": "http://melaychie.deviantart.com/, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Generic accordion widget.jpg"
+ },
+ "anamorphic-streak-flare": {
+  "kind": "image",
+  "src": "examples/image/anamorphic-streak-flare.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A bright light source spreads a long thin blue horizontal flare across a dark frame.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/lens-flare-lens-flare-camera-1445466/"
+ },
+ "animated-gradient": {
+  "kind": "image",
+  "src": "examples/image/animated-gradient.jpg",
+  "w": 960,
+  "h": 768,
+  "look": "Smooth bands of red, orange, yellow and blue blending into each other.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/vibrant-colors-blend-smoothly-in-a-dreamy-gradient-NybCj3uDn-0"
+ },
+ "animated-map-route": {
+  "kind": "image",
+  "src": "examples/image/animated-map-route.jpg",
+  "w": 960,
+  "h": 534,
+  "look": "A map with a red route line drawn along the roads.",
+  "credit": "No machine-readable author provided. NE2 assumed (based on copyright claims)., Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Oregon Route 569.svg"
+ },
+ "arcs-principle": {
+  "kind": "image",
+  "src": "examples/image/arcs-principle.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Diagram of a figure throwing objects along several curved arc trajectories.",
+  "credit": "MikeRun, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ball-projectile-motion-different-angles.svg"
+ },
+ "atmospheric-haze": {
+  "kind": "image",
+  "src": "examples/image/atmospheric-haze.jpg",
+  "w": 960,
+  "h": 611,
+  "look": "Fog veils a field so distant trees fade into grey under a hazy sun.",
+  "credit": "Stiller Beobachter from Ansbach, Germany, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Morning haze - Flickr - Stiller Beobachter.jpg"
+ },
+ "atmospheric-perspective": {
+  "kind": "image",
+  "src": "examples/image/atmospheric-perspective.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Layered green hills grow paler and fainter as they recede.",
+  "credit": "Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Atmospheric perspective (step 5).svg"
+ },
+ "audio-spectrum-bars": {
+  "kind": "image",
+  "src": "examples/image/audio-spectrum-bars.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Rows of glowing vertical equalizer bars at different heights.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/music-abstract"
+ },
+ "audio-waveform-visualizer": {
+  "kind": "image",
+  "src": "examples/image/audio-waveform-visualizer.jpg",
+  "w": 960,
+  "h": 312,
+  "look": "A row of colored bars rising and falling like an audio waveform.",
+  "credit": "KMpumlwana (WMF), CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colour soundwave.svg"
+ },
+ "back-to-back-stance": {
+  "kind": "image",
+  "src": "examples/image/back-to-back-stance.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Two men stand back to back with fists raised, each facing outward.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/two-men-standing-back-to-back-8874671/"
+ },
+ "back-to-top-button": {
+  "kind": "image",
+  "src": "examples/image/back-to-top-button.jpg",
+  "w": 719,
+  "h": 378,
+  "look": "A page with a round up-arrow button floating at the lower right corner.",
+  "credit": "Overandoutnerd, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:GoToTop script light mode.jpg"
+ },
+ "backlighting": {
+  "kind": "image",
+  "src": "examples/image/backlighting.jpg",
+  "w": 640,
+  "h": 960,
+  "look": "A silhouetted person with a bright warm light glowing from behind the head.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/silhouette-of-woman-with-radiant-light-38451335/"
+ },
+ "barrel-distortion": {
+  "kind": "image",
+  "src": "examples/image/barrel-distortion.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A square grid whose lines bow outward toward the edges.",
+  "credit": "WolfWings, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Barrel_distortion.svg"
+ },
+ "beauty-lighting": {
+  "kind": "image",
+  "src": "examples/image/beauty-lighting.jpg",
+  "w": 666,
+  "h": 861,
+  "look": "A woman's face lit softly and evenly from the front with almost no shadows.",
+  "credit": "Mohsen Abolghasem, CC BY 4.0, via Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wallnut Tree movie press conference 2020-02-04 16.jpg"
+ },
+ "bicolor-gel-lighting": {
+  "kind": "image",
+  "src": "examples/image/bicolor-gel-lighting.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A face lit blue on one side and warm yellow-orange on the other.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-womans-face-is-lit-by-a-neon-light-kQxE3QzIlmw"
+ },
+ "birds-eye": {
+  "kind": "image",
+  "src": "examples/image/birds-eye.jpg",
+  "w": 727,
+  "h": 960,
+  "look": "An aerial view looking straight down on a road and rooftops.",
+  "credit": "Stephen Edmonds, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Looking down - panoramio (3).jpg"
+ },
+ "black-and-white": {
+  "kind": "image",
+  "src": "examples/image/black-and-white.jpg",
+  "w": 960,
+  "h": 639,
+  "look": "A cat photographed in black and white, shown only in grey tones.",
+  "credit": "Jan Anskeit (anskeit.com), CC BY 4.0, via Wikimedia Commons",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sample_of_black_and_white_photography.JPG"
+ },
+ "blowing-dust": {
+  "kind": "image",
+  "src": "examples/image/blowing-dust.jpg",
+  "w": 800,
+  "h": 533,
+  "look": "Wind whips sand off a dune in a hazy streak across the frame.",
+  "credit": "NPS, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:A photo of sand blowing off a sand dune (e5f88eaf-f5de-4e65-b6d0-54767038decb).jpeg"
+ },
+ "blown-highlights": {
+  "kind": "image",
+  "src": "examples/image/blown-highlights.jpg",
+  "w": 960,
+  "h": 436,
+  "look": "Graph showing pixel values clipping flat at pure white as light increases.",
+  "credit": "JeanBizHertzberg, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sensor sensitivity and saturation.png"
+ },
+ "blue-hour": {
+  "kind": "image",
+  "src": "examples/image/blue-hour.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A shoreline under a deep blue twilight sky.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/blue-hour"
+ },
+ "bokeh": {
+  "kind": "image",
+  "src": "examples/image/bokeh.jpg",
+  "w": 960,
+  "h": 600,
+  "look": "Out-of-focus colored lights blur into many soft round discs.",
+  "credit": "Maheshsudhakar, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bokeh.JPG"
+ },
+ "bounce": {
+  "kind": "image",
+  "src": "examples/image/bounce.jpg",
+  "w": 960,
+  "h": 618,
+  "look": "A multi-exposure ball traces bounces that get lower each time.",
+  "credit": "MichaelMaggs Edit by Richard Bartz, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bouncing ball strobe edit.jpg"
+ },
+ "burst": {
+  "kind": "image",
+  "src": "examples/image/burst.jpg",
+  "w": 960,
+  "h": 600,
+  "look": "Thin light streaks and dots radiate outward from a bright center.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/burst-of-light"
+ },
+ "candlelight": {
+  "kind": "image",
+  "src": "examples/image/candlelight.jpg",
+  "w": 800,
+  "h": 634,
+  "look": "A painting of figures around a candle whose warm glow lights their faces in a dark room.",
+  "credit": "Petrus van Schendel, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:By_Candlelight).jpg"
+ },
+ "card-fan-out": {
+  "kind": "image",
+  "src": "examples/image/card-fan-out.jpg",
+  "w": 640,
+  "h": 960,
+  "look": "Playing cards spread into an overlapping fan against a dark background.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-stack-of-playing-cards-sitting-on-top-of-each-other-8wQbq0jmiIw"
+ },
+ "catchlight": {
+  "kind": "image",
+  "src": "examples/image/catchlight.jpg",
+  "w": 713,
+  "h": 960,
+  "look": "A close-up eye with a small white light reflection in the pupil.",
+  "credit": "Stifle, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Human eye ring flash.jpg"
+ },
+ "caustics": {
+  "kind": "image",
+  "src": "examples/image/caustics.jpg",
+  "w": 960,
+  "h": 732,
+  "look": "A rippling net of bright light lines on a sandy shallow-water bottom.",
+  "credit": "Scott Robinson from Rockville, MD, USA, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Constructive Interference - Flickr - Clearly Ambiguous.jpg"
+ },
+ "character-turnaround": {
+  "kind": "image",
+  "src": "examples/image/character-turnaround.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A cartoon character sheet showing the same figure from front, side and back.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/anime-character-turnaround-9885362/"
+ },
+ "chromatic-aberration": {
+  "kind": "image",
+  "src": "examples/image/chromatic-aberration.jpg",
+  "w": 736,
+  "h": 372,
+  "look": "A rooftop edge against the sky with arrows pointing to colored fringing.",
+  "credit": "Poco a poco and Wilfredo Rodríguez (Wilfredor), CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chromatic Aberration.JPG"
+ },
+ "circular-grappling-choreography": {
+  "kind": "image",
+  "src": "examples/image/circular-grappling-choreography.jpg",
+  "w": 935,
+  "h": 960,
+  "look": "Diagram of two fighters where one grabs and twists the other's arm, with motion arrows.",
+  "credit": "KVDP, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Generic fighting style GrabTechnique 3.JPG"
+ },
+ "combo-chart": {
+  "kind": "image",
+  "src": "examples/image/combo-chart.jpg",
+  "w": 960,
+  "h": 778,
+  "look": "A chart combining bars with a line plotted over them.",
+  "credit": "Pietrasagh, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Graph-bar-line-fallback-illustration.svg"
+ },
+ "comic-panel-split": {
+  "kind": "image",
+  "src": "examples/image/comic-panel-split.jpg",
+  "w": 960,
+  "h": 717,
+  "look": "A hand-drawn comic page divided into panels with different framings.",
+  "credit": "Manuel Bartual, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pagina de comic..jpg"
+ },
+ "condensed-impact-type": {
+  "kind": "image",
+  "src": "examples/image/condensed-impact-type.jpg",
+  "w": 714,
+  "h": 960,
+  "look": "A specimen of the bold, narrow sans-serif Impact typeface.",
+  "credit": "Blythwood, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Impact_font_sample_png.png"
+ },
+ "confetti-burst": {
+  "kind": "image",
+  "src": "examples/image/confetti-burst.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Colorful paper confetti scattered and falling across the frame.",
+  "credit": "nathanmac87, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Confetti (5879576562).jpg"
+ },
+ "corner-bracket-frames": {
+  "kind": "image",
+  "src": "examples/image/corner-bracket-frames.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Four thin L-shaped corner brackets outlining an area on black.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/old-film-frame-silent-movie-4583948/"
+ },
+ "countdown-timer": {
+  "kind": "image",
+  "src": "examples/image/countdown-timer.jpg",
+  "w": 640,
+  "h": 590,
+  "look": "A stopwatch close-up with its hand running toward a deadline mark.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/deadline-stopwatch-clock-time-2636259/"
+ },
+ "cross-section-view": {
+  "kind": "image",
+  "src": "examples/image/cross-section-view.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A cutaway model of a building sliced open to show its interior floors and rooms.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/model-cross-section-opera-paris-3855010/"
+ },
+ "crt-effect": {
+  "kind": "image",
+  "src": "examples/image/crt-effect.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "Close-up of an eye on a tube screen showing visible scan lines and RGB phosphor dots.",
+  "credit": "Martin Howard, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tricolour television close up.jpg"
+ },
+ "cu": {
+  "kind": "image",
+  "src": "examples/image/cu.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A man's face fills almost the entire frame.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/close-up-of-a-mans-face-with-one-eye-closed-qm_uN1LvVD8"
+ },
+ "customer-journey-map": {
+  "kind": "image",
+  "src": "examples/image/customer-journey-map.jpg",
+  "w": 960,
+  "h": 497,
+  "look": "A journey diagram from awareness to advocacy with touchpoints listed under each stage.",
+  "credit": "Nick Nijhuis, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Customer_journey_with_touchpoints_English.png"
+ },
+ "cutout-sticker-outline": {
+  "kind": "image",
+  "src": "examples/image/cutout-sticker-outline.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "Colored shapes each wrapped in a thick white sticker border over a background.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/icons-stickers-shapes-badge-label-2030255/"
+ },
+ "cycle-diagram": {
+  "kind": "image",
+  "src": "examples/image/cycle-diagram.jpg",
+  "w": 631,
+  "h": 605,
+  "look": "Three numbered colored arrows forming a continuous loop.",
+  "credit": "WhatamIdoing, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Three-part_cycle_diagram.png"
+ },
+ "dappled-light": {
+  "kind": "image",
+  "src": "examples/image/dappled-light.jpg",
+  "w": 960,
+  "h": 638,
+  "look": "Leaf shadows and patches of sunlight falling across a warm wall.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/sunlight-and-leaf-shadows-on-a-wall-35927132/"
+ },
+ "diagonal-color-slash": {
+  "kind": "image",
+  "src": "examples/image/diagonal-color-slash.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Bold diagonal color bands slicing across the frame.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/vectors/abstract-minimalist-wallpaper-6467846/"
+ },
+ "diagonal-composition": {
+  "kind": "image",
+  "src": "examples/image/diagonal-composition.jpg",
+  "w": 400,
+  "h": 270,
+  "look": "A building wall shot at an angle so its lines cut diagonally across the frame.",
+  "credit": "Kriplozoik, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Photo-diagonal.jpg"
+ },
+ "direct-address": {
+  "kind": "image",
+  "src": "examples/image/direct-address.jpg",
+  "w": 960,
+  "h": 639,
+  "look": "A woman looking straight into the lens, meeting the viewer's eyes.",
+  "credit": "Esquerda.net, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:-i---i- (3942978604).jpg"
+ },
+ "divided-frame": {
+  "kind": "image",
+  "src": "examples/image/divided-frame.jpg",
+  "w": 960,
+  "h": 625,
+  "look": "Two facing silhouettes separated by a window in the middle of the frame.",
+  "credit": "Claudio Ahlers, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Davy and Kristin McGuire Icebook.jpg"
+ },
+ "domino-cascade": {
+  "kind": "image",
+  "src": "examples/image/domino-cascade.jpg",
+  "w": 903,
+  "h": 481,
+  "look": "A row of dominoes toppling one after another.",
+  "credit": "aussiegall, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Domino_Cascade.JPG"
+ },
+ "double-exposure": {
+  "kind": "image",
+  "src": "examples/image/double-exposure.jpg",
+  "w": 640,
+  "h": 960,
+  "look": "A silhouette of a woman filled with an overlaid image of trees and sunlight.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/nature-forest-girl-woman-young-4720090/"
+ },
+ "drawer": {
+  "kind": "image",
+  "src": "examples/image/drawer.jpg",
+  "w": 750,
+  "h": 558,
+  "look": "Wireframe of a navigation menu sliding in from the side over an article page.",
+  "credit": "Lindsey Smith, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Slide-menu-actions-combined.png"
+ },
+ "dropdown-menu": {
+  "kind": "image",
+  "src": "examples/image/dropdown-menu.jpg",
+  "w": 744,
+  "h": 180,
+  "look": "A select field opened to show a list of options below it.",
+  "credit": "Wikimedia Foundation, MIT, via Wikimedia Commons",
+  "license": "MIT",
+  "source": "https://commons.wikimedia.org/wiki/File:WidgetsSelectsAndOptionsDropdown2.png"
+ },
+ "dutch": {
+  "kind": "image",
+  "src": "examples/image/dutch.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A hallway shot with the camera tilted so the walls and floor slant.",
+  "credit": "Gerald Waldo Luis, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dutch of hallway.jpg"
+ },
+ "ecu": {
+  "kind": "image",
+  "src": "examples/image/ecu.jpg",
+  "w": 927,
+  "h": 813,
+  "look": "An eye shot so close that the iris and lashes fill the frame.",
+  "credit": "Mikko Saarinen - Ultimatum0, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Silmä - jotain - B-cropped.jpg"
+ },
+ "empty-state": {
+  "kind": "image",
+  "src": "examples/image/empty-state.jpg",
+  "w": 444,
+  "h": 960,
+  "look": "A phone screen with an empty watchlist illustration and a sign-up prompt.",
+  "credit": "RWambua-WMF, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Empty State for Logged Out Users.png"
+ },
+ "ensemble-group-shot": {
+  "kind": "image",
+  "src": "examples/image/ensemble-group-shot.jpg",
+  "w": 960,
+  "h": 641,
+  "look": "A wide view of a room with several people seated watching a presentation.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/a-man-speaking-in-front-of-the-people-sitting-inside-the-conference-room-8761330/"
+ },
+ "environmental-portrait": {
+  "kind": "image",
+  "src": "examples/image/environmental-portrait.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A person working at a desk in a home office with shelves and a fireplace.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/desk-office"
+ },
+ "establishing-shot": {
+  "kind": "image",
+  "src": "examples/image/establishing-shot.jpg",
+  "w": 960,
+  "h": 502,
+  "look": "A wide aerial view of a city skyline under a blue sky.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/bird-s-eye-view-of-central-park-urban-park-in-manhattan-new-york-city-3359912/"
+ },
+ "exploded-view": {
+  "kind": "image",
+  "src": "examples/image/exploded-view.jpg",
+  "w": 960,
+  "h": 587,
+  "look": "A camera lens shown with its glass elements and barrel parts spread apart along one axis.",
+  "credit": "SLAC National Accelerator Laboratory, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LSST_exploded_view.jpg"
+ },
+ "eye-level": {
+  "kind": "image",
+  "src": "examples/image/eye-level.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A bearded man in glasses photographed straight on from his own eye height.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/eye-level"
+ },
+ "face-profile-two-shot": {
+  "kind": "image",
+  "src": "examples/image/face-profile-two-shot.jpg",
+  "w": 960,
+  "h": 708,
+  "look": "A sepia frame with a woman in profile in front and a man facing forward just behind her.",
+  "credit": "Rudolf Dührkoop, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The American annual of photography (1914) (14777639771).jpg"
+ },
+ "film-burn": {
+  "kind": "image",
+  "src": "examples/image/film-burn.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A film strip frame washed out by a hot yellow-white burn spreading in from one side.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-close-up-of-a-film-strip-with-blue-and-yellow-squares-XoIj3u_8mXI"
+ },
+ "film-noir-lighting": {
+  "kind": "image",
+  "src": "examples/image/film-noir-lighting.jpg",
+  "w": 960,
+  "h": 538,
+  "look": "Hard light through blinds casting striped shadows on a dark wall.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/light-and-shadow-window-light-10014132/"
+ },
+ "film-scratches-dust": {
+  "kind": "image",
+  "src": "examples/image/film-scratches-dust.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A dark film texture covered in white dust specks and scratch marks.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/dust-texture"
+ },
+ "fishbone-diagram": {
+  "kind": "image",
+  "src": "examples/image/fishbone-diagram.jpg",
+  "w": 960,
+  "h": 552,
+  "look": "A labeled fishbone diagram with cause branches angling into a spine toward the effect.",
+  "credit": "Arpitadey30, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fishbone-root-cause-analysis.png"
+ },
+ "fisheye-lens": {
+  "kind": "image",
+  "src": "examples/image/fisheye-lens.jpg",
+  "w": 510,
+  "h": 341,
+  "look": "A fisheye view of a building and garden where straight edges curve around a bulging center.",
+  "credit": "Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fisheye_lens_-_Rybie_oko.jpg"
+ },
+ "flat-lay": {
+  "kind": "image",
+  "src": "examples/image/flat-lay.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A coffee cup, film camera and autumn leaves arranged on fabric and shot from directly above.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/cozy-autumn-flat-lay-with-camera-and-coffee-28759799/"
+ },
+ "flowchart": {
+  "kind": "image",
+  "src": "examples/image/flowchart.jpg",
+  "w": 679,
+  "h": 960,
+  "look": "A simple flowchart of steps with diamond decision shapes where the path branches.",
+  "credit": "Manuela knoop, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Flowchart_example.svg"
+ },
+ "fluid-simulation": {
+  "kind": "image",
+  "src": "examples/image/fluid-simulation.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Swirling blue and purple colored smoke against black.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/abstract-blue-and-purple-smoke-swirls-on-black-background-40131643/"
+ },
+ "fluted-glass": {
+  "kind": "image",
+  "src": "examples/image/fluted-glass.jpg",
+  "w": 640,
+  "h": 960,
+  "look": "Warm orange light smeared into vertical streaks behind a ribbed glass panel.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/fluted-glass"
+ },
+ "flyline-arc": {
+  "kind": "image",
+  "src": "examples/image/flyline-arc.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A glowing curved line arcing over a flat plane from one point to another.",
+  "credit": "DesignByData, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colliding Object.gif"
+ },
+ "foggy-practical-halos": {
+  "kind": "image",
+  "src": "examples/image/foggy-practical-halos.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "Streetlights and car headlights glowing with round halos in night fog.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/misty-night-street-with-glowing-streetlights-30063009/"
+ },
+ "frame-in-frame": {
+  "kind": "image",
+  "src": "examples/image/frame-in-frame.jpg",
+  "w": 466,
+  "h": 720,
+  "look": "A silhouetted figure framed inside a lit doorway.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/silhouette-woman-door-light-68957/"
+ },
+ "funnel-chart": {
+  "kind": "image",
+  "src": "examples/image/funnel-chart.jpg",
+  "w": 939,
+  "h": 960,
+  "look": "A blue funnel chart whose stages narrow from top to bottom.",
+  "credit": "Tavin, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sales-funnel.svg"
+ },
+ "gantt-chart": {
+  "kind": "image",
+  "src": "examples/image/gantt-chart.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A Gantt chart of production tasks with colored bars along a timeline.",
+  "credit": "HarryTruinkers, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gantt_Chart_Template_for_Film_Production.png"
+ },
+ "gauge-chart": {
+  "kind": "image",
+  "src": "examples/image/gauge-chart.jpg",
+  "w": 495,
+  "h": 495,
+  "look": "A semicircular red-yellow-green dial with a needle pointing to a value.",
+  "credit": "Visa206, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gauge_Green.png"
+ },
+ "glitch": {
+  "kind": "image",
+  "src": "examples/image/glitch.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "An image torn into horizontal slices with shifted RGB color bands like a digital error.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/glitch-background"
+ },
+ "glow-orbs": {
+  "kind": "image",
+  "src": "examples/image/glow-orbs.jpg",
+  "w": 960,
+  "h": 643,
+  "look": "Large soft circles of pink, blue and purple light floating on a dark background.",
+  "credit": "Shadowmeld Photography, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Abstract Dark Light Orb Pattern DABS-7.jpg"
+ },
+ "golden-hour": {
+  "kind": "image",
+  "src": "examples/image/golden-hour.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Low warm sun glowing through wildflowers in orange evening light.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/golden-hour"
+ },
+ "halo-framing": {
+  "kind": "image",
+  "src": "examples/image/halo-framing.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A lone figure standing inside a large glowing stone ring that frames them like a halo.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/sci-fi"
+ },
+ "hamburger-menu": {
+  "kind": "image",
+  "src": "examples/image/hamburger-menu.jpg",
+  "w": 276,
+  "h": 276,
+  "look": "The three-horizontal-line menu icon.",
+  "credit": "Dh27h, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Menu icon.png"
+ },
+ "heavy-rain": {
+  "kind": "image",
+  "src": "examples/image/heavy-rain.jpg",
+  "w": 960,
+  "h": 665,
+  "look": "Heavy rain pouring across a park and splashing into puddles on the ground.",
+  "credit": "Pridatko Oleksandr, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Heavy Rain.jpg"
+ },
+ "high-angle": {
+  "kind": "image",
+  "src": "examples/image/high-angle.jpg",
+  "w": 960,
+  "h": 873,
+  "look": "A diagram showing a camera looking down from above at a subject versus looking up from below.",
+  "credit": "Paligui, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:High_%26_low_angle_shot.svg"
+ },
+ "high-key": {
+  "kind": "image",
+  "src": "examples/image/high-key.jpg",
+  "w": 960,
+  "h": 678,
+  "look": "A bright, nearly white portrait with soft light and almost no shadows.",
+  "credit": "Ralf Roletschek (talk) - Fahrradtechnik auf fahrradmonteur.de, FAL, via Wikimedia Commons",
+  "license": "FAL",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-09-03-highkey-cs5-by-RalfR-10.jpg"
+ },
+ "high-speed-liquid-splash": {
+  "kind": "image",
+  "src": "examples/image/high-speed-liquid-splash.jpg",
+  "w": 500,
+  "h": 333,
+  "look": "A splash of water frozen mid-air in a rounded crown shape against black.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/high-speed-photography-of-water-splash-9667825/"
+ },
+ "highlight": {
+  "kind": "image",
+  "src": "examples/image/highlight.jpg",
+  "w": 960,
+  "h": 628,
+  "look": "Printed text with a bright cyan highlighter band laid behind several lines.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/text-editor"
+ },
+ "hip-level-shot": {
+  "kind": "image",
+  "src": "examples/image/hip-level-shot.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A holstered pistol and hand at the belt fill the center of the frame from hip height.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%81%AB%E9%8A%83%E3%82%92%E6%8C%81%E3%81%A3%E3%81%9F%E7%94%B7-0UZ87N7br8M"
+ },
+ "hud-overlay": {
+  "kind": "image",
+  "src": "examples/image/hud-overlay.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A futuristic interface of thin lines, dials and numbers arranged like a dashboard display.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-close-up-of-a-control-panel-in-a-dark-room-sUiUI7FuT34"
+ },
+ "kaleidoscope": {
+  "kind": "image",
+  "src": "examples/image/kaleidoscope.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A mirror-symmetric star pattern repeating outward from the center.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/kaleidoscope-art-with-geometric-shapes-and-colors-t-IUmrN3bts"
+ },
+ "kicker-light": {
+  "kind": "image",
+  "src": "examples/image/kicker-light.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A face and shoulder in profile with one edge brightened by light from behind against a dark background.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/neck-black-and-white-beauty-girl-1211231/"
+ },
+ "layered-depth": {
+  "kind": "image",
+  "src": "examples/image/layered-depth.jpg",
+  "w": 960,
+  "h": 599,
+  "look": "Canyon ridges stacked one behind another from foreground to distant background.",
+  "credit": "Stephen Edmonds, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Layered depth - panoramio.jpg"
+ },
+ "leading-lines": {
+  "kind": "image",
+  "src": "examples/image/leading-lines.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "Converging alley walls and paving lines that lead the eye to a red door at the end.",
+  "credit": "aaronsteger, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Leading_Lines1.jpg"
+ },
+ "lens-flare": {
+  "kind": "image",
+  "src": "examples/image/lens-flare.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A low sun creating a bright hexagonal flare spot and streak across the frame.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/lens-flare"
+ },
+ "letterbox-widescreen": {
+  "kind": "image",
+  "src": "examples/image/letterbox-widescreen.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A diagram of a wide frame with thick black bars above and below.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/youtube-banner-7050885/"
+ },
+ "levitating-product": {
+  "kind": "image",
+  "src": "examples/image/levitating-product.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A small stone floating unsupported above a metal disc.",
+  "credit": "Julian Litzel (Jullit31), CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Levitating_superconductor.jpg"
+ },
+ "light-leak": {
+  "kind": "image",
+  "src": "examples/image/light-leak.jpg",
+  "w": 960,
+  "h": 635,
+  "look": "Red and orange light bleeding over a riverside scene like leaked light on film.",
+  "credit": "Sgroey, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Light leak 2.jpg"
+ },
+ "light-shaft": {
+  "kind": "image",
+  "src": "examples/image/light-shaft.jpg",
+  "w": 960,
+  "h": 639,
+  "look": "A single narrow beam of light enters a dark space through a thin gap.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/light-through-hole-in-dark-room-11555845/"
+ },
+ "lightbox": {
+  "kind": "image",
+  "src": "examples/image/lightbox.jpg",
+  "w": 960,
+  "h": 523,
+  "look": "A dimmed web page with an enlarged photo shown in a box on top of it.",
+  "credit": "Mtntwg, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The Lightbox JavaScript in action.png"
+ },
+ "line-draw": {
+  "kind": "image",
+  "src": "examples/image/line-draw.jpg",
+  "w": 960,
+  "h": 600,
+  "look": "A pencil drawing a thin straight line across white paper.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/pencil-line-paper-background-2284596/"
+ },
+ "liquid-metal": {
+  "kind": "image",
+  "src": "examples/image/liquid-metal.jpg",
+  "w": 960,
+  "h": 480,
+  "look": "A smooth chrome form with reflections flowing like molten metal.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/chrome-metallic-silver-liquid-9802974/"
+ },
+ "liquid-motion": {
+  "kind": "image",
+  "src": "examples/image/liquid-motion.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Glossy blue liquid blobs flowing and merging into one another.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/abstract-shiny-fluid-art-splashes-on-a-blue-background-vPz9EtqlB9g"
+ },
+ "logic-tree": {
+  "kind": "image",
+  "src": "examples/image/logic-tree.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A tree-shaped problem diagram whose central problem branches into causes and effects.",
+  "credit": "Onyinyeonuoha, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Problem_tree_graphical.jpg"
+ },
+ "long-exposure": {
+  "kind": "image",
+  "src": "examples/image/long-exposure.jpg",
+  "w": 698,
+  "h": 960,
+  "look": "Car headlights and taillights stretch into red and white streaks along a night road.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/light-motion-long-exposure-highway-113011/"
+ },
+ "low-angle": {
+  "kind": "image",
+  "src": "examples/image/low-angle.jpg",
+  "w": 500,
+  "h": 750,
+  "look": "The camera looks up from the ground at a man stepping over it against tall buildings.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/low-angle-shot-of-a-man-holding-a-camera-5259445/"
+ },
+ "low-horizon": {
+  "kind": "image",
+  "src": "examples/image/low-horizon.jpg",
+  "w": 960,
+  "h": 611,
+  "look": "A thin strip of flat land at the bottom leaves most of the frame to a cloudy sky.",
+  "credit": "Stiller Beobachter from Ansbach, Germany, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Horizon - Flickr - Stiller Beobachter (1).jpg"
+ },
+ "low-key": {
+  "kind": "image",
+  "src": "examples/image/low-key.jpg",
+  "w": 960,
+  "h": 637,
+  "look": "A face emerges from a nearly black frame with only its features lit.",
+  "credit": "Vox Efx from Baltimore, United States, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Low_key.jpg"
+ },
+ "macro-shot": {
+  "kind": "image",
+  "src": "examples/image/macro-shot.jpg",
+  "w": 960,
+  "h": 539,
+  "look": "Extreme close-up of small bubbles with a very thin plane of focus.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/biology"
+ },
+ "maximalist-pattern-frame": {
+  "kind": "image",
+  "src": "examples/image/maximalist-pattern-frame.jpg",
+  "w": 764,
+  "h": 919,
+  "look": "Patterned rugs, textiles and ornament crowd every part of the frame.",
+  "credit": "Carlo Crivelli, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Carlo Crivelli Annunciation with St Emidius detail Azerbaijani Kazakh carpet.jpg"
+ },
+ "mind-map": {
+  "kind": "image",
+  "src": "examples/image/mind-map.jpg",
+  "w": 641,
+  "h": 527,
+  "look": "A colourful diagram with topics branching outward from a central label.",
+  "credit": "Danny Stevens, CC BY 2.5, via Wikimedia Commons",
+  "license": "CC BY 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:MindMapGuidlines.JPG"
+ },
+ "mirror-shot": {
+  "kind": "image",
+  "src": "examples/image/mirror-shot.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A car side mirror reflects a person holding a camera.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/photographer-takes-a-picture-in-a-car-mirror-667Uni8v2Ok"
+ },
+ "misregistration": {
+  "kind": "image",
+  "src": "examples/image/misregistration.jpg",
+  "w": 339,
+  "h": 440,
+  "look": "Printed letters with colour layers slightly offset from each other.",
+  "credit": "Jazzjohnn, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Registration Misalignment.jpg"
+ },
+ "mixed-color-temperature": {
+  "kind": "image",
+  "src": "examples/image/mixed-color-temperature.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A building at blue dusk with warm orange light glowing from its windows.",
+  "credit": "James Ryen, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Light in the windows - panoramio.jpg"
+ },
+ "moonlight": {
+  "kind": "image",
+  "src": "examples/image/moonlight.jpg",
+  "w": 884,
+  "h": 663,
+  "look": "A small moon over a dark landscape bathed in cool blue night light.",
+  "credit": "Behrooz Rezvani, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moonlight - panoramio.jpg"
+ },
+ "motion-blur": {
+  "kind": "image",
+  "src": "examples/image/motion-blur.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "City lights smear into long streaks around a fast-moving road view.",
+  "credit": "LowAngleView, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Motion Blur Example while driving.jpg"
+ },
+ "motion-path": {
+  "kind": "image",
+  "src": "examples/image/motion-path.jpg",
+  "w": 343,
+  "h": 148,
+  "look": "A diagram of an object shown at successive positions along a curved dashed path.",
+  "credit": "Raymond A. Serway, John W. Jewett, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aceleracion radial y tangencial.png"
+ },
+ "moving-cloud-shadows": {
+  "kind": "image",
+  "src": "examples/image/moving-cloud-shadows.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Dark cloud shadows patch a sunlit mountain slope.",
+  "credit": "Ray Hayward, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cloud shadows - panoramio.jpg"
+ },
+ "negative-fill": {
+  "kind": "image",
+  "src": "examples/image/negative-fill.jpg",
+  "w": 800,
+  "h": 800,
+  "look": "A face lit from one side with the other side falling into deep black.",
+  "credit": "Chrystian Guy, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Self Portrait (55614544).jpeg"
+ },
+ "negative-flash": {
+  "kind": "image",
+  "src": "examples/image/negative-flash.jpg",
+  "w": 960,
+  "h": 405,
+  "look": "A film strip showing the same scene as an inverted negative beside the normal positive.",
+  "credit": "Michael Schletz, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Negativfilm.jpg"
+ },
+ "negative-space": {
+  "kind": "image",
+  "src": "examples/image/negative-space.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A tiny bird on a wire surrounded by a large empty white sky.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/negative-space"
+ },
+ "neon-lighting": {
+  "kind": "image",
+  "src": "examples/image/neon-lighting.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A face lit by blue and red neon-colored light blending across the skin.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-womans-face-is-lit-by-a-neon-light-kQxE3QzIlmw"
+ },
+ "odometer-roll": {
+  "kind": "image",
+  "src": "examples/image/odometer-roll.jpg",
+  "w": 960,
+  "h": 873,
+  "look": "A diagram of number drums showing digits stacked on rolling wheels.",
+  "credit": "HandigeHarry, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Odometer60.svg"
+ },
+ "one-point-perspective": {
+  "kind": "image",
+  "src": "examples/image/one-point-perspective.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A straight street whose edges and buildings converge to one central point.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/street-perspective-vanishing-point-2749535/"
+ },
+ "outline-hollow-type": {
+  "kind": "image",
+  "src": "examples/image/outline-hollow-type.jpg",
+  "w": 720,
+  "h": 330,
+  "look": "The word MOVE drawn as hollow outline letters.",
+  "credit": "LittleMixIsMyLife, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:MoveMove1.png"
+ },
+ "overhead-hands-shot": {
+  "kind": "image",
+  "src": "examples/image/overhead-hands-shot.jpg",
+  "w": 400,
+  "h": 267,
+  "look": "A top-down view of a cluttered desk where only hands on keyboard and mouse are visible.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/messy-desk"
+ },
+ "oversized-bleed-type": {
+  "kind": "image",
+  "src": "examples/image/oversized-bleed-type.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Huge black letters cropped by the edges of a blue frame.",
+  "credit": "CdnMCG, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Military Symbol - Friendly Unit (Solid Light 1.5x1 Frame)- Special Operations Force - Tactical Exploitation (NATO APP-6C).svg"
+ },
+ "ozu-tatami-shot": {
+  "kind": "image",
+  "src": "examples/image/ozu-tatami-shot.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A low, level view straight across an empty tatami room toward its doorway.",
+  "credit": "Jorge Cortell, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:500px photo (199994619).jpeg"
+ },
+ "packshot": {
+  "kind": "image",
+  "src": "examples/image/packshot.jpg",
+  "w": 500,
+  "h": 341,
+  "look": "A neat lineup of product tubes and bottles on a clean gradient backdrop.",
+  "credit": "Tetra Pak, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tetra_Pak_FamilyPortfolio_NaturesPaperDesign2010.jpg"
+ },
+ "pagination": {
+  "kind": "image",
+  "src": "examples/image/pagination.jpg",
+  "w": 274,
+  "h": 60,
+  "look": "A pagination bar with Previous, numbered page buttons and Next.",
+  "credit": "Jakub T. Jankiewicz, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bootstrap Pagination.png"
+ },
+ "panning-shot": {
+  "kind": "image",
+  "src": "examples/image/panning-shot.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A car and motorcycle stay readable while the background streaks with motion blur.",
+  "credit": "Blue Stahli Luân, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panning (9785357175).jpg"
+ },
+ "parallax": {
+  "kind": "image",
+  "src": "examples/image/parallax.jpg",
+  "w": 598,
+  "h": 304,
+  "look": "A diagram of a scene split into separate depth layers from foreground to sky.",
+  "credit": "derivative work: Bbeckford (talk)\nParallax-scroll-example.gif: Jens Ayton, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Parallax-scroll-example-2.png"
+ },
+ "parallax-scrolling": {
+  "kind": "image",
+  "src": "examples/image/parallax-scrolling.jpg",
+  "w": 598,
+  "h": 304,
+  "look": "A diagram of a side-scrolling scene separated into stacked background layers.",
+  "credit": "derivative work: Bbeckford (talk)\nParallax-scroll-example.gif: Jens Ayton, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Parallax-scroll-example-2.png"
+ },
+ "parallel-posing": {
+  "kind": "image",
+  "src": "examples/image/parallel-posing.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A row of people standing side by side in profile, all facing the same direction.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/teenagers-standing-in-row-at-seaside-10493508/"
+ },
+ "particles": {
+  "kind": "image",
+  "src": "examples/image/particles.jpg",
+  "w": 686,
+  "h": 960,
+  "look": "A burst of glowing sparks scattering outward from a bright center.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/burst-of-light"
+ },
+ "pastel-palette": {
+  "kind": "image",
+  "src": "examples/image/pastel-palette.jpg",
+  "w": 908,
+  "h": 606,
+  "look": "A grid of pale blue, pink, yellow, mint and lilac colour swatches.",
+  "credit": "Pink Sherbet Photography from Utah, USA, CC BY 2.0, via Wikimedia Commons",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nursery Collection Pastel Overlays 2013 (9762631613).jpg"
+ },
+ "perspective-ui-mockup": {
+  "kind": "image",
+  "src": "examples/image/perspective-ui-mockup.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Several phone mockups float tilted at different 3D angles on a white set.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/iphone-3d-mockup-iphone-3d-mockup-5614790/"
+ },
+ "planimetric-composition": {
+  "kind": "image",
+  "src": "examples/image/planimetric-composition.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A person seated centered and facing the camera squarely against a flat gray wall.",
+  "credit": "Mike8411251995, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Confused Man with a Camera.JPG"
+ },
+ "polaroid-photo-stack": {
+  "kind": "image",
+  "src": "examples/image/polaroid-photo-stack.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Three white-bordered instant photo frames lie scattered on wooden boards.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/polaroid-picture-photo-wood-3130370/"
+ },
+ "pop-up-book": {
+  "kind": "image",
+  "src": "examples/image/pop-up-book.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A book open with paper scenery and buildings rising up from its pages.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/ai-generated-paper-craft-building-8716803/"
+ },
+ "popover": {
+  "kind": "image",
+  "src": "examples/image/popover.jpg",
+  "w": 660,
+  "h": 168,
+  "look": "A button labelled with options opens a small panel attached beneath it.",
+  "credit": "Wikimedia Foundation, MIT, via Wikimedia Commons",
+  "license": "MIT",
+  "source": "https://commons.wikimedia.org/wiki/File:ButtonsAndSwitchesPopupButtons1.png"
+ },
+ "practical-lighting": {
+  "kind": "image",
+  "src": "examples/image/practical-lighting.jpg",
+  "w": 960,
+  "h": 685,
+  "look": "A person in a dark room lit by a visible lamp beside them.",
+  "credit": "Riksarkivet (National Archives of Norway) from Oslo, Norway, No restrictions, via Wikimedia Commons",
+  "license": "No restrictions",
+  "source": "https://commons.wikimedia.org/wiki/File:Befrielsen av Nord-Norge (17201321300).jpg"
+ },
+ "preloader": {
+  "kind": "image",
+  "src": "examples/image/preloader.jpg",
+  "w": 441,
+  "h": 291,
+  "look": "A blank white screen with only a loading spinner in the middle.",
+  "credit": "Ahm masum, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Loading icon.gif"
+ },
+ "probe-lens": {
+  "kind": "image",
+  "src": "examples/image/probe-lens.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A ground-level close view of a small beetle among leaves with deep perspective.",
+  "credit": "Ttttt321, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cockroach like Insect.jpg"
+ },
+ "procession-staging": {
+  "kind": "image",
+  "src": "examples/image/procession-staging.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A long line of people in robes under umbrellas moves across the frame.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/ethiopian-religious-procession-with-umbrellas-28664273/"
+ },
+ "profile-shot": {
+  "kind": "image",
+  "src": "examples/image/profile-shot.jpg",
+  "w": 960,
+  "h": 843,
+  "look": "A woman's face seen directly from the side, showing her profile outline.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/woman-beauty-side-view-face-5965443/"
+ },
+ "pyramid-diagram": {
+  "kind": "image",
+  "src": "examples/image/pyramid-diagram.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A triangle divided into horizontal layers from a wide base to a point.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/vectors/pyramid-triangle-maslow-levels-8069938/"
+ },
+ "radar-chart": {
+  "kind": "image",
+  "src": "examples/image/radar-chart.jpg",
+  "w": 498,
+  "h": 435,
+  "look": "A spiderweb chart plotting several measures on radiating axes.",
+  "credit": "Alfpooh, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Radar chart.JPG"
+ },
+ "range-slider": {
+  "kind": "image",
+  "src": "examples/image/range-slider.jpg",
+  "w": 680,
+  "h": 220,
+  "look": "A slider bar with two handles marking a minimum and maximum value.",
+  "credit": "Siegbert v2, Apache License 2.0, via Wikimedia Commons",
+  "license": "Apache License 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Material RangeSlider.png"
+ },
+ "reflection-framing": {
+  "kind": "image",
+  "src": "examples/image/reflection-framing.jpg",
+  "w": 960,
+  "h": 724,
+  "look": "A round convex mirror on a wall reflects the street and space behind the camera.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/a-reflection-in-a-traffic-mirror-WQLKiuIVM0E"
+ },
+ "rembrandt-lighting": {
+  "kind": "image",
+  "src": "examples/image/rembrandt-lighting.jpg",
+  "w": 869,
+  "h": 960,
+  "look": "A face diagram with a red triangle marking the lit patch on the shadowed cheek.",
+  "credit": "derivative work: pfctdayelise (说什么?)\nFace_of_SpooSpa.jpg: Flickr user SpooSpa, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Danger_triangle_of_the_face_diagram.jpg"
+ },
+ "repeater": {
+  "kind": "image",
+  "src": "examples/image/repeater.jpg",
+  "w": 640,
+  "h": 640,
+  "look": "Copies of a curved shape rotated around a center into a circular pattern.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/circular-shape-pattern-wallpaper-7121578/"
+ },
+ "reticle-lock-on": {
+  "kind": "image",
+  "src": "examples/image/reticle-lock-on.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "Four corner brackets framing a target in the middle.",
+  "credit": "Fabián Alexis, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Antu edit-select-all.svg"
+ },
+ "rim-light": {
+  "kind": "image",
+  "src": "examples/image/rim-light.jpg",
+  "w": 960,
+  "h": 673,
+  "look": "A dark silhouette whose hair is outlined by bright light from behind.",
+  "credit": "Balise42, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hair seen from behind, back-lit.jpg"
+ },
+ "ripple-effect": {
+  "kind": "image",
+  "src": "examples/image/ripple-effect.jpg",
+  "w": 960,
+  "h": 636,
+  "look": "Circular ripples spread outward from a drop on a water surface.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/water-ripple-effect-rrfdqjJWwmU"
+ },
+ "rueckenfigur": {
+  "kind": "image",
+  "src": "examples/image/rueckenfigur.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A person seen from behind looking out over a mountain valley.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/man-looking-at-mountains-during-daytime-m_gnOLr6GAA"
+ },
+ "rule-of-thirds": {
+  "kind": "image",
+  "src": "examples/image/rule-of-thirds.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A red thirds grid over a forest road photo with the light on a grid line.",
+  "credit": "John R. Daily, CC BY-SA 2.5, via Wikimedia Commons",
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Rule_of_thirds_photo.jpg"
+ },
+ "scale-reveal": {
+  "kind": "image",
+  "src": "examples/image/scale-reveal.jpg",
+  "w": 960,
+  "h": 528,
+  "look": "An old engraving of a giant face looming over a tiny human figure.",
+  "credit": "Jonathan Swift, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Gulliverovy cesty 1 (page 68 crop).jpg"
+ },
+ "scatter-plot": {
+  "kind": "image",
+  "src": "examples/image/scatter-plot.jpg",
+  "w": 342,
+  "h": 278,
+  "look": "Blue dots plotted on two numeric axes.",
+  "credit": "Dcbmariano, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Example_of_Scatter_Plot.jpg"
+ },
+ "scrapbook-tape-on": {
+  "kind": "image",
+  "src": "examples/image/scrapbook-tape-on.jpg",
+  "w": 564,
+  "h": 720,
+  "look": "A sheet of lined paper stuck down with strips of masking tape.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/paper-memo-scripture-feint-lines-3322317/"
+ },
+ "screen-glow": {
+  "kind": "image",
+  "src": "examples/image/screen-glow.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A person in a dark room silhouetted against the blue glow of a monitor.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/person-watching-a-bright-screen-in-a-dark-room-rSHC6lprA10"
+ },
+ "seamless-backdrop": {
+  "kind": "image",
+  "src": "examples/image/seamless-backdrop.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A white curved seamless studio sweep surrounded by lights.",
+  "credit": "Dipeshsilwal, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Infinity-cove-studio.jpg"
+ },
+ "selfie-shot": {
+  "kind": "image",
+  "src": "examples/image/selfie-shot.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A hand holds a phone at arm's length with the holder's face on the screen.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/person-watching-video-on-smartphone-screen-of-smartphone-2WRks8M4eIc"
+ },
+ "shallow-dof": {
+  "kind": "image",
+  "src": "examples/image/shallow-dof.jpg",
+  "w": 960,
+  "h": 641,
+  "look": "A sharp hand reaching toward a lake while the water and shore behind it are soft and blurred.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/shallow-focus-photography-of-person-hand-reaching-h2Azzp2O440"
+ },
+ "shape-morph": {
+  "kind": "image",
+  "src": "examples/image/shape-morph.jpg",
+  "w": 800,
+  "h": 275,
+  "look": "A diagram of a square turning into a circle, joined by an arrow.",
+  "credit": "Niki, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Skupienie uwagi.png"
+ },
+ "short-lighting": {
+  "kind": "image",
+  "src": "examples/image/short-lighting.jpg",
+  "w": 407,
+  "h": 336,
+  "look": "A diagram of a lamp and head showing which side of the face gets light.",
+  "credit": "Avenafatua (talk · contribs), Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:グレア(背景との輝度差).png"
+ },
+ "silhouette": {
+  "kind": "image",
+  "src": "examples/image/silhouette.jpg",
+  "w": 768,
+  "h": 960,
+  "look": "A person stands as a solid black outline against a bright orange sunset sky.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/silhouette-photo-of-man-holding-camera-5OyGRn_r9Y4"
+ },
+ "single-accent-color": {
+  "kind": "image",
+  "src": "examples/image/single-accent-color.jpg",
+  "w": 542,
+  "h": 414,
+  "look": "A bright red armchair stands out in an otherwise muted beige room.",
+  "credit": "HDRI_Sample_Scene_Window_(JPEG-HDR).jpg: Axel Jacobs (Photographer)\nderivative w, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tone_Mapping_Methods.jpg"
+ },
+ "skid-stop": {
+  "kind": "image",
+  "src": "examples/image/skid-stop.jpg",
+  "w": 960,
+  "h": 668,
+  "look": "A person slides low along a dirt field, kicking up dust.",
+  "credit": "Tahiru Rajab, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A Young Ghanaians Playing Hand Ball 01.jpg"
+ },
+ "slit-scan": {
+  "kind": "image",
+  "src": "examples/image/slit-scan.jpg",
+  "w": 960,
+  "h": 755,
+  "look": "Colored light streaks radiate from a center point like a tunnel.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/light-rays-art-sparklet-color-lines-7978094/"
+ },
+ "smear-frame": {
+  "kind": "image",
+  "src": "examples/image/smear-frame.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A sketched figure whose moving limbs stretch into long smeared shapes.",
+  "credit": "2030279aditikhandelwal, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yoga and Ayush.png"
+ },
+ "sodium-vapor-light": {
+  "kind": "image",
+  "src": "examples/image/sodium-vapor-light.jpg",
+  "w": 500,
+  "h": 750,
+  "look": "A dark street at night lit only by orange streetlamps.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/moody-nighttime-street-with-dimly-lit-lamp-posts-34639900/"
+ },
+ "speed-lines": {
+  "kind": "image",
+  "src": "examples/image/speed-lines.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "Parallel diagonal white streaks on black suggesting very fast motion.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/abstract-glowing-lines-on-a-dark-background-put-Al318GI"
+ },
+ "spinner": {
+  "kind": "image",
+  "src": "examples/image/spinner.jpg",
+  "w": 20,
+  "h": 20,
+  "look": "A circular loading icon made of fading gray bars arranged in a ring.",
+  "credit": "WMF, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:New MW spinner.gif"
+ },
+ "split-flap-display": {
+  "kind": "image",
+  "src": "examples/image/split-flap-display.jpg",
+  "w": 960,
+  "h": 661,
+  "look": "A mechanical flip clock showing 11 00 on split flaps.",
+  "credit": "Reinraum, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Split-flap_display.jpg"
+ },
+ "split-lighting": {
+  "kind": "image",
+  "src": "examples/image/split-lighting.jpg",
+  "w": 960,
+  "h": 960,
+  "look": "A top-down lighting diagram with a single light placed directly to the side of the subject.",
+  "credit": "El Mono Español, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Split_Lighting_Setup_-_ESP.svg"
+ },
+ "spot-color-monochrome": {
+  "kind": "image",
+  "src": "examples/image/spot-color-monochrome.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A black-and-white ring of pencils with only the tips in vivid color.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/color-pencil-bnw-black-and-white-5097854/"
+ },
+ "spotlight-sweep-reveal": {
+  "kind": "image",
+  "src": "examples/image/spotlight-sweep-reveal.jpg",
+  "w": 832,
+  "h": 960,
+  "look": "A single cone of light reveals a few figures in an otherwise black space.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/spotlight"
+ },
+ "stagger": {
+  "kind": "image",
+  "src": "examples/image/stagger.jpg",
+  "w": 423,
+  "h": 164,
+  "look": "A timing diagram showing a delay between two element animations on a timeline.",
+  "credit": "Volobuev Ilya, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PyDelay.jpg"
+ },
+ "star-glint": {
+  "kind": "image",
+  "src": "examples/image/star-glint.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A bright cross-shaped star burst of light with lens flare against a dark background.",
+  "credit": "Mbhsb. \n\nMatthias B. Hullin, Elmar Eisemann, Hans-Peter Seidel, Sungkil Lee: Phy, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:High-quality_lens_flare_rendering.png"
+ },
+ "stencil-type": {
+  "kind": "image",
+  "src": "examples/image/stencil-type.jpg",
+  "w": 812,
+  "h": 960,
+  "look": "A stencil typeface specimen whose letters have gaps cut into their strokes.",
+  "credit": "GearedBull, Jim Hood, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:StencilSp.svg"
+ },
+ "surround-formation": {
+  "kind": "image",
+  "src": "examples/image/surround-formation.jpg",
+  "w": 500,
+  "h": 375,
+  "look": "An aerial view of figures standing in a ring around a single figure.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/aerial-view-of-group-forming-circle-on-green-field-29229691/"
+ },
+ "symmetry": {
+  "kind": "image",
+  "src": "examples/image/symmetry.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Looking up between tall buildings that mirror each other left and right around the center.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/symmetrical-abstract-pattern-of-modern-skyscrapers-against-sky-TCCBk_tk3hE"
+ },
+ "tabs": {
+  "kind": "image",
+  "src": "examples/image/tabs.jpg",
+  "w": 361,
+  "h": 258,
+  "look": "A desktop window with three tabs across the top and the third tab panel shown.",
+  "credit": "Simeon87, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tabs_example_nl.png"
+ },
+ "talking-head-interview": {
+  "kind": "image",
+  "src": "examples/image/talking-head-interview.jpg",
+  "w": 720,
+  "h": 960,
+  "look": "A seated man looks off to the side of the camera while speaking.",
+  "credit": "Center for Online Innovation in Learning, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Perspectives Scott Klemmer 2m45s.jpg"
+ },
+ "telephoto-compression": {
+  "kind": "image",
+  "src": "examples/image/telephoto-compression.jpg",
+  "w": 960,
+  "h": 540,
+  "look": "A diagram comparing a far telephoto view with a close wide-angle view and how background size changes.",
+  "credit": "JeanBizHertzberg, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lens compression diagram.png"
+ },
+ "text-on-a-path": {
+  "kind": "image",
+  "src": "examples/image/text-on-a-path.jpg",
+  "w": 300,
+  "h": 300,
+  "look": "Lines of text curving along arcs.",
+  "credit": "User:RazrFalcon, MIT, via Wikimedia Commons",
+  "license": "MIT",
+  "source": "https://commons.wikimedia.org/wiki/File:Test suite resvg e-textPath-009 rendersvg.png"
+ },
+ "text-scramble": {
+  "kind": "image",
+  "src": "examples/image/text-scramble.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A diagram of letters swapping step by step until they spell a word.",
+  "credit": "Cmglee, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Durstenfeld shuffle.svg"
+ },
+ "three-point-lighting": {
+  "kind": "image",
+  "src": "examples/image/three-point-lighting.jpg",
+  "w": 960,
+  "h": 735,
+  "look": "A diagram of key, fill, and back lights placed around a central subject.",
+  "credit": "Theonlysilentbob, converted to SVG by tiZom, edited by Belbury, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Three-point lighting diagram.svg"
+ },
+ "tilt-shift": {
+  "kind": "image",
+  "src": "examples/image/tilt-shift.jpg",
+  "w": 800,
+  "h": 532,
+  "look": "A city street with blurred top and bottom so the scene looks like a miniature.",
+  "credit": "Jared Smith from Smithfield, Utah, USA, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mini street2 - Flickr - Jared Smith.jpg"
+ },
+ "toast": {
+  "kind": "image",
+  "src": "examples/image/toast.jpg",
+  "w": 222,
+  "h": 34,
+  "look": "A small notification bar reading that a new message arrived.",
+  "credit": "Fabrice Florin, for the Wikimedia Foundation, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Notifications-Talk-Indicator-OptionE-Alert-Box-Mockup-Closeup-05-04-2013.png"
+ },
+ "toggle-switch": {
+  "kind": "image",
+  "src": "examples/image/toggle-switch.jpg",
+  "w": 428,
+  "h": 130,
+  "look": "A small window with an on/off slider switch labeled Turn Dark Mode On.",
+  "credit": "Siegbert v2, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toggle Switch Animation.gif"
+ },
+ "tooltip": {
+  "kind": "image",
+  "src": "examples/image/tooltip.jpg",
+  "w": 217,
+  "h": 61,
+  "look": "A web page where a small label box pops up beneath a hovered link.",
+  "credit": "Wikimedia Commons contributor, LGPL, via Wikimedia Commons",
+  "license": "LGPL",
+  "source": "https://commons.wikimedia.org/wiki/File:Tooltip.png"
+ },
+ "topographic-contour-lines": {
+  "kind": "image",
+  "src": "examples/image/topographic-contour-lines.jpg",
+  "w": 640,
+  "h": 360,
+  "look": "A blue pattern of wavy topographic contour lines.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/illustrations/topography-graphic-abstract-8180064/"
+ },
+ "tracer-fire": {
+  "kind": "image",
+  "src": "examples/image/tracer-fire.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Red glowing streaks cross a dark sky toward a bright burst of fire.",
+  "credit": "Wikimedia Commons contributor, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:USMC-070624-M-4855P-033.jpg"
+ },
+ "treemap": {
+  "kind": "image",
+  "src": "examples/image/treemap.jpg",
+  "w": 960,
+  "h": 457,
+  "look": "A treemap chart of countries where rectangle sizes show each one's share.",
+  "credit": "Kobosch, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:20160101Treemapping.PNG"
+ },
+ "two-shot": {
+  "kind": "image",
+  "src": "examples/image/two-shot.jpg",
+  "w": 960,
+  "h": 539,
+  "look": "Two people sit apart in the same room, both in frame.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/photo-of-two-people-using-their-gadgets-4065137/"
+ },
+ "under-lighting": {
+  "kind": "image",
+  "src": "examples/image/under-lighting.jpg",
+  "w": 960,
+  "h": 711,
+  "look": "A face lit from below with shadows cast upward.",
+  "credit": "Alexandra Kamińska, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Alicja Dąbrowska fot 10.jpg"
+ },
+ "underline-animation": {
+  "kind": "image",
+  "src": "examples/image/underline-animation.jpg",
+  "w": 100,
+  "h": 75,
+  "look": "An underlined link with a pointer hand resting over it.",
+  "credit": "Ninja Forever, CC BY-SA 3.0, via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cursor no link.png"
+ },
+ "upside-down-shot": {
+  "kind": "image",
+  "src": "examples/image/upside-down-shot.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A black-and-white landscape with palm trees shown upside down.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/surreal-upside-down-black-and-white-landscape-35539476/"
+ },
+ "venetian-blind-shadows": {
+  "kind": "image",
+  "src": "examples/image/venetian-blind-shadows.jpg",
+  "w": 960,
+  "h": 538,
+  "look": "Sunlight through blinds casts diagonal stripes of light and shadow across a wall.",
+  "credit": "Pixabay Content License, via Pixabay",
+  "license": "Pixabay Content License",
+  "source": "https://pixabay.com/photos/light-and-shadow-window-light-10014132/"
+ },
+ "venn-diagram": {
+  "kind": "image",
+  "src": "examples/image/venn-diagram.jpg",
+  "w": 937,
+  "h": 960,
+  "look": "Three overlapping colored circles with numbers in the shared and separate areas.",
+  "credit": "author of File:Venn diagram coloured.svg: User:Ring0\nderivative work: Stephan Ku, CC0, via Wikimedia Commons",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:3-set_Venn_diagram.svg"
+ },
+ "vertical-type-layout": {
+  "kind": "image",
+  "src": "examples/image/vertical-type-layout.jpg",
+  "w": 266,
+  "h": 191,
+  "look": "A diagram of letters stacked top to bottom in a column.",
+  "credit": "Richard Stambaugh, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Stacked letters.jpg"
+ },
+ "vignette": {
+  "kind": "image",
+  "src": "examples/image/vignette.jpg",
+  "w": 960,
+  "h": 641,
+  "look": "A road through a tunnel of trees with dark edges framing a bright center.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/s/photos/vignette"
+ },
+ "vox-pop": {
+  "kind": "image",
+  "src": "examples/image/vox-pop.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "A woman holds a microphone to another woman on a busy city street.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E8%A1%97%E9%A0%AD%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%93%E3%83%A5%E3%83%BC%E3%82%92%E5%8F%97%E3%81%91%E3%82%8B%E5%A5%B3%E6%80%A7-wiv-O1uziBc"
+ },
+ "voyeuristic-framing": {
+  "kind": "image",
+  "src": "examples/image/voyeuristic-framing.jpg",
+  "w": 638,
+  "h": 960,
+  "look": "A figure seen indistinctly through blinds or a curtain.",
+  "credit": "Gabi from Rotterdam, Netherlands, CC BY-SA 2.0, via Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:WLANL - Cybergabi - Through the curtain.jpg"
+ },
+ "warm-cool-contrast": {
+  "kind": "image",
+  "src": "examples/image/warm-cool-contrast.jpg",
+  "w": 960,
+  "h": 720,
+  "look": "A building at blue dusk with warm yellow light in its windows.",
+  "credit": "James Ryen, CC BY 3.0, via Wikimedia Commons",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Light in the windows - panoramio.jpg"
+ },
+ "wet-street-reflections": {
+  "kind": "image",
+  "src": "examples/image/wet-street-reflections.jpg",
+  "w": 960,
+  "h": 640,
+  "look": "Storefronts and buildings reflected in a rain-soaked city street.",
+  "credit": "Unsplash License, via Unsplash",
+  "license": "Unsplash License",
+  "source": "https://unsplash.com/photos/city-street-with-reflections-in-puddles-after-rain-4dhpODMJ4As"
+ },
+ "wind-blown-costume": {
+  "kind": "image",
+  "src": "examples/image/wind-blown-costume.jpg",
+  "w": 960,
+  "h": 505,
+  "look": "A person in an open field engulfed by a white garment billowing in strong wind.",
+  "credit": "Sekcja spadochronowa Aeroklubu Gliwickiego, Public domain, via Wikimedia Commons",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jan Palak po wylądowaniu na płycie lotniska, Gliwice 1968 (03).jpg"
+ },
+ "wire-work": {
+  "kind": "image",
+  "src": "examples/image/wire-work.jpg",
+  "w": 640,
+  "h": 363,
+  "look": "A man floats horizontally in mid-air above a road.",
+  "credit": "Sueño conciente, CC BY-SA 4.0, via Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Volar en un sueño lucido.jpg"
+ },
+ "worms-eye": {
+  "kind": "image",
+  "src": "examples/image/worms-eye.jpg",
+  "w": 960,
+  "h": 571,
+  "look": "Looking almost straight up at a skyscraper from the ground.",
+  "credit": "Pexels License, via Pexels",
+  "license": "Pexels License",
+  "source": "https://www.pexels.com/photo/worm-s-eye-view-photography-of-high-rise-building-897242/"
+ }
+}
