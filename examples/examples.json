@@ -1,12 +1,4 @@
 {
- "atmospheric-haze": [
-  {
-   "kind": "video",
-   "src": "examples/video/atmospheric-haze.mp4",
-   "look": "Far ridges and the last animals fade into the mist.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "back-shot": [
   {
    "kind": "video",
@@ -31,35 +23,11 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "crushed-blacks": [
-  {
-   "kind": "video",
-   "src": "examples/video/crushed-blacks.mp4",
-   "look": "Shadows go fully black with no detail left in them.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "depth-staging": [
   {
    "kind": "video",
    "src": "examples/video/depth-staging.mp4",
    "look": "One man near the lens, one further back, the camp deep behind them.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "desaturated-grade": [
-  {
-   "kind": "video",
-   "src": "examples/video/desaturated-grade.mp4",
-   "look": "Colour is pulled down to cold teal and grey.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "dolly-in": [
-  {
-   "kind": "video",
-   "src": "examples/video/dolly-in.mp4",
-   "look": "The camera slowly moves closer to the eye.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -95,22 +63,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "lateral-staging": [
-  {
-   "kind": "video",
-   "src": "examples/video/lateral-staging.mp4",
-   "look": "The column moves across the frame, side to side, one behind another.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "low-angle": [
-  {
-   "kind": "video",
-   "src": "examples/video/low-angle.mp4",
-   "look": "The camera looks up, so the rider stands against the sky.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "ms": [
   {
    "kind": "video",
@@ -127,35 +79,11 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "pan": [
-  {
-   "kind": "video",
-   "src": "examples/video/pan.mp4",
-   "look": "The camera stays put and turns to follow the column.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "practical-lighting": [
-  {
-   "kind": "video",
-   "src": "examples/video/practical-lighting.mp4",
-   "look": "The lights you see in the shot are the lights doing the work.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "procession-staging": [
   {
    "kind": "video",
    "src": "examples/video/procession-staging.mp4",
    "look": "A long line of soldiers files along the ridge.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "profile-shot": [
-  {
-   "kind": "video",
-   "src": "examples/video/profile-shot.mp4",
-   "look": "The near face is seen from the side, nose pointing across the frame.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -199,14 +127,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "wind-blown-costume": [
-  {
-   "kind": "video",
-   "src": "examples/video/wind-blown-costume.mp4",
-   "look": "The cloak snaps and streams in the wind.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "ws": [
   {
    "kind": "video",
@@ -215,35 +135,11 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "cu": [
-  {
-   "kind": "video",
-   "src": "examples/video/cu.mp4",
-   "look": "The hand and the fire fill the frame.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "ecu": [
-  {
-   "kind": "video",
-   "src": "examples/video/ecu.mp4",
-   "look": "One small detail, a single flame, fills the screen.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "heavy-rain": [
   {
    "kind": "video",
    "src": "examples/video/heavy-rain.mp4",
    "look": "Dense, driven rain streaks across the whole frame.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "overcast-soft-light": [
-  {
-   "kind": "video",
-   "src": "examples/video/overcast-soft-light.mp4",
-   "look": "Grey sky light with soft, barely-there shadows.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
@@ -276,14 +172,6 @@
    "kind": "video",
    "src": "examples/video/fluorescent-overhead-lighting.mp4",
    "look": "A cold fluorescent tube over a side door lights the wet alley.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "wet-street-reflections": [
-  {
-   "kind": "video",
-   "src": "examples/video/wet-street-reflections.mp4",
-   "look": "The wet asphalt shines with the alley light.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],

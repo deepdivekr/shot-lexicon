@@ -179,16 +179,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/burst-of-light"
  },
- "candlelight": {
-  "kind": "image",
-  "src": "examples/image/candlelight.jpg",
-  "w": 800,
-  "h": 634,
-  "look": "A painting of figures around a candle whose warm glow lights their faces in a dark room.",
-  "credit": "Petrus van Schendel, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:By_Candlelight).jpg"
- },
  "card-fan-out": {
   "kind": "image",
   "src": "examples/image/card-fan-out.jpg",
@@ -649,16 +639,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Menu icon.png"
  },
- "heavy-rain": {
-  "kind": "image",
-  "src": "examples/image/heavy-rain.jpg",
-  "w": 960,
-  "h": 665,
-  "look": "Heavy rain pouring across a park and splashing into puddles on the ground.",
-  "credit": "Pridatko Oleksandr, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Heavy Rain.jpg"
- },
  "high-key": {
   "kind": "image",
   "src": "examples/image/high-key.jpg",
@@ -929,16 +909,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/negative-space"
  },
- "neon-lighting": {
-  "kind": "image",
-  "src": "examples/image/neon-lighting.jpg",
-  "w": 720,
-  "h": 960,
-  "look": "A face lit by blue and red neon-colored light blending across the skin.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/photos/a-womans-face-is-lit-by-a-neon-light-kQxE3QzIlmw"
- },
  "odometer-roll": {
   "kind": "image",
   "src": "examples/image/odometer-roll.jpg",
@@ -1109,16 +1079,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Cockroach like Insect.jpg"
  },
- "procession-staging": {
-  "kind": "image",
-  "src": "examples/image/procession-staging.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "A long line of people in robes under umbrellas moves across the frame.",
-  "credit": "Pexels License, via Pexels",
-  "license": "Pexels License",
-  "source": "https://www.pexels.com/photo/ethiopian-religious-procession-with-umbrellas-28664273/"
- },
  "profile-shot": {
   "kind": "image",
   "src": "examples/image/profile-shot.jpg",
@@ -1259,16 +1219,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/shallow-focus-photography-of-person-hand-reaching-h2Azzp2O440"
  },
- "silhouette": {
-  "kind": "image",
-  "src": "examples/image/silhouette.jpg",
-  "w": 768,
-  "h": 960,
-  "look": "A person stands as a solid black outline against a bright orange sunset sky.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/photos/silhouette-photo-of-man-holding-camera-5OyGRn_r9Y4"
- },
  "single-accent-color": {
   "kind": "image",
   "src": "examples/image/single-accent-color.jpg",
@@ -1378,16 +1328,6 @@
   "credit": "Pexels License, via Pexels",
   "license": "Pexels License",
   "source": "https://www.pexels.com/photo/aerial-view-of-group-forming-circle-on-green-field-29229691/"
- },
- "symmetry": {
-  "kind": "image",
-  "src": "examples/image/symmetry.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Looking up between tall buildings that mirror each other left and right around the center.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/photos/symmetrical-abstract-pattern-of-modern-skyscrapers-against-sky-TCCBk_tk3hE"
  },
  "tabs": {
   "kind": "image",
