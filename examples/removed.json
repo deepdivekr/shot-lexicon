@@ -154,29 +154,194 @@
    "id": "fuji-pro-400h",
    "ko": "후지 프로 400H",
    "merged_into": null
+  },
+  {
+   "id": "tracking-shot",
+   "ko": "트래킹 샷",
+   "merged_into": "follow"
+  },
+  {
+   "id": "light-shaft",
+   "ko": "라이트 샤프트",
+   "merged_into": "volumetric-lighting"
+  },
+  {
+   "id": "harsh-midday-sun",
+   "ko": "정오 하드 라이트",
+   "merged_into": "top-lighting"
+  },
+  {
+   "id": "firelight-flicker",
+   "ko": "파이어라이트",
+   "merged_into": "candlelight"
+  },
+  {
+   "id": "beauty-lighting",
+   "ko": "뷰티 라이팅",
+   "merged_into": "butterfly-lighting"
+  },
+  {
+   "id": "overcast-soft-light",
+   "ko": "오버캐스트 소프트 라이트",
+   "merged_into": "flat-lighting"
+  },
+  {
+   "id": "shape-transition",
+   "ko": "셰이프 트랜지션",
+   "merged_into": "mask-transition"
+  },
+  {
+   "id": "oversized-bleed-type",
+   "ko": "블리드 타이포",
+   "merged_into": "full-frame-type-takeover"
+  },
+  {
+   "id": "outline-hollow-type",
+   "ko": "아웃라인 타이포",
+   "merged_into": "outline-to-solid-type"
+  },
+  {
+   "id": "reticle-lock-on",
+   "ko": "레티클 락온",
+   "merged_into": "corner-bracket-frames"
+  },
+  {
+   "id": "negative-flash",
+   "ko": "네거티브 플래시",
+   "merged_into": "impact-frame"
+  },
+  {
+   "id": "smear-multiples",
+   "ko": "스미어 멀티플",
+   "merged_into": "motion-trail"
+  },
+  {
+   "id": "accelerating-cuts",
+   "ko": "가속 편집",
+   "merged_into": "rapid-cutting"
+  },
+  {
+   "id": "wide-close-wide-cut",
+   "ko": "와이드-클로즈-와이드 편집",
+   "merged_into": "three-shot-action-cut"
+  },
+  {
+   "id": "pov-glance-object-reaction",
+   "ko": "시선-대상-반응 컷",
+   "merged_into": "eyeline-match"
+  },
+  {
+   "id": "long-lens-surveillance",
+   "ko": "망원 관찰샷",
+   "merged_into": "voyeuristic-framing"
+  },
+  {
+   "id": "dirty-frame",
+   "ko": "더티 프레임",
+   "merged_into": "voyeuristic-framing"
+  },
+  {
+   "id": "minimal-product-still-life",
+   "ko": "미니멀 제품 정물",
+   "merged_into": "hero-product-shot"
+  },
+  {
+   "id": "ensemble-group-shot",
+   "ko": "그룹 샷",
+   "merged_into": "master-shot"
+  },
+  {
+   "id": "ground-level-shot",
+   "ko": "그라운드 레벨 샷",
+   "merged_into": "worms-eye"
+  },
+  {
+   "id": "turntable-spin",
+   "ko": "턴테이블 회전",
+   "merged_into": "character-turnaround"
+  },
+  {
+   "id": "mizoguchi-long-take",
+   "ko": "미조구치 원신 원숏",
+   "merged_into": "long-take"
+  },
+  {
+   "id": "multiplane-parallax",
+   "ko": "멀티플레인",
+   "merged_into": "parallax"
+  },
+  {
+   "id": "glow-orbs",
+   "ko": "글로우 오브 배경",
+   "merged_into": "animated-gradient"
+  },
+  {
+   "id": "misregistration",
+   "ko": "미스레지스트레이션",
+   "merged_into": "risograph"
+  },
+  {
+   "id": "cinema-verite",
+   "ko": "시네마 베리테",
+   "merged_into": "observational-documentary"
+  },
+  {
+   "id": "hong-kong-neon-noir",
+   "ko": "90년대 홍콩 누아르",
+   "merged_into": "wong-kar-wai-look"
+  },
+  {
+   "id": "cel-anime",
+   "ko": "셀 애니메이션",
+   "merged_into": "2d-cartoon"
+  },
+  {
+   "id": "pull-back-isolation",
+   "ko": "풀백 고립",
+   "merged_into": "pull-back-reveal"
+  },
+  {
+   "id": "bubble-wipe",
+   "ko": "버블 와이프",
+   "merged_into": "wipe"
+  },
+  {
+   "id": "stepped-block-wipe",
+   "ko": "스텝 블록 와이프",
+   "merged_into": "wipe"
   }
  ],
  "removed_images": [
   "100-stacked-bar-chart",
   "2x2-matrix",
   "academy-ratio",
+  "animated-map-route",
   "arcs-principle",
   "atmospheric-perspective",
   "audio-spectrum-bars",
+  "back-to-back-stance",
   "back-to-top-button",
   "barrel-distortion",
+  "beauty-lighting",
   "blown-highlights",
   "candlelight",
   "circular-grappling-choreography",
   "comic-panel-split",
+  "condensed-impact-type",
+  "countdown-timer",
+  "cross-section-view",
   "customer-journey-map",
   "cutout-sticker-outline",
+  "domino-cascade",
   "dropdown-menu",
+  "dutch",
   "empty-state",
   "ensemble-group-shot",
   "face-profile-two-shot",
   "film-noir-lighting",
   "gantt-chart",
+  "glow-orbs",
+  "halo-framing",
   "heavy-rain",
   "high-angle",
   "hip-level-shot",
@@ -185,16 +350,20 @@
   "levitating-product",
   "light-shaft",
   "logic-tree",
+  "mind-map",
   "misregistration",
   "motion-path",
+  "moving-cloud-shadows",
   "negative-flash",
   "neon-lighting",
+  "outline-hollow-type",
   "oversized-bleed-type",
   "ozu-tatami-shot",
   "parallax",
   "parallax-scrolling",
   "pastel-palette",
   "procession-staging",
+  "repeater",
   "reticle-lock-on",
   "ripple-effect",
   "rueckenfigur",
@@ -204,12 +373,15 @@
   "short-lighting",
   "silhouette",
   "smear-frame",
+  "spinner",
   "split-lighting",
   "stagger",
+  "stencil-type",
   "symmetry",
   "telephoto-compression",
   "text-scramble",
   "three-point-lighting",
+  "treemap",
   "vertical-type-layout",
   "warm-cool-contrast",
   "wire-work"
@@ -228,6 +400,8 @@
   "wet-street-reflections": "same clip kept on insert",
   "overcast-soft-light": "same clip kept on handheld",
   "cu": "image explains it better",
-  "ecu": "image explains it better"
+  "ecu": "image explains it better",
+  "ground-level-shot": "term merged",
+  "dirty-frame": "term merged"
  }
 }

@@ -39,14 +39,6 @@
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],
- "ground-level-shot": [
-  {
-   "kind": "video",
-   "src": "examples/video/ground-level-shot.mp4",
-   "look": "The lens sits at snow level, so hooves and feet loom over it.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
  "handheld": [
   {
    "kind": "video",
@@ -156,14 +148,6 @@
    "kind": "video",
    "src": "examples/video/insert.mp4",
    "look": "A ground-level insert: a smoking cigarette butt on wet asphalt.",
-   "credit": "Shot Lexicon original footage (AI-generated)"
-  }
- ],
- "dirty-frame": [
-  {
-   "kind": "video",
-   "src": "examples/video/dirty-frame.mp4",
-   "look": "Two men's backs, soft in the foreground, frame a figure walking toward the camera.",
    "credit": "Shot Lexicon original footage (AI-generated)"
   }
  ],

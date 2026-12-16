@@ -39,16 +39,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/vibrant-colors-blend-smoothly-in-a-dreamy-gradient-NybCj3uDn-0"
  },
- "animated-map-route": {
-  "kind": "image",
-  "src": "examples/image/animated-map-route.jpg",
-  "w": 960,
-  "h": 534,
-  "look": "A map with a red route line drawn along the roads.",
-  "credit": "No machine-readable author provided. NE2 assumed (based on copyright claims)., Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Oregon Route 569.svg"
- },
  "atmospheric-haze": {
   "kind": "image",
   "src": "examples/image/atmospheric-haze.jpg",
@@ -69,16 +59,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Colour soundwave.svg"
  },
- "back-to-back-stance": {
-  "kind": "image",
-  "src": "examples/image/back-to-back-stance.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Two men stand back to back with fists raised, each facing outward.",
-  "credit": "Pexels License, via Pexels",
-  "license": "Pexels License",
-  "source": "https://www.pexels.com/photo/two-men-standing-back-to-back-8874671/"
- },
  "backlighting": {
   "kind": "image",
   "src": "examples/image/backlighting.jpg",
@@ -88,16 +68,6 @@
   "credit": "Pexels License, via Pexels",
   "license": "Pexels License",
   "source": "https://www.pexels.com/photo/silhouette-of-woman-with-radiant-light-38451335/"
- },
- "beauty-lighting": {
-  "kind": "image",
-  "src": "examples/image/beauty-lighting.jpg",
-  "w": 666,
-  "h": 861,
-  "look": "A woman's face lit softly and evenly from the front with almost no shadows.",
-  "credit": "Mohsen Abolghasem, CC BY 4.0, via Wikimedia Commons",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Wallnut Tree movie press conference 2020-02-04 16.jpg"
  },
  "bicolor-gel-lighting": {
   "kind": "image",
@@ -239,16 +209,6 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Graph-bar-line-fallback-illustration.svg"
  },
- "condensed-impact-type": {
-  "kind": "image",
-  "src": "examples/image/condensed-impact-type.jpg",
-  "w": 714,
-  "h": 960,
-  "look": "A specimen of the bold, narrow sans-serif Impact typeface.",
-  "credit": "Blythwood, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Impact_font_sample_png.png"
- },
  "confetti-burst": {
   "kind": "image",
   "src": "examples/image/confetti-burst.jpg",
@@ -268,26 +228,6 @@
   "credit": "Pixabay Content License, via Pixabay",
   "license": "Pixabay Content License",
   "source": "https://pixabay.com/illustrations/old-film-frame-silent-movie-4583948/"
- },
- "countdown-timer": {
-  "kind": "image",
-  "src": "examples/image/countdown-timer.jpg",
-  "w": 640,
-  "h": 590,
-  "look": "A stopwatch close-up with its hand running toward a deadline mark.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/illustrations/deadline-stopwatch-clock-time-2636259/"
- },
- "cross-section-view": {
-  "kind": "image",
-  "src": "examples/image/cross-section-view.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "A cutaway model of a building sliced open to show its interior floors and rooms.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/photos/model-cross-section-opera-paris-3855010/"
  },
  "crt-effect": {
   "kind": "image",
@@ -369,16 +309,6 @@
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Davy and Kristin McGuire Icebook.jpg"
  },
- "domino-cascade": {
-  "kind": "image",
-  "src": "examples/image/domino-cascade.jpg",
-  "w": 903,
-  "h": 481,
-  "look": "A row of dominoes toppling one after another.",
-  "credit": "aussiegall, CC BY 2.0, via Wikimedia Commons",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Domino_Cascade.JPG"
- },
  "double-exposure": {
   "kind": "image",
   "src": "examples/image/double-exposure.jpg",
@@ -398,16 +328,6 @@
   "credit": "Lindsey Smith, CC BY-SA 3.0, via Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Slide-menu-actions-combined.png"
- },
- "dutch": {
-  "kind": "image",
-  "src": "examples/image/dutch.jpg",
-  "w": 960,
-  "h": 720,
-  "look": "A hallway shot with the camera tilted so the walls and floor slant.",
-  "credit": "Gerald Waldo Luis, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Dutch of hallway.jpg"
  },
  "ecu": {
   "kind": "image",
@@ -599,16 +519,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/glitch-background"
  },
- "glow-orbs": {
-  "kind": "image",
-  "src": "examples/image/glow-orbs.jpg",
-  "w": 960,
-  "h": 643,
-  "look": "Large soft circles of pink, blue and purple light floating on a dark background.",
-  "credit": "Shadowmeld Photography, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Abstract Dark Light Orb Pattern DABS-7.jpg"
- },
  "golden-hour": {
   "kind": "image",
   "src": "examples/image/golden-hour.jpg",
@@ -618,16 +528,6 @@
   "credit": "Unsplash License, via Unsplash",
   "license": "Unsplash License",
   "source": "https://unsplash.com/s/photos/golden-hour"
- },
- "halo-framing": {
-  "kind": "image",
-  "src": "examples/image/halo-framing.jpg",
-  "w": 960,
-  "h": 960,
-  "look": "A lone figure standing inside a large glowing stone ring that frames them like a halo.",
-  "credit": "Unsplash License, via Unsplash",
-  "license": "Unsplash License",
-  "source": "https://unsplash.com/s/photos/sci-fi"
  },
  "hamburger-menu": {
   "kind": "image",
@@ -829,16 +729,6 @@
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:Carlo Crivelli Annunciation with St Emidius detail Azerbaijani Kazakh carpet.jpg"
  },
- "mind-map": {
-  "kind": "image",
-  "src": "examples/image/mind-map.jpg",
-  "w": 641,
-  "h": 527,
-  "look": "A colourful diagram with topics branching outward from a central label.",
-  "credit": "Danny Stevens, CC BY 2.5, via Wikimedia Commons",
-  "license": "CC BY 2.5",
-  "source": "https://commons.wikimedia.org/wiki/File:MindMapGuidlines.JPG"
- },
  "mirror-shot": {
   "kind": "image",
   "src": "examples/image/mirror-shot.jpg",
@@ -879,16 +769,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Motion Blur Example while driving.jpg"
  },
- "moving-cloud-shadows": {
-  "kind": "image",
-  "src": "examples/image/moving-cloud-shadows.jpg",
-  "w": 960,
-  "h": 640,
-  "look": "Dark cloud shadows patch a sunlit mountain slope.",
-  "credit": "Ray Hayward, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cloud shadows - panoramio.jpg"
- },
  "negative-fill": {
   "kind": "image",
   "src": "examples/image/negative-fill.jpg",
@@ -928,16 +808,6 @@
   "credit": "Pixabay Content License, via Pixabay",
   "license": "Pixabay Content License",
   "source": "https://pixabay.com/photos/street-perspective-vanishing-point-2749535/"
- },
- "outline-hollow-type": {
-  "kind": "image",
-  "src": "examples/image/outline-hollow-type.jpg",
-  "w": 720,
-  "h": 330,
-  "look": "The word MOVE drawn as hollow outline letters.",
-  "credit": "LittleMixIsMyLife, CC BY-SA 3.0, via Wikimedia Commons",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:MoveMove1.png"
  },
  "overhead-hands-shot": {
   "kind": "image",
@@ -1139,16 +1009,6 @@
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Danger_triangle_of_the_face_diagram.jpg"
  },
- "repeater": {
-  "kind": "image",
-  "src": "examples/image/repeater.jpg",
-  "w": 640,
-  "h": 640,
-  "look": "Copies of a curved shape rotated around a center into a circular pattern.",
-  "credit": "Pixabay Content License, via Pixabay",
-  "license": "Pixabay Content License",
-  "source": "https://pixabay.com/illustrations/circular-shape-pattern-wallpaper-7121578/"
- },
  "rim-light": {
   "kind": "image",
   "src": "examples/image/rim-light.jpg",
@@ -1269,16 +1129,6 @@
   "license": "Unsplash License",
   "source": "https://unsplash.com/photos/abstract-glowing-lines-on-a-dark-background-put-Al318GI"
  },
- "spinner": {
-  "kind": "image",
-  "src": "examples/image/spinner.jpg",
-  "w": 20,
-  "h": 20,
-  "look": "A circular loading icon made of fading gray bars arranged in a ring.",
-  "credit": "WMF, Public domain, via Wikimedia Commons",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:New MW spinner.gif"
- },
  "split-flap-display": {
   "kind": "image",
   "src": "examples/image/split-flap-display.jpg",
@@ -1308,16 +1158,6 @@
   "credit": "Mbhsb. \n\nMatthias B. Hullin, Elmar Eisemann, Hans-Peter Seidel, Sungkil Lee: Phy, CC BY-SA 3.0, via Wikimedia Commons",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:High-quality_lens_flare_rendering.png"
- },
- "stencil-type": {
-  "kind": "image",
-  "src": "examples/image/stencil-type.jpg",
-  "w": 812,
-  "h": 960,
-  "look": "A stencil typeface specimen whose letters have gaps cut into their strokes.",
-  "credit": "GearedBull, Jim Hood, CC BY 3.0, via Wikimedia Commons",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:StencilSp.svg"
  },
  "surround-formation": {
   "kind": "image",
@@ -1418,16 +1258,6 @@
   "credit": "Wikimedia Commons contributor, Public domain, via Wikimedia Commons",
   "license": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:USMC-070624-M-4855P-033.jpg"
- },
- "treemap": {
-  "kind": "image",
-  "src": "examples/image/treemap.jpg",
-  "w": 960,
-  "h": 457,
-  "look": "A treemap chart of countries where rectangle sizes show each one's share.",
-  "credit": "Kobosch, CC BY-SA 4.0, via Wikimedia Commons",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:20160101Treemapping.PNG"
  },
  "two-shot": {
   "kind": "image",
